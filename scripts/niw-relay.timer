@@ -1,0 +1,13 @@
+# [INPUT]: UTC clock
+# [OUTPUT]: Daily service activation with missed-run recovery
+# [POS]: Schedule preceding the 10:27 UTC Actions comparison
+# [PROTOCOL]: Update this header on change, then check AGENTS.md
+[Unit]
+Description=Daily official immigration source refresh
+
+[Timer]
+OnCalendar=*-*-* 08:15:00 UTC
+Persistent=yes
+
+[Install]
+WantedBy=timers.target
