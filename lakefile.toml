@@ -1,0 +1,6 @@
+name = "us-immigration"
+version = "0.1.0"
+defaultTargets = ["USImmigration"]
+
+[[lean_lib]]
+name = "USImmigration"
