@@ -1,0 +1,30 @@
+{
+  "uscis-policy-manual-v6-pf-ch5": {
+    "url": "https://www.uscis.gov/policy-manual/volume-6-part-f-chapter-5",
+    "retrieved_at": "2026-12-13T18:26:51Z",
+    "sha256": "6b6b7d76d80d20300749248d26a9a41a759df039c34f3c67cf62bd9df1290aef",
+    "content_type": "text/html",
+    "response_sha256": "dc2191ca82e201431969decb2675293cc379ce8f19d1ec3be39e7dc036b4b827",
+    "transformation": "legal-html-v1"
+  },
+  "pa-2022-02": {
+    "url": "https://www.uscis.gov/sites/default/files/document/policy-manual-updates/20220121-NationalInterestWaivers.pdf",
+    "retrieved_at": "2026-12-13T18:26:52Z",
+    "sha256": "ca4e0ce1679d2f67f964c66c47ffffb2b220e1ba074847832b792d5db803a1e8",
+    "content_type": "application/pdf"
+  },
+  "pa-2025-03": {
+    "url": "https://www.uscis.gov/sites/default/files/document/policy-manual-updates/20250115-Employment-BasedNationalInterestWaivers.pdf",
+    "retrieved_at": "2026-12-13T18:26:53Z",
+    "sha256": "d1f3d1fb46986af19f47b2dace997fb262731b30e63a92e857fd974000de74ed",
+    "content_type": "application/pdf"
+  },
+  "uscis-policy-updates": {
+    "url": "https://www.uscis.gov/policy-manual/updates",
+    "retrieved_at": "2026-12-13T18:26:54Z",
+    "sha256": "6ba6333c21e08f447cf4a421341946729ad2a956aff6a364df5b24ce85fd0e34",
+    "content_type": "text/html",
+    "response_sha256": "635b02ef364a801dc56546ee4078f411b3e0365ecf50e4d6b116fd72e9acdb1e",
+    "transformation": "legal-html-v1"
+  }
+}
