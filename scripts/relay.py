@@ -1,4 +1,4 @@
-"""[INPUT]: Installed collector, official USCIS and DOJ responses and local GitHub CLI.
+"""[INPUT]: Installed collector, official USCIS and DOJ responses and GitHub CLI or repository deploy key.
 [OUTPUT]: Complete dated receipt and raw files on a data-only branch.
 [POS]: Trusted local acquisition boundary, never executes remote repository code.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shlex
 import subprocess
 import tempfile
 import time
@@ -38,8 +39,17 @@ def collect(directory):
 
 
 def publish(directory):
-    token = subprocess.check_output(["gh", "auth", "token", "-u", "TingRubato"], text=True).strip()
-    env = dict(os.environ, GH_TOKEN=token, GIT_TERMINAL_PROMPT="0")
+    env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
+    remote = REMOTE
+    if key := env.get("NIW_DEPLOY_KEY"):
+        remote = REMOTE.replace("https://github.com/", "git@github.com:")
+        env["GIT_SSH_COMMAND"] = shlex.join([
+            "ssh", "-F", "/dev/null", "-o", "IdentitiesOnly=yes", "-o", "BatchMode=yes",
+            "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=20", "-i", key,
+        ])
+    else:
+        env["GH_TOKEN"] = subprocess.check_output(
+            ["gh", "auth", "token", "-u", "TingRubato"], text=True).strip()
 
     def git(*args):
         return subprocess.check_output(["git", "-c", "credential.helper=", "-c",
@@ -47,7 +57,7 @@ def publish(directory):
                                        cwd=directory, env=env, text=True).strip()
 
     git("init", "-q", "-b", BRANCH)
-    git("remote", "add", "origin", REMOTE)
+    git("remote", "add", "origin", remote)
     if git("ls-remote", "--heads", "origin", f"refs/heads/{BRANCH}"):
         git("fetch", "-q", "--depth=1", "origin", f"refs/heads/{BRANCH}")
         git("update-ref", "HEAD", "FETCH_HEAD")

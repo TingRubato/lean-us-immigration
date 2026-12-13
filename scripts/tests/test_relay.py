@@ -38,6 +38,13 @@ class ReceiptTests(unittest.TestCase):
                  for source in sources if monitor.uses_relay(source)}
         self.assertEqual(hosts, {"www.uscis.gov", "www.justice.gov"})
 
+    def test_only_volatile_drupal_ids_are_ignored(self):
+        first = b'<div class="block js-view-dom-id-' + b"a"*64 + b'">Text</div>'
+        second = first.replace(b"a"*64, b"b"*64)
+        self.assertTrue(monitor.only_view_ids_changed(first, second))
+        self.assertFalse(monitor.only_view_ids_changed(first, second.replace(b"Text", b"Law")))
+        self.assertFalse(monitor.only_view_ids_changed(first, second.replace(b"block", b"other")))
+
     def test_preserve_capture_time(self):
         self.assertEqual(self.read()[2], self.entry["retrieved_at"])
 

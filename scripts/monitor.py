@@ -235,6 +235,12 @@ def observed(source, directory, now):
         raise SourceError(f"{key}: invalid observation: {exc}") from exc
 
 
+def only_view_ids_changed(before: bytes, after: bytes) -> bool:
+    """Ignore Drupal view instance IDs only when all other bytes match."""
+    view_id = rb'(?<= )js-view-dom-id-[0-9a-f]{64}(?=[" ])'
+    return before != after and re.sub(view_id, b"VIEW", before) == re.sub(view_id, b"VIEW", after)
+
+
 def run(check_only: bool = False, delay_seconds: float = 1.0, relay=None) -> int:
     sources = load_manifest()
     failures: list[str] = []
@@ -250,6 +256,11 @@ def run(check_only: bool = False, delay_seconds: float = 1.0, relay=None) -> int
                     print(f"Agency receipt {stamp}")
                 else:
                     content, content_type = fetch(source)
+                if source["source_id"] == "uscis-policy-updates":
+                    prior = latest_snapshot(source["source_id"])
+                    if prior and only_view_ids_changed((ROOT / prior.content_path).read_bytes(), content):
+                        print("Transient view IDs only", source["source_id"], hashlib.sha256(content).hexdigest())
+                        continue
                 current, previous, diff = store_snapshot(source, content, content_type, stamp)
                 print(f"{'CHANGED' if diff else 'UNCHANGED'} {source['source_id']} {current.sha256}")
         except (SourceError, UnicodeError) as exc:
