@@ -1,0 +1,11 @@
+{
+  "byte_count": 501297,
+  "canonical_url": "https://www.uscis.gov/policy-manual/updates",
+  "content_path": "data/snapshots/uscis-policy-updates/2026-12-13T18-25-50Z.bin",
+  "content_type": "text/html",
+  "response_sha256": "635b02ef364a801dc56546ee4078f411b3e0365ecf50e4d6b116fd72e9acdb1e",
+  "retrieved_at": "2026-12-13T18:25:50Z",
+  "sha256": "6ba6333c21e08f447cf4a421341946729ad2a956aff6a364df5b24ce85fd0e34",
+  "source_id": "uscis-policy-updates",
+  "transformation": "legal-html-v1"
+}
