@@ -1,5 +1,5 @@
 """[INPUT]: Reviewed collector files and macOS user launchd domain.
-[OUTPUT]: Isolated local USCIS schedule without saved credentials.
+[OUTPUT]: Isolated local agency schedule without saved credentials.
 [POS]: Installs the producer of the observations/uscis data branch.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
