@@ -23,3 +23,5 @@ python3.12 scripts/verify_all.py
 ## 如何复核变更
 
 按[来源清单](corpus/manifest.json)的编号查找 data/snapshots 中的原始文件和元数据。每日自动监测仅提出复核候选。复核者须对照原文、效力、适用时间与案件范围。医师专门路径及完整程序规则仍待建模。
+
+**监测限制**：GitHub 托管运行器访问 USCIS 时收到 HTTP 403。本地抓取已成功，云端每日监测尚未覆盖 USCIS。

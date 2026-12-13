@@ -4,6 +4,8 @@
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
 import json
+import io
+from contextlib import redirect_stderr
 import sys
 import tempfile
 import unittest
@@ -29,12 +31,13 @@ class Response:
 
 class MonitorTests(unittest.TestCase):
     def source(self):
-        return {"source_id": "example-source", "title": "Example", "authority_type": "statute", "canonical_url": "https://example.gov/law", "jurisdiction": "United States", "supersedes": [], "review_status": "pending"}
+        return {"identity_terms": ["Required heading"], "format": "html", "published_at": None, "effective_from": None, "effective_until": None, "source_id": "example-source", "title": "Example", "authority_type": "statute", "canonical_url": "https://example.gov/law", "jurisdiction": "United States", "supersedes": [], "review_status": "pending"}
 
     def test_manifest_requires_unique_https_ids(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "manifest.json"
-            path.write_text(json.dumps({"schema_version": 1, "sources": [self.source(), self.source()]}))
+            record = dict(self.source(), canonical_url="https://www.uscis.gov/example")
+            path.write_text(json.dumps({"schema_version": 1, "sources": [record, record]}))
             with self.assertRaises(monitor.SourceError): monitor.load_manifest(path)
 
     def test_fetch_rejects_empty_payload(self):
@@ -74,6 +77,29 @@ class MonitorTests(unittest.TestCase):
             with patch.object(monitor, "ROOT", root), patch.object(monitor, "SNAPSHOTS", root / "snapshots"):
                 with self.assertRaises(monitor.SourceError):
                     monitor.store_snapshot(self.source(), b"public text 123-45-6789" * 20, "text/plain")
+
+
+    def test_forbidden_never_writes(self):
+        failure = monitor.urllib.error.HTTPError("https://example.gov/law", 403, "Forbidden", {}, None)
+        errors = io.StringIO()
+        with patch.object(monitor, "load_manifest", return_value=[self.source()]), \
+             patch.object(monitor, "store_snapshot") as store, redirect_stderr(errors):
+            def blocked(*args, **kwargs):
+                raise failure
+            fetch = monitor.fetch
+            with patch.object(monitor, "fetch", side_effect=lambda source: fetch(source, blocked)):
+                self.assertEqual(monitor.run(), 2)
+            store.assert_not_called()
+        self.assertIn("403", errors.getvalue())
+
+    def test_challenge_page_is_not_a_revision(self):
+        payload = b"<html>" + b"Access denied " * 30 + b"</html>"
+        with self.assertRaisesRegex(monitor.SourceError, "identity mismatch"):
+            monitor.fetch(self.source(), lambda *args, **kwargs: Response(payload))
+
+    def test_truncated_document_with_heading(self):
+        with self.assertRaisesRegex(monitor.SourceError, "Incomplete"):
+            monitor.fetch(self.source(), lambda *args, **kwargs: Response(b"<html>Required heading" * 20))
 
 
 if __name__ == "__main__": unittest.main()
