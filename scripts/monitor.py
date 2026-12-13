@@ -156,7 +156,9 @@ def store_snapshot(source: dict[str, Any], content: bytes, content_type: str, re
     previous = latest_snapshot(source["source_id"])
     if previous and previous.sha256 == digest:
         return previous, previous, None
-    stamp = retrieved_at.replace(":", "-").replace("Z", "Z")
+    if previous and retrieved_at <= previous.retrieved_at:
+        raise SourceError("Refusing an out-of-order or colliding snapshot")
+    stamp = retrieved_at.replace(":", "-")
     content_path = directory / f"{stamp}.bin"
     content_path.write_bytes(content)
     snapshot = Snapshot(source["source_id"], retrieved_at, digest, str(content_path.relative_to(ROOT)), content_type, len(content), source["canonical_url"])
@@ -209,7 +211,31 @@ def verify_snapshot_integrity(source: dict[str, Any]) -> None:
         validate_identity(source, payload)
 
 
-def run(check_only: bool = False, delay_seconds: float = 1.0) -> int:
+def is_uscis(source):
+    return urllib.parse.urlsplit(source["canonical_url"]).hostname == "www.uscis.gov"
+
+
+def observed(source, directory, now):
+    key = source["source_id"]
+    try:
+        record = json.loads((directory / "receipt.json").read_text())[key]
+        stamp = record["retrieved_at"]
+        age = now - dt.datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+        path = directory / f"{key}.bin"
+        if path.is_symlink() or not path.is_file():
+            raise SourceError(f"{key}: missing regular file")
+        payload = path.read_bytes()
+        if not dt.timedelta(0) <= age < dt.timedelta(hours=24):
+            raise SourceError(f"{key}: stale or future receipt {stamp}")
+        if record["url"] != source["canonical_url"] or hashlib.sha256(payload).hexdigest() != record["sha256"]:
+            raise SourceError(f"{key}: receipt mismatch")
+        validate_identity(source, payload)
+        return payload, record["content_type"], stamp
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise SourceError(f"{key}: invalid observation: {exc}") from exc
+
+
+def run(check_only: bool = False, delay_seconds: float = 1.0, relay=None) -> int:
     sources = load_manifest()
     failures: list[str] = []
     for index, source in enumerate(sources):
@@ -218,8 +244,13 @@ def run(check_only: bool = False, delay_seconds: float = 1.0) -> int:
                 verify_snapshot_integrity(source)
                 print(f"VALID {source['source_id']}")
             else:
-                content, content_type = fetch(source)
-                current, previous, diff = store_snapshot(source, content, content_type)
+                stamp = None
+                if relay and is_uscis(source):
+                    content, content_type, stamp = observed(source, relay, dt.datetime.now(dt.timezone.utc))
+                    print(f"USCIS receipt {stamp}")
+                else:
+                    content, content_type = fetch(source)
+                current, previous, diff = store_snapshot(source, content, content_type, stamp)
                 print(f"{'CHANGED' if diff else 'UNCHANGED'} {source['source_id']} {current.sha256}")
         except (SourceError, UnicodeError) as exc:
             failures.append(str(exc))
@@ -232,5 +263,6 @@ def run(check_only: bool = False, delay_seconds: float = 1.0) -> int:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="validate local snapshot hashes without network access")
+    parser.add_argument("--relay", type=Path, help="verified USCIS receipt directory")
     arguments = parser.parse_args()
-    raise SystemExit(run(check_only=arguments.check))
+    raise SystemExit(run(check_only=arguments.check, relay=arguments.relay))

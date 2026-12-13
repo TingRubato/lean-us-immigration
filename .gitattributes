@@ -1,1 +1,2 @@
 data/snapshots/**/*.bin binary
+data/ecfr/**/*.xml -whitespace

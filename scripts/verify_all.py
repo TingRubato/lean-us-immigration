@@ -51,6 +51,7 @@ if __name__ == "__main__":
     for command in [
         [sys.executable, "-m", "unittest", "discover", "-s", "scripts/tests"],
         [sys.executable, "scripts/monitor.py", "--check"],
+        [sys.executable, "scripts/ecfr.py", "--check"],
         ["lake", "build"],
         ["lake", "env", "lean", "Audit.lean"],
     ]:

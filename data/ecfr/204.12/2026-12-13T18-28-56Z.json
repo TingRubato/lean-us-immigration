@@ -1,0 +1,38 @@
+{
+  "api_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-8.xml?part=204",
+  "byte_count": 13665,
+  "content_path": "data/ecfr/204.12/2026-12-13T18-28-56Z.xml",
+  "latest_issue_date": "2026-12-07",
+  "retrieved_at": "2026-12-13T18:28:56Z",
+  "section": "204.12",
+  "sha256": "01b314a7cc09d6e7bf3f4cdad470e1b687e0b6e79e919470d5057f71abd82bb9",
+  "up_to_date_as_of": "2026-12-10",
+  "version_history": [
+    {
+      "amendment_date": "2016-12-23",
+      "date": "2016-12-23",
+      "identifier": "204.12",
+      "issue_date": "2016-12-23",
+      "name": "\u00a7 204.12   How can second-preference immigrant physicians be granted a national interest waiver based on service in a medically underserved area or VA facility?",
+      "part": "204",
+      "removed": false,
+      "subpart": "A",
+      "substantive": true,
+      "title": "8",
+      "type": "section"
+    },
+    {
+      "amendment_date": "2016-12-23",
+      "date": "2016-12-23",
+      "identifier": "204.12",
+      "issue_date": "2023-03-28",
+      "name": "\u00a7 204.12   How can second-preference immigrant physicians be granted a national interest waiver based on service in a medically underserved area or VA facility?",
+      "part": "204",
+      "removed": false,
+      "subpart": "A",
+      "substantive": false,
+      "title": "8",
+      "type": "section"
+    }
+  ]
+}
