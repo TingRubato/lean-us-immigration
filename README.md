@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md) · [Legal mapping](docs/legal-mapping.md) · [Status](docs/STATUS.md) · [Roadmap](docs/ROADMAP.md)
 
-Open-source formal verification and policy change tracking for U.S. immigration law, starting with general EB-2 National Interest Waivers.
+Open-source formal verification and policy change tracking for U.S. immigration law, starting with general and physician EB-2 National Interest Waivers.
 
 **Research only.** This project provides no individual legal advice or approval predictions. Lean checks implications of explicit assumptions. Humans evaluate the law, facts and evidence.
 
@@ -14,7 +14,7 @@ Install [elan](https://github.com/leanprover/elan), Poppler (pdftotext) and Pyth
 python3.12 scripts/verify_all.py
 ```
 
-The first run downloads Lean 4.36.0 through elan. There are no external Lake or Python package dependencies. Subsequent verification runs offline. It checks declaration mappings, regression tests, snapshot integrity, the build and transitive axiom dependencies. Run `python3.12 scripts/monitor.py` separately to acquire live sources.
+The first run downloads Lean 4.36.0 through elan. There are no external Lake or Python package dependencies. Subsequent verification runs offline. It checks declaration mappings, regression tests, snapshot integrity, the build and transitive axiom dependencies. Run `python3.12 scripts/monitor.py` and `python3.12 scripts/ecfr.py` separately to acquire live sources.
 
 ## Read a proof
 
@@ -22,6 +22,8 @@ The first run downloads Lean 4.36.0 through elan. There are no external Lake or 
 
 [NIW.lean](USImmigration/NIW.lean) combines the underlying classification with the three Dhanasar findings. `framework_allows_denial` exhibits a decision consistent with those inputs and unfavorable discretion. The model leaves weighing to reviewers. It contains no hidden score.
 
+[Physician.lean](USImmigration/Physician.lean) separates the statutory physician waiver from the service required before residence.
+
 ## Review a change
 
-Start with the [source register](corpus/manifest.json). Match the source ID to timestamped metadata and raw bytes in data/snapshots. Daily Actions runs produce review candidates. **Coverage warning:** USCIS returned HTTP 403 from the hosted runner. Check [status](docs/STATUS.md) before relying on freshness. Inspect both versions, legal authority, effective date and affected cases before proposing model changes. See [contributing](CONTRIBUTING.md) and [source terms](NOTICE).
+Start with the [source register](corpus/manifest.json). Match the source ID to timestamped metadata and raw bytes in data/snapshots. Daily Actions runs produce review candidates. USCIS collection depends on a scheduled Mac collector. Actions rejects stale receipts and retrieves [current eCFR sections](data/ecfr/) directly. See [operations and limitations](docs/STATUS.md). Inspect both versions, legal authority, effective date and affected cases before proposing model changes. See [contributing](CONTRIBUTING.md) and [source terms](NOTICE).

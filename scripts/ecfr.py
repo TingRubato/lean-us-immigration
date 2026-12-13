@@ -26,6 +26,10 @@ STORE = ROOT / "data" / "ecfr"
 API = "https://www.ecfr.gov/api/versioner/v1"
 TITLE = 8
 SECTIONS = ("204.5", "204.12")
+REQUIRED_TEXT = {
+    "204.5": "Petitions for employment-based immigrants.",
+    "204.12": "medically underserved area or VA facility",
+}
 USER_AGENT = "lean-us-immigration-ecfr-monitor/0.2 (+https://github.com/TingRubato/lean-us-immigration)"
 
 
@@ -83,6 +87,8 @@ def request_xml(url: str, opener: Callable[..., Any] = urllib.request.urlopen) -
 
 def title_status() -> dict[str, Any]:
     document = request_json(f"{API}/titles.json")
+    if document.get("meta", {}).get("import_in_progress") is not False:
+        raise EcfrError("eCFR reports an import in progress; refusing an unstable snapshot")
     matches = [entry for entry in document.get("titles", []) if entry.get("number") == TITLE]
     if len(matches) != 1:
         raise EcfrError("eCFR title 8 status is missing or ambiguous")
@@ -117,6 +123,12 @@ def extract_sections(part_xml: bytes) -> dict[str, bytes]:
         root = etree.fromstring(part_xml)
     except etree.ParseError as exc:
         raise EcfrError("eCFR part XML is not parseable") from exc
+    if root.tag != "DIV5" or root.get("N") != "204":
+        raise EcfrError("Incorrect eCFR part")
+    for section in SECTIONS:
+        matches = [item for item in root.iter("DIV8") if item.get("N") == section]
+        if len(matches) != 1 or REQUIRED_TEXT[section] not in matches[0].findtext("HEAD", "") or not matches[0].findall("P"):
+            raise EcfrError(f"Missing, duplicate or incomplete section {section}")
     extracted = {element.get("N"): etree.tostring(element, encoding="utf-8", xml_declaration=True)
                  for element in root.iter("DIV8") if element.get("N") in SECTIONS}
     missing = set(SECTIONS) - extracted.keys()
@@ -143,15 +155,22 @@ def validate_record(record: Record) -> None:
         raise EcfrError(f"8 CFR {record.section}: stored content hash mismatch")
     if f'N="{record.section}"'.encode() not in payload:
         raise EcfrError(f"8 CFR {record.section}: stored content identity mismatch")
-    etree.fromstring(payload)
+    if REQUIRED_TEXT[record.section].encode() not in payload:
+        raise EcfrError(f"8 CFR {record.section}: stored content lacks required heading text")
+    element = etree.fromstring(payload)
+    if element.tag != "DIV8" or element.get("N") != record.section:
+        raise EcfrError("Invalid XML section root")
 
 
 def store(section: str, payload: bytes, status: dict[str, Any], history: list[dict[str, Any]], api_url: str, retrieved_at: str | None = None) -> tuple[Record, Record | None, dict[str, Any] | None]:
     retrieved_at = retrieved_at or utc_now()
     digest = hashlib.sha256(payload).hexdigest()
     previous = latest(section)
-    if previous and previous.sha256 == digest:
+    if previous and previous.sha256 == digest and previous.version_history == history:
         return previous, previous, None
+    if previous and (previous.retrieved_at >= retrieved_at or
+                     previous.up_to_date_as_of > status["up_to_date_as_of"]):
+        raise EcfrError("Stale eCFR data or colliding retrieval time")
     directory = STORE / section
     directory.mkdir(parents=True, exist_ok=True)
     stamp = retrieved_at.replace(":", "-")
@@ -163,6 +182,8 @@ def store(section: str, payload: bytes, status: dict[str, Any], history: list[di
     if previous:
         prior = (ROOT / previous.content_path).read_bytes()
         change = {**classify_diff(prior, payload), "status": "pending_human_review"}
+        if previous.version_history != history:
+            change["hints"].append("version_history")
         report = STORE / "reports"
         report.mkdir(parents=True, exist_ok=True)
         (report / f"{section}-{stamp}.md").write_text(
@@ -181,22 +202,31 @@ def run(check_only: bool = False) -> int:
     if check_only:
         try:
             for section in SECTIONS:
-                record = latest(section)
-                if record is None:
+                paths = metadata(section)
+                if not paths:
                     raise EcfrError(f"8 CFR {section}: no local snapshot")
-                validate_record(record)
-                print(f"VALID 8 CFR {section} {record.sha256}")
+                for path in paths:
+                    record = Record(**json.loads(path.read_text()))
+                    if record.section != section or ROOT / record.content_path != path.with_suffix(".xml"):
+                        raise EcfrError(f"Misplaced record for {section}")
+                    if not record.version_history or any(
+                            item["identifier"] != section for item in record.version_history):
+                        raise EcfrError(f"Invalid history for {section}")
+                    validate_record(record)
+                    print(f"VALID 8 CFR {section} {record.sha256}")
         except EcfrError as exc:
             print(f"ERROR {exc}", file=sys.stderr)
             return 2
         return 0
     try:
         status = title_status()
+        print("Title 8 current through", status["up_to_date_as_of"], "issued", status["latest_issue_date"])
         histories = section_history()
         api_url = f"{API}/full/{status['up_to_date_as_of']}/title-8.xml?part=204"
         for section, payload in extract_sections(request_xml(api_url)).items():
             record, _previous, change = store(section, payload, status, histories[section], api_url)
-            print(f"{'CHANGED' if change else 'UNCHANGED'} 8 CFR {section} {record.sha256}")
+            state = "CHANGED" if change else "UNCHANGED" if _previous else "SNAPSHOT"
+            print(f"{state} 8 CFR {section} {record.sha256}")
     except EcfrError as exc:
         print(f"ERROR {exc}", file=sys.stderr)
         return 2

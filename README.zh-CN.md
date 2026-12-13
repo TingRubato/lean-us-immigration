@@ -2,7 +2,7 @@
 
 [English](README.md) · [法律来源与解释](docs/legal-mapping.md) · [项目状态](docs/STATUS.md) · [路线图](docs/zh-CN/ROADMAP.md)
 
-本项目从一般 EB-2 国家利益豁免（NIW）入手，用 Lean 4 验证法律模型中的逻辑推论，并记录官方文本变化。仅供研究，不提供个案法律意见，也不预测审批结果。
+本项目从一般及医师 EB-2 国家利益豁免（NIW）入手，用 Lean 4 验证法律模型中的逻辑推论，并记录官方文本变化。仅供研究，不提供个案法律意见，也不预测审批结果。
 
 ## 本地复现
 
@@ -22,6 +22,6 @@ python3.12 scripts/verify_all.py
 
 ## 如何复核变更
 
-按[来源清单](corpus/manifest.json)的编号查找 data/snapshots 中的原始文件和元数据。每日自动监测仅提出复核候选。复核者须对照原文、效力、适用时间与案件范围。医师专门路径及完整程序规则仍待建模。
+按[来源清单](corpus/manifest.json)的编号查找 data/snapshots 中的原始文件和元数据。每日自动监测仅提出复核候选。复核者须对照原文、效力、适用时间与案件范围。医师专门路径已有独立模型，完整程序规则仍待建模。
 
-**监测限制**：GitHub 托管运行器访问 USCIS 时收到 HTTP 403。本地抓取已成功，云端每日监测尚未覆盖 USCIS。
+**每日监测**依赖 Mac 定时采集 USCIS 六份原文。GitHub Actions 拒绝超过或达到 24 小时的记录，并直接查询 eCFR 第 8 编 §204.5 和 §204.12。可运行 `python3.12 scripts/ecfr.py` 获取当前版本。详见[运行说明](docs/STATUS.md)和[自动建 PR 演练](https://github.com/TingRubato/lean-us-immigration/pull/1)。
