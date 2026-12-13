@@ -1,0 +1,49 @@
+name: Monitor official sources
+on:
+  schedule:
+    - cron: '27 10 * * *'
+  workflow_dispatch:
+concurrency: official-sources
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  compare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
+      - run: python scripts/monitor.py --check
+      - id: fetch
+        continue-on-error: true
+        run: python scripts/monitor.py
+      - id: changes
+        run: |
+          if [[ -n "$(git status --porcelain -- data reports)" ]]; then
+            echo 'found=true' >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.changes.outputs.found
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y elan
+          python scripts/verify_all.py
+      - if: steps.changes.outputs.found
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="monitor/sources-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git switch -c "$branch"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data
+          if test -d reports; then git add reports; fi
+          git commit -m 'Archive official source candidates for human review'
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" --title 'Review official source snapshots' \
+            --body 'Check the run for partial retrieval failures. Verify identity, legal scope, effective dates and changes manually. No rule changes are included.'
+      - if: always() && steps.fetch.outcome == 'failure'
+        run: exit 1
