@@ -156,6 +156,58 @@
       "supersedes": [],
       "review_status": "pending",
       "format": "pdf"
+    },
+    {
+      "source_id": "uscis-policy-updates",
+      "title": "USCIS Policy Manual updates index",
+      "authority_type": "agency_policy_guidance",
+      "canonical_url": "https://www.uscis.gov/policy-manual/updates",
+      "identity_terms": [
+        "Updates | USCIS",
+        "pm-resource__update_header",
+        "Policy Manual"
+      ],
+      "published_at": null,
+      "effective_from": null,
+      "effective_until": null,
+      "jurisdiction": "United States",
+      "supersedes": [],
+      "review_status": "pending",
+      "format": "html"
+    },
+    {
+      "source_id": "uscis-policy-manual-v6-pf-ch6",
+      "title": "USCIS Policy Manual, Volume 6, Part F, Chapter 6: Physician",
+      "authority_type": "agency_policy_guidance",
+      "canonical_url": "https://www.uscis.gov/policy-manual/volume-6-part-f-chapter-6",
+      "identity_terms": [
+        "Chapter 6 - Physician",
+        "Schneider"
+      ],
+      "published_at": null,
+      "effective_from": null,
+      "effective_until": null,
+      "jurisdiction": "United States",
+      "supersedes": [],
+      "review_status": "pending",
+      "format": "html"
+    },
+    {
+      "source_id": "pa-2023-23",
+      "title": "Physician National Interest Waivers",
+      "authority_type": "agency_policy_guidance",
+      "canonical_url": "https://www.uscis.gov/sites/default/files/document/policy-manual-updates/20230816-PhysicianNationalInterestWaiver.pdf",
+      "identity_terms": [
+        "PA-2023-23",
+        "Physician National Interest Waivers"
+      ],
+      "published_at": "2023-08-16",
+      "effective_from": null,
+      "effective_until": null,
+      "jurisdiction": "United States",
+      "supersedes": [],
+      "review_status": "pending",
+      "format": "pdf"
     }
   ]
 }
