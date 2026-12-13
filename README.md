@@ -8,7 +8,7 @@ Open-source formal verification and policy change tracking for U.S. immigration 
 
 ## Reproduce
 
-Install [elan](https://github.com/leanprover/elan) , Poppler (pdftotext) and Python 3.12 or newer. From the repository root run
+Install [elan](https://github.com/leanprover/elan), Poppler (pdftotext) and Python 3.12 or newer. From the repository root run
 
 ```sh
 python3.12 scripts/verify_all.py
@@ -24,4 +24,4 @@ The first run downloads Lean 4.36.0 through elan. There are no external Lake or 
 
 ## Review a change
 
-Start with the [source register](corpus/manifest.json). Match the source ID to timestamped metadata and raw bytes in data/snapshots. Daily Actions runs produce review candidates. Inspect both versions, legal authority, effective date and affected cases before proposing model changes. See [contributing](CONTRIBUTING.md) and [source terms](NOTICE).
+Start with the [source register](corpus/manifest.json). Match the source ID to timestamped metadata and raw bytes in data/snapshots. Daily Actions runs produce review candidates. **Coverage warning:** USCIS returned HTTP 403 from the hosted runner. Check [status](docs/STATUS.md) before relying on freshness. Inspect both versions, legal authority, effective date and affected cases before proposing model changes. See [contributing](CONTRIBUTING.md) and [source terms](NOTICE).
