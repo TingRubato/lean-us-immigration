@@ -32,6 +32,12 @@ class ReceiptTests(unittest.TestCase):
         (self.root / "receipt.json").write_text(json.dumps({"chapter": self.entry | changes}))
         return monitor.observed(self.source, self.root, self.now)
 
+    def test_registered_acquisition_boundaries(self):
+        sources = monitor.load_manifest()
+        hosts = {monitor.urllib.parse.urlsplit(source["canonical_url"]).hostname
+                 for source in sources if monitor.uses_relay(source)}
+        self.assertEqual(hosts, {"www.uscis.gov", "www.justice.gov"})
+
     def test_preserve_capture_time(self):
         self.assertEqual(self.read()[2], self.entry["retrieved_at"])
 

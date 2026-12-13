@@ -211,8 +211,8 @@ def verify_snapshot_integrity(source: dict[str, Any]) -> None:
         validate_identity(source, payload)
 
 
-def is_uscis(source):
-    return urllib.parse.urlsplit(source["canonical_url"]).hostname == "www.uscis.gov"
+def uses_relay(source):
+    return urllib.parse.urlsplit(source["canonical_url"]).hostname in {"www.uscis.gov", "www.justice.gov"}
 
 
 def observed(source, directory, now):
@@ -245,9 +245,9 @@ def run(check_only: bool = False, delay_seconds: float = 1.0, relay=None) -> int
                 print(f"VALID {source['source_id']}")
             else:
                 stamp = None
-                if relay and is_uscis(source):
+                if relay and uses_relay(source):
                     content, content_type, stamp = observed(source, relay, dt.datetime.now(dt.timezone.utc))
-                    print(f"USCIS receipt {stamp}")
+                    print(f"Agency receipt {stamp}")
                 else:
                     content, content_type = fetch(source)
                 current, previous, diff = store_snapshot(source, content, content_type, stamp)
@@ -263,6 +263,6 @@ def run(check_only: bool = False, delay_seconds: float = 1.0, relay=None) -> int
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="validate local snapshot hashes without network access")
-    parser.add_argument("--relay", type=Path, help="verified USCIS receipt directory")
+    parser.add_argument("--relay", type=Path, help="verified Agency receipt directory")
     arguments = parser.parse_args()
     raise SystemExit(run(check_only=arguments.check, relay=arguments.relay))

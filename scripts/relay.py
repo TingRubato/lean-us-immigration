@@ -1,4 +1,4 @@
-"""[INPUT]: Installed collector, official USCIS responses and local GitHub CLI.
+"""[INPUT]: Installed collector, official USCIS and DOJ responses and local GitHub CLI.
 [OUTPUT]: Complete dated receipt and raw files on a data-only branch.
 [POS]: Trusted local acquisition boundary, never executes remote repository code.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
@@ -20,7 +20,7 @@ BRANCH = "observations/uscis"
 def collect(directory):
     records = {}
     for source in monitor.load_manifest():
-        if not monitor.is_uscis(source):
+        if not monitor.uses_relay(source):
             continue
         if records:
             time.sleep(1)
@@ -33,7 +33,7 @@ def collect(directory):
                             sha256=hashlib.sha256(payload).hexdigest(), content_type=kind)
         print(key, records[key]["sha256"], flush=True)
     if not records:
-        raise monitor.SourceError("No USCIS sources")
+        raise monitor.SourceError("No relay sources")
     (directory / "receipt.json").write_text(json.dumps(records, indent=2) + "\n")
 
 
@@ -53,7 +53,7 @@ def publish(directory):
         git("update-ref", "HEAD", "FETCH_HEAD")
     git("add", "--", "receipt.json", "*.bin")
     git("-c", "user.name=TingRubato", "-c", "user.email=TingRubato@users.noreply.github.com",
-        "commit", "-qm", "Record official USCIS retrieval")
+        "commit", "-qm", "Record official USCIS and DOJ retrieval")
     git("push", "origin", f"HEAD:refs/heads/{BRANCH}")
     print("Published", git("rev-parse", "HEAD"), flush=True)
 

@@ -31,7 +31,7 @@ jobs:
           git rev-parse FETCH_HEAD
           mkdir "$RUNNER_TEMP/observations"
           git archive FETCH_HEAD -- receipt.json '*.bin' | tar -x -C "$RUNNER_TEMP/observations"
-      - name: Check USCIS receipts and retrieve other official sources
+      - name: Check Agency receipts and retrieve other official sources
         run: python scripts/monitor.py --relay "$RUNNER_TEMP/observations"
       - name: Discover current Title 8 and compare sections
         run: python scripts/ecfr.py
