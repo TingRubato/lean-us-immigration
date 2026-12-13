@@ -6,7 +6,7 @@ v0.2 monitoring implementation. Legal mappings remain pending independent review
 
 Lean 4.36.0 checks 53 authored theorems across 97 registered declarations. The module-wide audit covers 150 theorem constants including generated declarations. The physician route separates the undertaking, qualifying service and residence inputs. See [legal scope](legal-mapping.md) for unmodeled procedure, judicial limits and policy interpretation.
 
-Twelve official documents have raw snapshots in data/snapshots. Six USCIS sources include Chapters 5 and 6, the policy updates index and the 2022, 2023 and 2025 alerts. The other six include two U.S. Code sections, an annual CFR reference and three precedents. The manifest joins to each record by source_id. Null dates are unresolved or document-specific.
+Twelve official documents have archived snapshots in data/snapshots. Six USCIS sources include Chapters 5 and 6, the policy updates index and the 2022, 2023 and 2025 alerts. The other six include two U.S. Code sections, an annual CFR reference and three precedents. The manifest joins to each record by source_id. Null dates are unresolved or document-specific.
 
 The [eCFR Versioner](https://www.ecfr.gov/api/versioner/v1/titles.json) reported Title 8 current through December 10, with a December 7 issue date. The initial [section archive](../data/ecfr/) includes nine history entries for §204.5 and two for §204.12. These are version metadata and one extracted XML baseline per section. Title dates do not establish amendment or effective dates for individual provisions. The 2025 annual CFR file is a separate fixed reference.
 
@@ -26,7 +26,11 @@ The collector runs from `~/.local/share/niw-relay` with copies of scripts/{monit
 
 Check `systemctl --user list-timers niw-relay.timer` and `journalctl --user -u niw-relay.service`. Run `systemctl --user start niw-relay.service` for immediate recovery. Stop the timer before moving publication to a different host. The Mac installer is an optional fallback only.
 
-The observations branch retains raw responses. For USCIS policy chapters and the updates index, changes confined to generated Drupal view instance identifiers do not create a draft. All other byte changes remain review candidates.
+## HTML provenance
+
+The collector and direct fetcher apply `legal-html-v1` before storage. They drop scripts, styles, tracking frames, comments, form inputs and non-allowlisted attributes. The update index retains its entry marker. Each conversion compares normalized paragraphs and link targets with the incoming response. A mismatch stops publication. PDF and annual XML bytes remain original.
+
+For HTML, `response_sha256` fingerprints the original HTTP body and `sha256` covers the published bytes. To reproduce a record from an independently retained response, compare its digest, run `monitor.archive_bytes(source, raw)`, then compare the archive digest. A digest alone cannot recover or authenticate an unavailable original. Offline checks verify the archive, transformation version and digest syntax. The comparison ignores navigation, footers and script content. Review layout or dynamically rendered material at the official URL. Changes confined to discarded configuration do not open drafts.
 
 Run `python3.12 scripts/monitor.py` and `python3.12 scripts/ecfr.py` from a clean checkout for direct acquisition. Run `python3.12 scripts/verify_all.py` offline after installation. Dispatch Monitor official sources on main for immediate hosted validation. Enable rehearsal only to generate a historical exercise draft.
 

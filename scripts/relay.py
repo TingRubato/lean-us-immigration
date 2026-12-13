@@ -1,5 +1,5 @@
 """[INPUT]: Installed collector, official USCIS and DOJ responses and GitHub CLI or repository deploy key.
-[OUTPUT]: Complete dated receipt and raw files on a data-only branch.
+[OUTPUT]: Complete dated receipt and publication-safe files on a data-only branch.
 [POS]: Trusted local acquisition boundary, never executes remote repository code.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
@@ -25,17 +25,25 @@ def collect(directory):
             continue
         if records:
             time.sleep(1)
-        payload, kind = monitor.fetch(source)
-        if any(pattern.search(payload) for pattern in monitor.SENSITIVE_PATTERNS):
-            raise monitor.SourceError("Potential personal identifier")
+        raw, kind = monitor.fetch(source)
+        payload = monitor.archive_bytes(source, raw)
+        provenance = {}
+        if source["format"] == "html":
+            provenance = dict(response_sha256=hashlib.sha256(raw).hexdigest(),
+                              transformation=monitor.HTML_VERSION)
+        monitor.check_archive(source, payload, provenance.get("response_sha256"),
+                              provenance.get("transformation"))
         key = source["source_id"]
         (directory / f"{key}.bin").write_bytes(payload)
         records[key] = dict(url=source["canonical_url"], retrieved_at=monitor.utc_now(),
-                            sha256=hashlib.sha256(payload).hexdigest(), content_type=kind)
+                            sha256=hashlib.sha256(payload).hexdigest(), content_type=kind, **provenance)
         print(key, records[key]["sha256"], flush=True)
     if not records:
         raise monitor.SourceError("No relay sources")
-    (directory / "receipt.json").write_text(json.dumps(records, indent=2) + "\n")
+    receipt = json.dumps(records, indent=2) + "\n"
+    if monitor.KEY.search(receipt.encode()):
+        raise monitor.SourceError("Potential credential in receipt")
+    (directory / "receipt.json").write_text(receipt)
 
 
 def publish(directory):

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""[INPUT]: Registered URLs and archived bytes.
-[OUTPUT]: Integrity results or pending source comparisons.
+"""[INPUT]: Registered URLs, original responses and relay receipts.
+[OUTPUT]: Filtered HTML, provenance checks and pending source comparisons.
 [POS]: Acquisition and archival layer for diff.py.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 
@@ -14,6 +14,8 @@ import argparse
 import dataclasses
 import datetime as dt
 import hashlib
+from html import escape
+from html.parser import HTMLParser
 import json
 import re
 import subprocess
@@ -25,7 +27,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Callable
 
-from diff import classify_diff, markdown_diff
+from diff import classify_diff, markdown_diff, normalized_lines
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "corpus" / "manifest.json"
@@ -53,6 +55,74 @@ class Snapshot:
     content_type: str
     byte_count: int
     canonical_url: str
+    response_sha256: str | None = None
+    transformation: str | None = None
+
+
+HTML_VERSION = "legal-html-v1"
+KEY = re.compile(rb"AIza[0-9A-Za-z_-]{35}")
+
+
+class LegalHTML(HTMLParser):
+    """Keep text, document structure, anchors and table semantics."""
+    excluded = {"script", "style", "noscript", "iframe"}
+    omitted = {"meta", "link", "input", "embed", "param", "source"}
+    attributes = {"id", "href", "name", "alt", "title", "lang", "dir",
+                  "rowspan", "colspan", "scope", "headers", "start", "type",
+                  "reversed", "datetime", "cite", "abbr", "aria-label"}
+
+    def __init__(self):
+        super().__init__()
+        self.skip = []
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.excluded:
+            self.skip.append(tag)
+        elif not self.skip and tag not in self.omitted:
+            self.parts.append("<" + tag)
+            for key, value in attrs:
+                if key == "class" and "pm-resource__update_header" in (value or "").split():
+                    self.parts.append(' class="pm-resource__update_header"')
+                if key in self.attributes or (tag == "li" and key == "value"):
+                    self.parts.append(f' {key}="{escape(value or "")}"')
+            self.parts.append(">")
+
+    def handle_endtag(self, tag):
+        if tag in self.excluded:
+            if not self.skip or self.skip.pop() != tag:
+                raise SourceError("Unbalanced excluded markup")
+        elif not self.skip and tag not in self.omitted:
+            self.parts.append(f"</{tag}>")
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.parts.append(escape(data, quote=False))
+
+
+def archive_bytes(source, raw):
+    payload = raw
+    if source["format"] == "html":
+        parser = LegalHTML()
+        parser.feed(raw.decode("utf-8-sig"))
+        parser.close()
+        if parser.skip:
+            raise SourceError("Incomplete excluded markup")
+        payload = "".join(parser.parts).encode()
+        if normalized_lines(raw) != normalized_lines(payload):
+            raise SourceError("HTML transformation altered text or links")
+    if KEY.search(payload) or any(pattern.search(payload) for pattern in SENSITIVE_PATTERNS):
+        raise SourceError("Potential credential or personal identifier")
+    return payload
+
+
+def check_archive(source, payload, response_hash, version):
+    if source["format"] == "html":
+        if version != HTML_VERSION or not re.fullmatch("[a-f0-9]{64}", response_hash or ""):
+            raise SourceError("Missing HTML provenance")
+    if archive_bytes(source, payload) != payload:
+        raise SourceError("Unsafe archive representation")
+    validate_identity(source, payload)
 
 
 def utc_now() -> str:
@@ -146,9 +216,13 @@ def snapshots(source_id: str) -> list[Snapshot]:
     return [Snapshot(**json.loads(path.read_text(encoding="utf-8"))) for path in metadata_files(source_id)]
 
 
-def store_snapshot(source: dict[str, Any], content: bytes, content_type: str, retrieved_at: str | None = None) -> tuple[Snapshot, Snapshot | None, dict[str, int] | None]:
-    if any(pattern.search(content) for pattern in SENSITIVE_PATTERNS):
-        raise SourceError(f"{source['source_id']}: candidate contains a potential personal identifier")
+def store_snapshot(source: dict[str, Any], content: bytes, content_type: str, retrieved_at: str | None = None, response_hash=None) -> tuple[Snapshot, Snapshot | None, dict[str, int] | None]:
+    version = None
+    if source["format"] == "html":
+        version = HTML_VERSION
+        response_hash = response_hash or hashlib.sha256(content).hexdigest()
+    content = archive_bytes(source, content)
+    check_archive(source, content, response_hash, version)
     retrieved_at = retrieved_at or utc_now()
     digest = hashlib.sha256(content).hexdigest()
     directory = snapshot_dir(source["source_id"])
@@ -161,7 +235,7 @@ def store_snapshot(source: dict[str, Any], content: bytes, content_type: str, re
     stamp = retrieved_at.replace(":", "-")
     content_path = directory / f"{stamp}.bin"
     content_path.write_bytes(content)
-    snapshot = Snapshot(source["source_id"], retrieved_at, digest, str(content_path.relative_to(ROOT)), content_type, len(content), source["canonical_url"])
+    snapshot = Snapshot(source["source_id"], retrieved_at, digest, str(content_path.relative_to(ROOT)), content_type, len(content), source["canonical_url"], response_hash, version)
     (directory / f"{stamp}.json").write_text(json.dumps(dataclasses.asdict(snapshot), indent=2, sort_keys=True) + "\n", encoding="utf-8")
     changes = None
     if previous:
@@ -208,7 +282,7 @@ def verify_snapshot_integrity(source: dict[str, Any]) -> None:
             raise SourceError(f"{source['source_id']}: snapshot hash mismatch for {record.content_path}")
 
 
-        validate_identity(source, payload)
+        check_archive(source, payload, record.response_sha256, record.transformation)
 
 
 def uses_relay(source):
@@ -229,16 +303,10 @@ def observed(source, directory, now):
             raise SourceError(f"{key}: stale or future receipt {stamp}")
         if record["url"] != source["canonical_url"] or hashlib.sha256(payload).hexdigest() != record["sha256"]:
             raise SourceError(f"{key}: receipt mismatch")
-        validate_identity(source, payload)
-        return payload, record["content_type"], stamp
+        check_archive(source, payload, record.get("response_sha256"), record.get("transformation"))
+        return payload, record["content_type"], stamp, record.get("response_sha256")
     except (OSError, ValueError, KeyError, TypeError) as exc:
         raise SourceError(f"{key}: invalid observation: {exc}") from exc
-
-
-def only_view_ids_changed(before: bytes, after: bytes) -> bool:
-    """Ignore Drupal view instance IDs only when all other bytes match."""
-    view_id = rb'(?<= )js-view-dom-id-[0-9a-f]{64}(?=[" ])'
-    return before != after and re.sub(view_id, b"VIEW", before) == re.sub(view_id, b"VIEW", after)
 
 
 def run(check_only: bool = False, delay_seconds: float = 1.0, relay=None) -> int:
@@ -250,18 +318,13 @@ def run(check_only: bool = False, delay_seconds: float = 1.0, relay=None) -> int
                 verify_snapshot_integrity(source)
                 print(f"VALID {source['source_id']}")
             else:
-                stamp = None
+                stamp = response_hash = None
                 if relay and uses_relay(source):
-                    content, content_type, stamp = observed(source, relay, dt.datetime.now(dt.timezone.utc))
+                    content, content_type, stamp, response_hash = observed(source, relay, dt.datetime.now(dt.timezone.utc))
                     print(f"Agency receipt {stamp}")
                 else:
                     content, content_type = fetch(source)
-                if source["source_id"].startswith("uscis-policy-") and source["format"] == "html":
-                    prior = latest_snapshot(source["source_id"])
-                    if prior and only_view_ids_changed((ROOT / prior.content_path).read_bytes(), content):
-                        print("Transient view IDs only", source["source_id"], hashlib.sha256(content).hexdigest())
-                        continue
-                current, previous, diff = store_snapshot(source, content, content_type, stamp)
+                current, previous, diff = store_snapshot(source, content, content_type, stamp, response_hash)
                 print(f"{'CHANGED' if diff else 'UNCHANGED'} {source['source_id']} {current.sha256}")
         except (SourceError, UnicodeError) as exc:
             failures.append(str(exc))

@@ -25,7 +25,7 @@ class ReceiptTests(unittest.TestCase):
                            identity_terms=["Chapter 5"], format="html")
         raw = b"<html>Chapter 5</html>"
         (self.root / "chapter.bin").write_bytes(raw)
-        self.entry = dict(url=self.source["canonical_url"], sha256=hashlib.sha256(raw).hexdigest(),
+        self.entry = dict(transformation=monitor.HTML_VERSION, response_sha256=hashlib.sha256(raw).hexdigest(), url=self.source["canonical_url"], sha256=hashlib.sha256(raw).hexdigest(),
                           retrieved_at="2026-12-12T23:00:00Z", content_type="text/html")
 
     def read(self, **changes):
@@ -38,12 +38,28 @@ class ReceiptTests(unittest.TestCase):
                  for source in sources if monitor.uses_relay(source)}
         self.assertEqual(hosts, {"www.uscis.gov", "www.justice.gov"})
 
-    def test_only_volatile_drupal_ids_are_ignored(self):
-        first = b'<div class="block js-view-dom-id-' + b"a"*64 + b'">Text</div>'
-        second = first.replace(b"a"*64, b"b"*64)
-        self.assertTrue(monitor.only_view_ids_changed(first, second))
-        self.assertFalse(monitor.only_view_ids_changed(first, second.replace(b"Text", b"Law")))
-        self.assertFalse(monitor.only_view_ids_changed(first, second.replace(b"block", b"other")))
+    def test_archive_preserves_links_and_text(self):
+        raw = (b'<html><!--private--><script type="application/json">config</script>'
+               b'<p class="js-view-dom-id-x" onclick="config" data-token="config">'
+               b'<a href="#fn1">Chapter 5 &amp; notes</a></p></html>')
+        clean = monitor.archive_bytes(self.source, raw)
+        self.assertEqual(clean, b'<html><p><a href="#fn1">Chapter 5 &amp; notes</a></p></html>')
+        self.assertEqual(clean, monitor.archive_bytes(self.source, clean))
+
+    def test_unsafe_receipt_even_with_matching_hash(self):
+        raw = b"<html>Chapter 5<script>config</script></html>"
+        (self.root / "chapter.bin").write_bytes(raw)
+        with self.assertRaisesRegex(monitor.SourceError, "Unsafe"):
+            self.read(sha256=hashlib.sha256(raw).hexdigest())
+
+    def test_reject_missing_provenance(self):
+        with self.assertRaisesRegex(monitor.SourceError, "provenance"):
+            self.read(response_sha256=None)
+
+    def test_residual_key_and_broken_script_fail_closed(self):
+        for raw in (b"AIza" + b"x"*35, b"<script>unfinished"):
+            with self.assertRaises(monitor.SourceError):
+                monitor.archive_bytes(self.source, raw)
 
     def test_preserve_capture_time(self):
         self.assertEqual(self.read()[2], self.entry["retrieved_at"])

@@ -48,6 +48,11 @@ if __name__ == "__main__":
     if sys.version_info < (3, 12):
         sys.exit("Python 3.12+ required")
     check_sources()
+    from monitor import KEY
+    for folder in ("data", "reports", "corpus"):
+        for path in Path(folder).rglob("*"):
+            if path.is_file() and KEY.search(path.read_bytes()):
+                raise ValueError(f"Potential credential in {path}")
     for command in [
         [sys.executable, "-m", "unittest", "discover", "-s", "scripts/tests"],
         [sys.executable, "scripts/monitor.py", "--check"],

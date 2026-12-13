@@ -47,7 +47,7 @@ class MonitorTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             with patch.object(monitor, "ROOT", root), patch.object(monitor, "SNAPSHOTS", root / "snapshots"):
-                first, _, _ = monitor.store_snapshot(self.source(), b"z" * 200, "text/plain", "2026-01-01T00:00:00Z")
+                first, _, _ = monitor.store_snapshot(self.source(), b"<html>Required heading " + b"z" * 200 + b"</html>", "text/plain", "2026-01-01T00:00:00Z")
                 (root / first.content_path).write_bytes(b"changed")
                 with self.assertRaises(monitor.SourceError): monitor.verify_snapshot_integrity(self.source())
 
@@ -55,9 +55,9 @@ class MonitorTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             with patch.object(monitor, "ROOT", root), patch.object(monitor, "SNAPSHOTS", root / "snapshots"), patch.object(monitor, "CHANGES", root / "changes"), patch.object(monitor, "REPORTS", root / "reports"):
-                first, previous, diff = monitor.store_snapshot(self.source(), b"x" * 200, "text/plain", "2026-01-01T00:00:00Z")
+                first, previous, diff = monitor.store_snapshot(self.source(), b"<html>Required heading " + b"x" * 200 + b"</html>", "text/plain", "2026-01-01T00:00:00Z")
                 self.assertIsNone(previous); self.assertIsNone(diff)
-                second, previous, diff = monitor.store_snapshot(self.source(), b"y" * 200, "text/plain", "2026-01-02T00:00:00Z")
+                second, previous, diff = monitor.store_snapshot(self.source(), b"<html>Required heading " + b"y" * 200 + b"</html>", "text/plain", "2026-01-02T00:00:00Z")
                 self.assertEqual(previous.sha256, first.sha256)
                 self.assertEqual(diff["modified_blocks"], 1)
                 self.assertTrue((root / second.content_path).exists())
@@ -67,8 +67,8 @@ class MonitorTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             with patch.object(monitor, "ROOT", root), patch.object(monitor, "SNAPSHOTS", root / "snapshots"):
-                first, _, _ = monitor.store_snapshot(self.source(), b"z" * 200, "text/plain", "2026-01-01T00:00:00Z")
-                second, previous, diff = monitor.store_snapshot(self.source(), b"z" * 200, "text/plain", "2026-01-02T00:00:00Z")
+                first, _, _ = monitor.store_snapshot(self.source(), b"<html>Required heading " + b"z" * 200 + b"</html>", "text/plain", "2026-01-01T00:00:00Z")
+                second, previous, diff = monitor.store_snapshot(self.source(), b"<html>Required heading " + b"z" * 200 + b"</html>", "text/plain", "2026-01-02T00:00:00Z")
                 self.assertEqual(first, second); self.assertEqual(first, previous); self.assertIsNone(diff)
 
     def test_store_refuses_potential_personal_identifier(self):

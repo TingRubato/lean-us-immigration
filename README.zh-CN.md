@@ -22,6 +22,6 @@ python3.12 scripts/verify_all.py
 
 ## 如何复核变更
 
-按[来源清单](corpus/manifest.json)的编号查找 data/snapshots 中的原始文件和元数据。每日自动监测仅提出复核候选。复核者须对照原文、效力、适用时间与案件范围。医师专门路径已有独立模型，完整程序规则仍待建模。
+按[来源清单](corpus/manifest.json)的编号查找 data/snapshots 中的去除网页配置的 HTML、原始 PDF/XML 和元数据。HTML 同时记录原始响应与归档文件的 SHA-256。每日自动监测仅提出复核候选。复核者须对照原文、效力、适用时间与案件范围。医师专门路径已有独立模型，完整程序规则仍待建模。
 
 **每日监测**使用 NixOS 定时采集 USCIS 六份原文和司法部三份先例。GitHub Actions 拒绝超过或达到 24 小时的记录，并直接查询 eCFR 第 8 编 §204.5 和 §204.12。可运行 `python3.12 scripts/ecfr.py` 获取当前版本。详见[运行说明](docs/STATUS.md)和[自动建 PR 演练](https://github.com/TingRubato/lean-us-immigration/pull/1)。
