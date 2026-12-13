@@ -26,7 +26,7 @@ The collector runs from `~/.local/share/niw-relay` with copies of scripts/{monit
 
 Check `systemctl --user list-timers niw-relay.timer` and `journalctl --user -u niw-relay.service`. Run `systemctl --user start niw-relay.service` for immediate recovery. Stop the timer before moving publication to a different host. The Mac installer is an optional fallback only.
 
-The observations branch retains raw responses. For the USCIS updates index, changes confined to generated Drupal view instance identifiers do not create a draft. All other byte changes remain review candidates.
+The observations branch retains raw responses. For USCIS policy chapters and the updates index, changes confined to generated Drupal view instance identifiers do not create a draft. All other byte changes remain review candidates.
 
 Run `python3.12 scripts/monitor.py` and `python3.12 scripts/ecfr.py` from a clean checkout for direct acquisition. Run `python3.12 scripts/verify_all.py` offline after installation. Dispatch Monitor official sources on main for immediate hosted validation. Enable rehearsal only to generate a historical exercise draft.
 

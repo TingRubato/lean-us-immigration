@@ -256,7 +256,7 @@ def run(check_only: bool = False, delay_seconds: float = 1.0, relay=None) -> int
                     print(f"Agency receipt {stamp}")
                 else:
                     content, content_type = fetch(source)
-                if source["source_id"] == "uscis-policy-updates":
+                if source["source_id"].startswith("uscis-policy-") and source["format"] == "html":
                     prior = latest_snapshot(source["source_id"])
                     if prior and only_view_ids_changed((ROOT / prior.content_path).read_bytes(), content):
                         print("Transient view IDs only", source["source_id"], hashlib.sha256(content).hexdigest())
