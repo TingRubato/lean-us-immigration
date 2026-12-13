@@ -1,4 +1,4 @@
-"""[INPUT]: Lean sources, declaration register, snapshots, AAO annotations and regression tests.
+"""[INPUT]: Lean sources, declaration register, snapshots, AAO annotations and conditional Lean checks and regression tests.
 [OUTPUT]: Nonzero exit for an incomplete verification run.
 [POS]: Shared offline entry point after toolchain installation.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
@@ -60,5 +60,6 @@ if __name__ == "__main__":
         [sys.executable, "scripts/aao.py"],
         ["lake", "build"],
         ["lake", "env", "lean", "Audit.lean"],
+        [sys.executable, "scripts/check_aao.py"],
     ]:
         subprocess.run(command, check=True)

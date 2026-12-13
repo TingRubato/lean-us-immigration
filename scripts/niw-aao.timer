@@ -1,0 +1,13 @@
+# [INPUT]: UTC clock
+# [OUTPUT]: Daily service activation with missed-run recovery
+# [POS]: Schedule for the AAO index
+# [PROTOCOL]: Update this header on change, then check AGENTS.md
+[Unit]
+Description=Daily AAO incremental collection
+
+[Timer]
+OnCalendar=*-*-* 09:05:00 UTC
+Persistent=yes
+
+[Install]
+WantedBy=timers.target

@@ -28,4 +28,4 @@ python3.12 scripts/verify_all.py
 
 ## AAO 非先例裁决试点
 
-[首批四份公开裁决](docs/aao.md)包含两份上诉和两份动议裁决。运行 `python3.12 scripts/aao.py --sqlite niw.sqlite` 生成本地数据库。标注待独立复核，样本不适合估计获批率。
+[首批 100 份公开裁决](docs/aao.md)包括 88 份上诉裁决和 12 份动议裁决。查看[逐份比对结果](reports/aao/comparisons.csv)。运行 `python3.12 scripts/aao.py --sqlite niw.sqlite` 生成本地数据库。标注待独立复核，样本不适合估计获批率。

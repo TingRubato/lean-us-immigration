@@ -30,4 +30,4 @@ Start with the [source register](corpus/manifest.json). Match the source ID to t
 
 ## AAO research pilot
 
-[Explore four public NIW decisions](docs/aao.md) with page references and SQLite export. All annotations are pending review.
+[Explore 100 public NIW decisions and their Lean comparisons](docs/aao.md) with page references and SQLite export. All annotations are pending review.

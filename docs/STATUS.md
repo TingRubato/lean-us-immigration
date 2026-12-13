@@ -1,6 +1,6 @@
 # Research status · 2026-12-13
 
-v0.3 [AAO pilot](aao.md) includes two appeals and two motion decisions. The v0.2 policy monitor runs separately. Legal mappings remain pending independent review. No formal release or legal sign-off.
+v0.3 [AAO baseline](aao.md) includes 88 appeals and 12 motion decisions. Spark publishes additional observations independently. The scheduled AAO workflow checks the baseline prefix and generates a Lean comparison report. The v0.2 policy monitor runs separately. Legal mappings remain pending independent review. No formal release or legal sign-off.
 
 ## Verified scope
 

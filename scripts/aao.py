@@ -20,7 +20,8 @@ BASE = ("https://www.uscis.gov/sites/default/files/err/B5%20-%20Members%20of%20t
         "Decisions_Issued_in_")
 FIELDS = ("document", "decision_date", "retrieved_at", "sha256", "authority", "review_status",
           "proceeding", "order_page", "appeal", "reopen", "reconsider", "eb2",
-          "national_importance", "prong_two", "prong_three", "analysis_page", "eb2_page")
+          "national_importance", "prong_two", "prong_three", "analysis_page", "eb2_page",
+          "first_prong", "finding_page", "coding")
 ORDERS = {
     "appeal": {"appeal"},
     "combined_motion": {"reopen", "reconsider"},
@@ -53,20 +54,27 @@ def validate(rows):
         hashes.add(row["sha256"])
         if (row["authority"] != "aao_non_precedent" or row["review_status"] != "pending"
                 or row["proceeding"] not in ORDERS
-                or any(type(row[k]) is not int for k in ("analysis_page", "order_page"))
-                or not 1 <= row["analysis_page"] <= row["order_page"]):
-            raise ValueError("Invalid authority, procedure or pinpoint")
+                or row["coding"] not in {"pilot", "pattern_v1"}
+                or type(row["order_page"]) is not int or row["order_page"] < 1):
+            raise ValueError("Invalid authority, procedure or order page")
+        for key in ("analysis_page", "finding_page", "eb2_page"):
+            page = row[key]
+            if page is not None and (type(page) is not int or not 1 <= page <= row["order_page"]):
+                raise ValueError("Invalid pinpoint")
         for field in ("appeal", "reopen", "reconsider"):
             choices = {"sustained", "dismissed", "remanded"} if field == "appeal" else {"granted", "dismissed"}
             allowed = choices if field in ORDERS[row["proceeding"]] else {None}
             if row[field] not in allowed:
                 raise ValueError("Order does not match proceeding")
-        findings = tuple(row[k] for k in ("eb2", "national_importance", "prong_two", "prong_three"))
+        findings = tuple(row[k] for k in ("eb2", "national_importance", "prong_two", "prong_three", "first_prong"))
         if row["proceeding"] == "appeal":
-            if (any(value not in FINDINGS for value in findings)
-                    or type(row["eb2_page"]) is not int or not 1 <= row["eb2_page"] <= row["order_page"]):
+            if any(value not in FINDINGS for value in findings):
                 raise ValueError("Invalid appeal coding")
-        elif any(value is not None for value in (*findings, row["eb2_page"])):
+            for field, page in (("eb2", "eb2_page"), ("national_importance", "finding_page"),
+                                ("first_prong", "analysis_page")):
+                if row[field] not in {"unclear", "not_addressed"} and row[page] is None:
+                    raise ValueError("Missing finding pinpoint")
+        elif any(value is not None for value in (*findings, row["eb2_page"], row["finding_page"])):
             raise ValueError("Motion cannot supply a fresh merits observation")
 
 

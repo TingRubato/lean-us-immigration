@@ -21,7 +21,7 @@ class DecisionTests(unittest.TestCase):
                         authority="aao_non_precedent", review_status="pending",
                         proceeding="appeal", appeal="sustained", reopen=None, reconsider=None,
                         eb2="established", national_importance="established", prong_two="established",
-                        prong_three="established", analysis_page=2, order_page=3, eb2_page=1)
+                        prong_three="established", coding="pilot", first_prong="established", finding_page=2, analysis_page=2, order_page=3, eb2_page=1)
 
     def test_closed_schema(self):
         for edit in (dict(name="private"), dict(authority="precedent"), dict(review_status="binding"),

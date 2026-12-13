@@ -1,0 +1,22 @@
+# [INPUT]: Installed collector, Nix profile, Poppler and repository deploy key
+# [OUTPUT]: Pending AAO metadata in the GitHub data branch
+# [POS]: Unprivileged systemd user service triggered by niw-aao.timer
+# [PROTOCOL]: Update this header on change, then check AGENTS.md
+[Unit]
+Description=Collect public AAO decision metadata
+StartLimitIntervalSec=2h
+StartLimitBurst=4
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/.local/share/niw-relay
+Environment=PATH=%h/.local/share/niw-relay/poppler/bin:/etc/profiles/per-user/%u/bin:/run/current-system/sw/bin
+Environment=NIW_DEPLOY_KEY=%h/.local/share/niw-relay/keys/relay
+Environment=GIT_CONFIG_GLOBAL=/dev/null
+Environment=GIT_CONFIG_NOSYSTEM=1
+ExecStart=/etc/profiles/per-user/%u/bin/python3 -EBu scripts/collect_aao.py
+TimeoutStartSec=20min
+Restart=on-failure
+RestartSec=15min
+UMask=0077
+NoNewPrivileges=yes

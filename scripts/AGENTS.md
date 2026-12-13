@@ -1,13 +1,20 @@
 # scripts / L2
 Parent [AGENTS.md](../AGENTS.md)
 
+- discover_aao.py reads the B5 index and extracts controlled findings with PDF page references.
+- collect_aao.py extends the Spark checkpoint and publishes pending metadata.
+- niw-aao.service runs the incremental collector in the user profile.
+- niw-aao.timer schedules daily AAO discovery at 09:05 UTC.
+- check_aao.py checks the accepted prefix and generates Lean obligations and a CSV.
+- tests/test_collect_aao.py exercises exclusion, order extraction and idempotence.
+- tests/test_check_aao.py checks calibration coverage and contradictory findings.
 - aao.py validates public decision annotations, verifies official PDF hashes and builds SQLite.
 - tests/test_aao.py checks privacy, duplicate records, procedural separation and digest drift.
 - monitor.py filters HTML, checks text and links, and verifies archive provenance.
 - ecfr.py resolves Title 8 currency, section history and dated XML.
 - tests/test_ecfr.py checks section and history validation.
 - rehearse.py compares archived policy alerts for a manual draft PR exercise.
-- relay.py publishes filtered USCIS HTML and unchanged official PDFs and retrieval metadata on a separate branch.
+- relay.py publishes AAO metadata separately from filtered USCIS HTML and unchanged official PDFs and retrieval metadata on a separate branch.
 - niw-relay.service runs the NixOS collector with a repository deploy key.
 - niw-relay.timer schedules a persistent daily UTC refresh.
 - install_relay.py installs the reviewed collector in the macOS user domain.

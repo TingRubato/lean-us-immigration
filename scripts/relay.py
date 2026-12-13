@@ -46,7 +46,7 @@ def collect(directory):
     (directory / "receipt.json").write_text(receipt)
 
 
-def publish(directory):
+def publish(directory, branch=BRANCH):
     env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
     remote = REMOTE
     if key := env.get("NIW_DEPLOY_KEY"):
@@ -64,15 +64,26 @@ def publish(directory):
                                         "credential.helper=!gh auth git-credential", *args],
                                        cwd=directory, env=env, text=True).strip()
 
-    git("init", "-q", "-b", BRANCH)
+    git("init", "-q", "-b", branch)
     git("remote", "add", "origin", remote)
-    if git("ls-remote", "--heads", "origin", f"refs/heads/{BRANCH}"):
-        git("fetch", "-q", "--depth=1", "origin", f"refs/heads/{BRANCH}")
+    exists = git("ls-remote", "--heads", "origin", f"refs/heads/{branch}")
+    if exists:
+        git("fetch", "-q", "--depth=1", "origin", f"refs/heads/{branch}")
         git("update-ref", "HEAD", "FETCH_HEAD")
-    git("add", "--", "receipt.json", "*.bin")
+    if branch == "observations/aao":
+        if exists:
+            before = json.loads(git("show", "HEAD:niw.json"))
+            after = json.loads((directory / "niw.json").read_text())
+            if before == after:
+                return
+            if before != after[:len(before)]:
+                raise monitor.SourceError("Refusing to replace AAO history")
+        git("add", "--", "niw.json")
+    else:
+        git("add", "--", "receipt.json", "*.bin")
     git("-c", "user.name=TingRubato", "-c", "user.email=TingRubato@users.noreply.github.com",
-        "commit", "-qm", "Record official USCIS and DOJ retrieval")
-    git("push", "origin", f"HEAD:refs/heads/{BRANCH}")
+        "commit", "-qm", "Record official source observations")
+    git("push", "origin", f"HEAD:refs/heads/{branch}")
     print("Published", git("rev-parse", "HEAD"), flush=True)
 
 
