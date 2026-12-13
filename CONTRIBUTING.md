@@ -1,0 +1,7 @@
+# Contributing
+
+Use public official sources only. Open an issue with the pinpoint, version, applicable forum, competing readings and a synthetic example. Distinguish legal claims from engineering assumptions. Provide the source ID and hash for archived text.
+
+For rule changes, update docs/legal-mapping.md, add a universal theorem and test a boundary or countermodel. Run `python3.12 scripts/verify_all.py`. State the verification result and outstanding legal questions in the PR.
+
+For a monitoring PR, inspect source authenticity, scope, effective dates, rescissions, page layout and any omitted text. Reject incomplete snapshots. Record the reviewer conclusion separately from machine hints. Review any resulting model change in its own PR. Never merge a change solely because verification passed.

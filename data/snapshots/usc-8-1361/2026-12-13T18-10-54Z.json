@@ -1,0 +1,11 @@
+{
+  "byte_count": 9018,
+  "canonical_url": "https://uscode.house.gov/us/usc/t8/s1361/",
+  "content_path": "data/snapshots/usc-8-1361/2026-12-13T18-10-54Z.bin",
+  "content_type": "text/html",
+  "response_sha256": "e66d9b771ee9ce0314cf23e7fa82cc573833bd9f590f6cc66d8e565507682d57",
+  "retrieved_at": "2026-12-13T18:10:54Z",
+  "sha256": "af6fa28ed821ebec0596866eb8e654b2b598c13234f7f59fb1ed62751c982a50",
+  "source_id": "usc-8-1361",
+  "transformation": "legal-html-v1"
+}

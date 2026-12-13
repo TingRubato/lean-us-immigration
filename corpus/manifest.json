@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "uscis-policy-manual-v6-pf-ch5",
+      "title": "USCIS Policy Manual, Volume 6, Part F, Chapter 5: Advanced Degree or Exceptional Ability",
+      "authority_type": "agency_policy_guidance",
+      "canonical_url": "https://www.uscis.gov/policy-manual/volume-6-part-f-chapter-5",
+      "identity_terms": [
+        "National Interest Waivers",
+        "Dhanasar"
+      ],
+      "published_at": null,
+      "effective_from": null,
+      "effective_until": null,
+      "jurisdiction": "United States",
+      "supersedes": [],
+      "review_status": "pending",
+      "format": "html"
+    },
+    {
+      "source_id": "usc-8-1153-b-2",
+      "title": "8 U.S.C. 1153(b)(2)",
+      "authority_type": "statute",
+      "canonical_url": "https://uscode.house.gov/us/usc/t8/s1153/",
+      "identity_terms": [
+        "Allocation of immigrant visas",
+        "National interest waiver"
+      ],
+      "published_at": null,
+      "effective_from": null,
+      "effective_until": null,
+      "jurisdiction": "United States",
+      "supersedes": [],
+      "review_status": "pending",
+      "format": "html"
+    },
+    {
+      "source_id": "cfr-2025-8-204-5-k",
+      "title": "8 CFR 204.5(k), 2025 annual edition",
+      "authority_type": "regulation",
+      "canonical_url": "https://www.govinfo.gov/content/pkg/CFR-2025-title8-vol1/xml/CFR-2025-title8-vol1-sec204-5.xml",
+      "identity_terms": [
+        "<CFRGRANULE",
+        "204.5",
+        "progressive experience"
+      ],
+      "published_at": null,
+      "effective_from": null,
+      "effective_until": null,
+      "jurisdiction": "United States",
+      "supersedes": [],
+      "review_status": "pending",
+      "format": "xml"
+    },
+    {
+      "source_id": "aao-dhanasar-26-i-and-n-dec-884",
+      "title": "Matter of Dhanasar, 26 I&N Dec. 884 (AAO 2016)",
+      "authority_type": "administrative_precedent_decision",
+      "canonical_url": "https://www.justice.gov/eoir/page/file/920996/dl",
+      "identity_terms": [
+        "Dhanasar",
+        "Interim Decision #3882"
+      ],
+      "published_at": "2016-12-27",
+      "effective_from": "2016-12-27",
+      "effective_until": null,
+      "jurisdiction": "United States",
+      "supersedes": [
+        "nysdot"
+      ],
+      "review_status": "pending",
+      "format": "pdf"
+    },
+    {
+      "source_id": "usc-8-1361",
+      "title": "8 USC 1361",
+      "authority_type": "statute",
+      "canonical_url": "https://uscode.house.gov/us/usc/t8/s1361/",
+      "identity_terms": [
+        "1361",
+        "Burden of proof upon alien"
+      ],
+      "published_at": null,
+      "effective_from": null,
+      "effective_until": null,
+      "jurisdiction": "United States",
+      "supersedes": [],
+      "review_status": "pending",
+      "format": "html"
+    },
+    {
+      "source_id": "nysdot",
+      "title": "NYSDOT, 22 I&N Dec. 215",
+      "authority_type": "administrative_precedent_decision",
+      "canonical_url": "https://www.justice.gov/sites/default/files/eoir/legacy/2014/07/25/3363.pdf",
+      "identity_terms": [
+        "Interim Decision #3363",
+        "New York State"
+      ],
+      "published_at": "1998-08-07",
+      "effective_from": "1998-08-07",
+      "effective_until": "2016-12-27",
+      "jurisdiction": "United States",
+      "supersedes": [],
+      "review_status": "pending",
+      "format": "pdf"
+    },
+    {
+      "source_id": "chawathe",
+      "title": "Matter of Chawathe, 25 I&N Dec. 369",
+      "authority_type": "administrative_precedent_decision",
+      "canonical_url": "https://www.justice.gov/sites/default/files/eoir/legacy/2014/07/25/3700.pdf",
+      "identity_terms": [
+        "Interim Decision #3700",
+        "Chawathe"
+      ],
+      "published_at": "2010-10-20",
+      "effective_from": "2010-10-20",
+      "effective_until": null,
+      "jurisdiction": "United States",
+      "supersedes": [],
+      "review_status": "pending",
+      "format": "pdf"
+    },
+    {
+      "source_id": "pa-2022-02",
+      "title": "USCIS NIW guidance",
+      "authority_type": "agency_policy_guidance",
+      "canonical_url": "https://www.uscis.gov/sites/default/files/document/policy-manual-updates/20220121-NationalInterestWaivers.pdf",
+      "identity_terms": [
+        "PA-2022-02",
+        "National Interest Waivers"
+      ],
+      "published_at": "2022-01-21",
+      "effective_from": "2022-01-21",
+      "effective_until": null,
+      "jurisdiction": "United States",
+      "supersedes": [],
+      "review_status": "pending",
+      "format": "pdf"
+    },
+    {
+      "source_id": "pa-2025-03",
+      "title": "USCIS second preference NIW guidance",
+      "authority_type": "agency_policy_guidance",
+      "canonical_url": "https://www.uscis.gov/sites/default/files/document/policy-manual-updates/20250115-Employment-BasedNationalInterestWaivers.pdf",
+      "identity_terms": [
+        "PA-2025-03",
+        "National Interest Waiver"
+      ],
+      "published_at": "2025-01-15",
+      "effective_from": "2025-01-15",
+      "effective_until": null,
+      "jurisdiction": "United States",
+      "supersedes": [],
+      "review_status": "pending",
+      "format": "pdf"
+    }
+  ]
+}
