@@ -27,3 +27,7 @@ The first run downloads Lean 4.36.0 through elan. There are no external Lake or 
 ## Review a change
 
 Start with the [source register](corpus/manifest.json). Match the source ID to timestamped metadata and filtered HTML or original PDF/XML bytes in data/snapshots. Daily Actions runs produce review candidates. USCIS and DOJ collection depends on a scheduled NixOS collector. Actions rejects stale receipts and retrieves [current eCFR sections](data/ecfr/) directly. See [operations and limitations](docs/STATUS.md). Inspect both versions, legal authority, effective date and affected cases before proposing model changes. See [contributing](CONTRIBUTING.md) and [source terms](NOTICE).
+
+## AAO research pilot
+
+[Explore four public NIW decisions](docs/aao.md) with page references and SQLite export. All annotations are pending review.

@@ -1,6 +1,8 @@
 # scripts / L2
 Parent [AGENTS.md](../AGENTS.md)
 
+- aao.py validates public decision annotations, verifies official PDF hashes and builds SQLite.
+- tests/test_aao.py checks privacy, duplicate records, procedural separation and digest drift.
 - monitor.py filters HTML, checks text and links, and verifies archive provenance.
 - ecfr.py resolves Title 8 currency, section history and dated XML.
 - tests/test_ecfr.py checks section and history validation.

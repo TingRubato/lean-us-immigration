@@ -1,6 +1,6 @@
 # Research status · 2026-12-13
 
-v0.2 monitoring implementation. Legal mappings remain pending independent review. No formal release or legal sign-off.
+v0.3 [AAO pilot](aao.md) includes two appeals and two motion decisions. The v0.2 policy monitor runs separately. Legal mappings remain pending independent review. No formal release or legal sign-off.
 
 ## Verified scope
 
@@ -34,4 +34,4 @@ For HTML, `response_sha256` fingerprints the original HTTP body and `sha256` cov
 
 Run `python3.12 scripts/monitor.py` and `python3.12 scripts/ecfr.py` from a clean checkout for direct acquisition. Run `python3.12 scripts/verify_all.py` offline after installation. Dispatch Monitor official sources on main for immediate hosted validation. Enable rehearsal only to generate a historical exercise draft.
 
-Future work includes physician documentary and adjustment rules, later procedure alerts, historical replay and non-precedent AAO calibration.
+Future work includes physician documentary and adjustment rules, later procedure alerts, historical replay and broader AAO sampling and independent coding review.

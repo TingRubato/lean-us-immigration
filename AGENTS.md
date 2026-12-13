@@ -23,5 +23,6 @@ Use kernel-checked proofs and universal statements with boundary cases. No sorry
 
 - Lean 4.36.0 and Lake load USImmigration.lean and USImmigration/. Audit.lean inspects the imported environment.
 - Python 3.12+ scripts/ verify corpus/manifest.json and data/snapshots/. Changes produce data/changes/ and reports/policy-changes/.
+- data/decisions/ contains AAO non-precedent annotations for offline validation and SQLite export.
 - data/ecfr/ stores dated Title 8 sections and version history. The observations/uscis branch supplies USCIS and DOJ captures to the monitor.
 - docs/ records research scope and bilingual milestones. .github/workflows/ runs verification and daily monitoring.
