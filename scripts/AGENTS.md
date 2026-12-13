@@ -2,6 +2,12 @@
 Parent [AGENTS.md](../AGENTS.md)
 
 - monitor.py fetches allowlisted sources and checks stored bytes.
+- ecfr.py resolves Title 8 currency, section history and dated XML.
+- tests/test_ecfr.py checks section and history validation.
+- rehearse.py compares archived policy alerts for a manual draft PR exercise.
+- relay.py publishes fresh USCIS bytes and retrieval metadata on a separate branch.
+- install_relay.py installs the reviewed collector in the macOS user domain.
+- tests/test_relay.py checks receipt age, identity and completeness.
 - diff.py normalizes text and emits review hints and Markdown.
 - verify_all.py checks the register, test suite, snapshots, build and audit.
 - tests/test_diff.py exercises markup, wording and binary comparisons.

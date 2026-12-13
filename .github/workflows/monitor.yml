@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '27 10 * * *'
   workflow_dispatch:
+    inputs:
+      rehearsal:
+        description: Compare archived alerts and open an exercise draft
+        type: boolean
+        default: false
 concurrency: official-sources
 permissions:
   contents: write
@@ -17,33 +22,51 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
-      - run: python scripts/monitor.py --check
-      - id: fetch
-        continue-on-error: true
-        run: python scripts/monitor.py
-      - id: changes
+      - run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils elan
+      - name: Verify the accepted archive
+        run: python scripts/monitor.py --check
+      - name: Read data-only branch without running its code
         run: |
-          if [[ -n "$(git status --porcelain -- data reports)" ]]; then
-            echo 'found=true' >> "$GITHUB_OUTPUT"
-          fi
-      - if: steps.changes.outputs.found
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y elan
-          python scripts/verify_all.py
-      - if: steps.changes.outputs.found
+          git fetch --depth=1 origin refs/heads/observations/uscis
+          git rev-parse FETCH_HEAD
+          mkdir "$RUNNER_TEMP/observations"
+          git archive FETCH_HEAD -- receipt.json '*.bin' | tar -x -C "$RUNNER_TEMP/observations"
+      - name: Check USCIS receipts and retrieve other official sources
+        run: python scripts/monitor.py --relay "$RUNNER_TEMP/observations"
+      - name: Discover current Title 8 and compare sections
+        run: python scripts/ecfr.py
+      - name: Validate all candidate data and Lean proofs
+        run: python scripts/verify_all.py
+      - if: inputs.rehearsal
+        run: python scripts/rehearse.py
+      - name: Open review PR only for verified changes
         env:
           GH_TOKEN: ${{ github.token }}
+          REHEARSAL: ${{ inputs.rehearsal }}
         run: |
+          title='Review official source snapshots'
+          body='Pending human review. Check official identity, scope, effective dates and changed text. No model edits.'
+          if [[ "$REHEARSAL" == true ]]; then
+            title='[Exercise] Compare archived USCIS NIW alerts'
+            body='Historical rehearsal only. No current change asserted. Close without merging.'
+            git add reports/rehearsal
+          else
+            git add data
+            if test -d reports; then git add reports; fi
+          fi
+          if git diff --cached --quiet; then
+            echo "No candidate changes"
+            exit 0
+          fi
+          existing=$(gh pr list --state open --base main --json title,url --jq ".[] | select(.title == \"$title\") | .url")
+          if [[ -n "$existing" ]]; then
+            echo "::error::Pending review at $existing. Compare again after disposition."
+            exit 1
+          fi
           branch="monitor/sources-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git switch -c "$branch"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data
-          if test -d reports; then git add reports; fi
-          git commit -m 'Archive official source candidates for human review'
+          git commit -m "$title"
           git push origin "$branch"
-          gh pr create --base main --head "$branch" --title 'Review official source snapshots' \
-            --body 'Check the run for partial retrieval failures. Verify identity, legal scope, effective dates and changes manually. No rule changes are included.'
-      - if: always() && steps.fetch.outcome == 'failure'
-        run: exit 1
+          gh pr create --draft --base main --head "$branch" --title "$title" --body "$body"
