@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- [INPUT]: Static findings data. [OUTPUT]: Research explorer.
+[POS]: Pages entry point. [PROTOCOL]: Update this header on change, then check AGENTS.md -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIW findings · Lean US Immigration</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><nav>
+<strong><i class="mark" aria-hidden="true"></i>Lean US Immigration</strong>
+<a href="https://github.com/TingRubato/lean-us-immigration/blob/main/docs/aao.md">Methodology</a>
+<a href="https://github.com/TingRubato/lean-us-immigration">GitHub ↗</a>
+</nav></header>
+<main>
+<div class="intro">
+<div><small>EB-2 NATIONAL INTEREST WAIVER</small>
+<h1>Appeal findings</h1></div>
+<span id="date">Loading findings…</span>
+</div>
+<p id="summary" role="status"></p>
+<section hidden id="explorer">
+<div class="toolbar"><div id="tabs"><button id="deferred">Previously deferred</button><button id="all">All appeals</button></div>
+<button id="motion"></button></div>
+<select hidden id="element" aria-label="Dhanasar element"></select>
+<div class="flow">
+<div class="source"><b id="total"></b><span>appeals</span></div>
+<canvas aria-hidden="true"></canvas>
+<div id="groups"></div>
+</div>
+<div class="caption">Each strand represents one appeal. Select a group to inspect the decisions and PDF citations.</div>
+</section>
+<div class="heading"><h2>Dhanasar findings</h2><span id="scope"></span></div>
+<div id="legend"></div><div id="fields"></div>
+<p class="note">These non-precedent AAO decisions have machine-coded findings pending review. Lean checks conditional implications of the coded findings. The counts describe evidence assessments and do not predict approval.</p>
+<footer><a href="https://github.com/TingRubato/lean-us-immigration/blob/main/reports/aao/candidate-review.md">Read eight case comparisons ↗</a>
+<a href="data.json" download>Download data ↓</a><a id="revision"></a></footer>
+</main>
+<dialog><form method="dialog"><button aria-label="Close">×</button></form><h2 id="title"></h2>
+<p id="description"></p><div id="documents"></div></dialog>
+</body></html>

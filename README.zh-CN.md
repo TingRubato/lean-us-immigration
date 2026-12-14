@@ -1,6 +1,6 @@
 # 美国移民法形式化研究
 
-[English](README.md) · [法律来源与解释](docs/legal-mapping.md) · [项目状态](docs/STATUS.md) · [路线图](docs/zh-CN/ROADMAP.md)
+[English](README.md) · [交互式研究发现](https://tingrubato.github.io/lean-us-immigration/) · [法律来源与解释](docs/legal-mapping.md) · [项目状态](docs/STATUS.md) · [路线图](docs/zh-CN/ROADMAP.md)
 
 本项目从一般及医师 EB-2 国家利益豁免（NIW）入手，用 Lean 4 验证法律模型中的逻辑推论，并记录官方文本变化。仅供研究，不提供个案法律意见，也不预测审批结果。
 

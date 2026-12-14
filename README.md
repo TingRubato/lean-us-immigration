@@ -1,6 +1,6 @@
 # lean-us-immigration
 
-[简体中文](README.zh-CN.md) · [Legal mapping](docs/legal-mapping.md) · [Status](docs/STATUS.md) · [Roadmap](docs/ROADMAP.md)
+[简体中文](README.zh-CN.md) · [Interactive findings](https://tingrubato.github.io/lean-us-immigration/) · [Legal mapping](docs/legal-mapping.md) · [Status](docs/STATUS.md) · [Roadmap](docs/ROADMAP.md)
 
 Open-source formal verification and policy change tracking for U.S. immigration law, starting with general and physician EB-2 National Interest Waivers.
 
