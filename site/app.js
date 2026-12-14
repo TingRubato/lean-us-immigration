@@ -1,5 +1,5 @@
-// [INPUT]: Published AAO coverage, annotations and Lean evaluations.
-// [OUTPUT]: Animated appeal flows, finding counts and PDF links.
+// [INPUT]: Published AAO coverage, case narratives, annotations and Lean evaluations.
+// [OUTPUT]: Case comparisons, animated appeal flows, finding counts and PDF links.
 // [POS]: Pages explorer. [PROTOCOL]: Update this header on change, then check AGENTS.md
 const get = id => document.getElementById(id)
 const fields = {
@@ -42,6 +42,16 @@ function inspect(title, description, rows) {
   for (const row of rows) {
     const article = element('article', '', list)
     const url = dataset.pdfBase + row.document.slice(5, 9) + '/' + row.document
+    const story = dataset.cases[row.document]
+    if (story) {
+      const read = element('button', story.title + ' →', article)
+      read.className = 'readCase'
+      read.onclick = () => {
+        dialog.close()
+        location.hash = row.document
+        showDocument(row.document)
+      }
+    }
     element('a', row.document + ' ↗', article).href = url
     for (const [key, finding] of Object.entries(row.findings)) {
       if (!finding) continue
@@ -170,14 +180,12 @@ async function start() {
   const response = await fetch('data.json')
   if (!response.ok) throw Error(response.status)
   dataset = await response.json()
-  const {coverage, date, commit} = dataset
-  const counts = coverage.previously_deferred.counts
+  const {date, commit} = dataset
   get('date').textContent = 'Snapshot · ' + date
   get('revision').textContent = commit.slice(0, 7) + ' ↗'
   get('revision').href = 'https://github.com/TingRubato/lean-us-immigration/commit/' + commit
-  const checked = counts.negative_witness + counts.affirmative_witness
-  element('strong', checked + ' previously deferred appeals', get('summary'))
-  get('summary').append(' now support conditional Lean checks. ' + coverage.analyzed_appeals + ' appeals analyzed.')
+  element('strong', 'What do citations actually show?', get('summary'))
+  get('summary').append(' In one appeal, citations corroborated a physician’s contributions. In another, 122 of 123 citations were to a paper on conductive wood, far from the proposed drug research.')
   for (const [name, color] of Object.values(statuses)) {
     element('span', name, get('legend')).style.setProperty('--color', color)
   }
@@ -192,6 +200,7 @@ async function start() {
   get('motion').onclick = () => { moving = !moving; motionLabel(); draw(performance.now()) }
   motionLabel()
   setupFindings()
+  setupCases()
   choose(true)
   new ResizeObserver(layout).observe(canvas.parentElement)
   dialog.onclose = document.onvisibilitychange = () => draw(performance.now())
@@ -305,4 +314,76 @@ function renderProof() {
   get('code').textContent = source.code
   get('theorem').href = 'https://github.com/TingRubato/lean-us-immigration/blob/' +
     dataset.commit + '/USImmigration/NIW.lean#L' + source.line
+}
+
+function showDocument(name) {
+  if (!Object.hasOwn(dataset.cases, name)) return
+  const card = get('pair').querySelector('[data-group="' + dataset.cases[name].status + '"]')
+  const select = card.querySelector('select')
+  select.value = name
+  select.onchange()
+  card.scrollIntoView({block: 'start'})
+  select.focus({preventScroll: true})
+}
+
+function caseColumn(status, preferred) {
+  const entries = Object.entries(dataset.cases).filter(([, story]) => story.status === status)
+  entries.sort(([left, a], [right, b]) =>
+    Number(right === preferred) - Number(left === preferred) || a.title.localeCompare(b.title, 'en'))
+  const card = element('div', '', get('pair'))
+  card.dataset.group = status
+  card.style.setProperty('--tone', statuses[status][1])
+  const heading = element('div', '', card)
+  heading.className = 'caseHeading'
+  const label = statuses[status][0]
+  element('strong', label, heading)
+  const controls = element('div', '', heading)
+  const previous = element('button', '←', controls)
+  const index = element('span', '', controls)
+  const next = element('button', '→', controls)
+  const select = element('select', '', card)
+  select.setAttribute('aria-label', label + ' cases')
+  for (const [name, story] of entries) element('option', story.title, select).value = name
+  const content = element('div', '', card)
+  content.setAttribute('aria-live', 'polite')
+  select.onchange = (updateLink = true) => {
+    const name = select.value
+    if (updateLink) history.replaceState(null, "", "#" + name)
+    const story = dataset.cases[name]
+    const url = dataset.pdfBase + story.date.slice(0, 4) + '/' + name
+    content.replaceChildren()
+    heading.firstChild.textContent = name === 'NOV022022_03B5203.pdf' ? 'Mixed · school not established' : label
+    element('h3', story.title, content).className = 'mobileTitle'
+    index.textContent = (select.selectedIndex + 1) + ' / ' + entries.length
+    element('div', story.theme + '  ·  ' + story.date + '  ·  Appeal ' + story.order, content).className = 'caseMeta'
+    for (const [field, title] of [['work', 'Proposed work'], ['evidence', 'Evidence submitted'], ['reasoning', 'How AAO weighed it']]) {
+      element('h3', title, content)
+      element('p', story[field], content)
+    }
+    const sources = element('div', 'Official PDF', content)
+    sources.className = 'casePages'
+    for (const page of story.pages) element('a', 'p. ' + page, sources).href = url + '#page=' + page
+    element('a', 'Order ↗', sources).href = url + '#page=' + story.orderPage
+    const link = element('a', 'Case link', sources)
+    link.href = '#' + name
+  }
+  for (const [button, step] of [[previous, -1], [next, 1]]) {
+    button.setAttribute('aria-label', (step === 1 ? 'Next' : 'Previous') + ' case · ' + label)
+    button.onclick = () => {
+      select.selectedIndex = (select.selectedIndex + step + entries.length) % entries.length
+      select.onchange()
+    }
+  }
+  select.onchange(false)
+  return entries.length
+}
+
+function setupCases() {
+  get('cases').hidden = false
+  const positive = caseColumn('established', 'DEC172024_04B5203.pdf')
+  const negative = caseColumn('not_established', 'JUN092026_01B5203.pdf')
+  const total = dataset.records.length
+  get('caseScope').textContent = `Of ${total} appeals, ${positive} were coded established and ${negative} not established on this question, including one split finding. The remaining ${total - positive - negative} had no definitive label. These non-precedent decisions cannot tell us the odds of approval.`
+  window.addEventListener('hashchange', () => showDocument(location.hash.slice(1)))
+  showDocument(location.hash.slice(1))
 }

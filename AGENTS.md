@@ -25,5 +25,5 @@ Use kernel-checked proofs and universal statements with boundary cases. No sorry
 - Python 3.12+ scripts/ verify corpus/manifest.json and data/snapshots/. Changes produce data/changes/ and reports/policy-changes/.
 - data/decisions/ contains AAO non-precedent annotations for SQLite and Lean comparisons. observations/aao carries pending additions. reports/aao/ contains comparison results, page-cited reasoning and candidate pairs.
 - data/ecfr/ stores dated Title 8 sections and version history. The observations/uscis branch supplies USCIS and DOJ captures to the monitor.
-- site/ visualizes AAO findings. scripts/build_pages.py validates the reports and stages the GitHub Pages dashboard.
+- site/ compares case stories and visualizes AAO findings and Lean scenarios. scripts/build_pages.py validates the reports and stages the GitHub Pages dashboard.
 - docs/ records research scope and bilingual milestones. .github/workflows/ runs verification and daily monitoring.

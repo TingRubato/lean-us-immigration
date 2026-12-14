@@ -1,4 +1,4 @@
-/* [INPUT]: Explorer markup. [OUTPUT]: Responsive chart layout.
+/* [INPUT]: Explorer markup. [OUTPUT]: Responsive case comparisons and chart layout.
 [POS]: Pages styles. [PROTOCOL]: Update this header on change, then check AGENTS.md */
 *{box-sizing:border-box}
 :root{color-scheme:dark;--line:#293342;--muted:#a6b3c6;--mint:#68e6c6}
@@ -119,3 +119,37 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#badbff}
 #first:after{content:'';position:absolute;bottom:-15px;left:50%;height:14px;border-left:1px solid #61748b}
 #proof summary{overflow-wrap:anywhere}
 #proof label{min-width:0}
+
+/* Side-by-side second-prong decisions */
+.caseHeading,#pair .caseHeading div,.casePages{display:flex;align-items:center;gap:12px}
+.caseHeading{justify-content:space-between}
+#cases{margin-top:32px}
+#cases a,.readCase{color:var(--mint);font-size:14px}
+#cases a:hover,.readCase:hover{text-decoration:underline}
+.guide{color:var(--muted);font-size:15px;max-width:860px;margin-top:9px}
+#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:21px 0 16px}
+#pair>div{background:linear-gradient(155deg,color-mix(in srgb,var(--tone) 8%,#101826),#101826 54%);border:1px solid var(--line);border-top:3px solid var(--tone);padding:20px 24px;border-radius:14px;scroll-margin-top:16px}
+#pair strong{color:var(--tone);font-size:17px}
+#pair button{width:34px;height:34px;border:1px solid #526076;border-radius:50%;font-size:18px}
+#pair button:hover{border-color:var(--tone);color:var(--tone)}
+#pair select{width:100%;font-size:17px;font-weight:600;padding:12px;background:#0b1320}
+.caseMeta,#pair span{color:#afbed1;font:13px/1.5 ui-monospace,Menlo,monospace}
+.caseMeta{margin-top:10px}
+#pair h3{font-size:15px;margin:18px 0 3px;color:var(--tone)}
+#pair p{color:#dce4ee;font-size:16px}
+.casePages{margin-top:20px;padding-top:14px;border-top:1px solid #344156;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.casePages a:last-child{margin-left:auto}
+.readCase{display:block;text-align:left;font-size:16px;font-weight:600;margin-bottom:8px}
+@media(max-width:800px){
+#pair{grid-template-columns:100%}
+#pair>div{padding:16px}
+#cases>.caseHeading{align-items:start;flex-direction:column;gap:6px}
+#pair .caseHeading div{gap:6px}
+#pair select{font-size:15px}
+}
+
+.mobileTitle{display:none}
+@media(max-width:1100px){
+#pair .mobileTitle{display:block;color:white;font-size:19px}
+#pair .caseHeading{flex-wrap:wrap}
+}

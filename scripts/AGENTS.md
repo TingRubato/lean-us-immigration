@@ -2,7 +2,7 @@
 Parent [AGENTS.md](../AGENTS.md)
 
 - backfill_aao.py collects historical strata and publishes validated checkpoint records.
-- build_pages.py validates AAO coverage and Lean scenarios, then stages findings and theorem excerpts for GitHub Pages.
+- build_pages.py validates case narratives against AAO findings, checks coverage and Lean scenarios, then stages findings and theorem excerpts for GitHub Pages.
 - aao_reasons.py extracts page-cited Dhanasar findings and evidence topic indicators from PDFs.
 - enrich_aao.py rechecks decision hashes, prioritizes deferred merits appeals and resumes batch reasoning extraction.
 - compare_aao.py finds differing coded findings among decisions with shared evidence topics.

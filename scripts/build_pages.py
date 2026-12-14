@@ -1,10 +1,10 @@
-"""[INPUT]: Committed AAO reports, Lean NIW definitions, site assets and Git history.
+"""[INPUT]: Committed AAO reports and case narratives, Lean NIW definitions, site assets and Git history.
 [OUTPUT]: GitHub Pages assets with validated findings and Lean-checked scenarios.
 [POS]: Stages the findings dashboard independently of live AAO collection.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
 import argparse
-from datetime import date
+from datetime import date, datetime
 from itertools import product
 import json
 from pathlib import Path
@@ -72,6 +72,30 @@ def checked_scenarios():
     return cases
 
 
+def validated_stories(stories, reasons):
+    expected = {name: finding for name, row in reasons.items()
+                if (finding := row["findings"]["well_positioned"])
+                and finding["status"] in {"established", "not_established"}}
+    if not isinstance(stories, dict) or stories.keys() != expected.keys():
+        raise ValueError("Case stories must cover all explicit positioning findings")
+    prose = {"title", "work", "evidence", "reasoning", "theme"}
+    fields = prose | {"date", "pages", "order", "orderPage", "sha256", "status"}
+    for name, story in stories.items():
+        if not isinstance(story, dict) or story.keys() != fields:
+            raise ValueError(f"Invalid story fields for {name}")
+        pages = story["pages"]
+        if (story["status"] != expected[name]["status"]
+                or story["sha256"] != reasons[name]["sha256"]
+                or story["date"] != datetime.strptime(name[:9], "%b%d%Y").date().isoformat()
+                or story["order"] not in ("sustained", "dismissed")
+                or any(not isinstance(story[k], str) or not story[k].strip() for k in prose)
+                or type(story["orderPage"]) is not int or not isinstance(pages, list)
+                or any(type(p) is not int or not 1 <= p <= story["orderPage"] for p in pages)
+                or pages != sorted(set(pages)) or expected[name]["page"] not in pages):
+            raise ValueError(f"Invalid story or provenance for {name}")
+    return stories
+
+
 def dashboard_data():
     records = load_json(RECORDS)
     reasons = validate_reasoning(records)
@@ -93,6 +117,7 @@ def dashboard_data():
     return {
         "coverage": coverage,
         "records": records,
+        "cases": validated_stories(load_json(REPORTS / "case-stories.json"), reasons),
         "date": date.fromisoformat(report_date).isoformat(),
         "commit": git("rev-parse", "HEAD"),
         "pdfBase": BASE,

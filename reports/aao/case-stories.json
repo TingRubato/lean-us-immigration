@@ -1,0 +1,638 @@
+{
+  "AUG212026_01B5203.pdf": {
+    "title": "Immunotherapy and radiation treatment for cancer",
+    "work": "The researcher planned to identify targets in cancer cells and improve immunotherapy and radiation treatments and also intended to pursue a medical residency.",
+    "evidence": "The researcher submitted citations to coauthored review articles and described earlier research projects.",
+    "reasoning": "The AAO could not tie most citations to original cancer research by the applicant or determine the applicant’s contribution to the reviews. The plan also left unclear where and with what support the research would continue.",
+    "pages": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "theme": "Health",
+    "date": "2026-08-21",
+    "order": "dismissed",
+    "orderPage": 6,
+    "status": "not_established",
+    "sha256": "02a530a99747d05a7634d40457758cc07e9860c295d8f3e2a7ca7411849d1d12"
+  },
+  "DEC172024_04B5203.pdf": {
+    "title": "Earlier detection of breast cancer precursors",
+    "work": "A physician pursuing a doctorate proposed finding biomarkers that could identify people at risk of developing breast cancer precursors and improve the timing and accuracy of diagnosis.",
+    "evidence": "Experts described specific contributions to surgical pathology and the study of disease in cells. The physician documented funding, peer review and independent citations.",
+    "reasoning": "The AAO withdrew the director’s negative finding. It found that independent researchers’ citations backed up the experts’ accounts of what the physician had already accomplished.",
+    "pages": [
+      2,
+      3
+    ],
+    "theme": "Health",
+    "date": "2024-12-17",
+    "order": "sustained",
+    "orderPage": 3,
+    "status": "established",
+    "sha256": "4870094ed7ff515e3d07af73b8a8abeb988a4473c7d3309e70eb82dab6f13abb"
+  },
+  "DEC182023_02B5203.pdf": {
+    "title": "Using AI to improve chip design",
+    "work": "A computer science doctoral student planned to use AI to improve decisions in automated hardware design and eventually develop better computing platforms.",
+    "evidence": "An expert described work on generating chip layouts. The record documented companies using an open-source project, along with the student’s publications, peer reviews and independent citations.",
+    "reasoning": "The AAO agreed with the director on this point. It credited the researcher’s contributions to multiple projects and found that independent citations supported the significance of that work.",
+    "pages": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "theme": "Technology",
+    "date": "2023-12-18",
+    "order": "sustained",
+    "orderPage": 5,
+    "status": "established",
+    "sha256": "d9438c18a403d80506c7be45e26d49739e554dbe3e5fc29d08bae8deebd52255"
+  },
+  "JAN222026_04B5203.pdf": {
+    "title": "AI forecasting for gene networks and economic trends",
+    "work": "A data science manager proposed modeling how complex systems change over time, with applications ranging from gene regulation to economic activity.",
+    "evidence": "The manager described plans to predict customer behavior at work and submitted journal articles, citation records and independent opinions.",
+    "reasoning": "The AAO withdrew the initial favorable finding on positioning. It saw peer interest but found little evidence that the models had shaped practice or found real-world uses.",
+    "pages": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "theme": "Technology",
+    "date": "2026-01-22",
+    "order": "dismissed",
+    "orderPage": 8,
+    "status": "not_established",
+    "sha256": "83cbf1846ffb21ca7e60ae7978ee6551cf987ff9ce675d9c3a8a4ef7914049b1"
+  },
+  "JAN222026_05B5203.pdf": {
+    "title": "Faster searches across large geographic datasets",
+    "work": "A software engineer planned to speed up queries that process geographic data across multiple computers.",
+    "evidence": "The engineer described work on query compilation and submitted publications, citations and letters about prior research, including participation in funded projects.",
+    "reasoning": "The AAO could not connect the daily engineering duties to the proposed geographic research. The evidence of funded work also left the engineer’s capacity to lead the next stage unclear.",
+    "pages": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "theme": "Technology",
+    "date": "2026-01-22",
+    "order": "dismissed",
+    "orderPage": 7,
+    "status": "not_established",
+    "sha256": "a29d8b8c113608dffa56901db106fd5777e224f65eedd440d72203950c0c63da"
+  },
+  "JAN232026_01B5203.pdf": {
+    "title": "Longer-lasting protective fabrics",
+    "work": "An engineer proposed using materials science to improve the durability and protective qualities of high-performance textiles.",
+    "evidence": "The record included citations, recommendation letters and participation in funded projects. The engineer planned to collaborate with academic institutions.",
+    "reasoning": "The AAO accepted the national importance of the research. It found too little detail on the engineer’s role in securing past funds or on who would host or fund the proposed U.S. work.",
+    "pages": [
+      2,
+      5,
+      6,
+      7
+    ],
+    "theme": "Research",
+    "date": "2026-01-23",
+    "order": "dismissed",
+    "orderPage": 7,
+    "status": "not_established",
+    "sha256": "3ee491881b43730fddb2d964e99acfe9402197f823683644146fa9fcb13099d6"
+  },
+  "JAN292026_01B5203.pdf": {
+    "title": "Quantum materials research outside a full-time job",
+    "work": "An optical science engineer planned to use numerical tools to study materials for future superconductors and magnetic devices, including research on evenings and weekends.",
+    "evidence": "Experts described earlier contributions, and the engineer pointed to a paper and an ongoing collaboration as evidence of progress.",
+    "reasoning": "The AAO credited the earlier work and recognized the national importance of the proposed research. It found too little documentation of the collaboration or continuing support to show how the engineer could sustain the work alongside a full-time job.",
+    "pages": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "theme": "Research",
+    "date": "2026-01-29",
+    "order": "dismissed",
+    "orderPage": 6,
+    "status": "not_established",
+    "sha256": "7c9f14633b97e6b51f4b2b18154753d599376e894cf62b232573a7b1a4d60e43"
+  },
+  "JUL072026_02B5203.pdf": {
+    "title": "Microfluidic devices for drug screening",
+    "work": "A bioengineer planned to refine devices that process tiny amounts of fluid to screen drugs and analyze cells at scale.",
+    "evidence": "A letter described time and cost savings at work. The record included two patent applications and a granted patent naming the engineer as a co-inventor.",
+    "reasoning": "The AAO accepted national importance but withdrew the initial favorable finding on positioning. It found little evidence of the patent’s significance to the field or that investors backed the engineer’s future projects specifically.",
+    "pages": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "theme": "Health",
+    "date": "2026-07-07",
+    "order": "dismissed",
+    "orderPage": 5,
+    "status": "not_established",
+    "sha256": "68ce70f1fb50da6443c11de83f930f278182f0a1f5dec850427c3d26553b9c43"
+  },
+  "JUN092026_01B5203.pdf": {
+    "title": "Tracing patient care to guide drug development",
+    "work": "A consultant planned to study how patients move from diagnosis to treatment to identify unmet needs and guide drug design and access.",
+    "evidence": "At filing, 122 of 123 citations came from one coauthored paper on conductive wood. The consultant also described planned pharmaceutical research at work.",
+    "reasoning": "The AAO found no clear connection between that paper and the drug research. It also lacked a job description or other documentation showing how the employer would support the projects.",
+    "pages": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "theme": "Health",
+    "date": "2026-06-09",
+    "order": "dismissed",
+    "orderPage": 6,
+    "status": "not_established",
+    "sha256": "31dcf349214e85c24cc1bacd8a74f0f4a6557f548403d67c021b1461107c89bb"
+  },
+  "JUN242026_01B5203.pdf": {
+    "title": "Modernizing older factory control systems",
+    "work": "A controls engineer proposed adding industrial networking, predictive analysis and safety controls to existing manufacturing systems.",
+    "evidence": "Employer letters described installations serving national supply chains. Colleagues outlined past projects, and the engineer supplied a software certification.",
+    "reasoning": "The AAO found few concrete examples of how the engineer’s work affected the industry or attracted interest beyond the employer. It decided the appeal on positioning and left the other two prongs open.",
+    "pages": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "theme": "Technology",
+    "date": "2026-06-24",
+    "order": "dismissed",
+    "orderPage": 5,
+    "status": "not_established",
+    "sha256": "7c6966cec5ad8d73c7bf77ff7b9d2a5f1db52d0fd0930233e27266497d0f5d82"
+  },
+  "JUN262026_01B5203.pdf": {
+    "title": "Improving food safety during production",
+    "work": "A food scientist planned to use biotechnology and nanotechnology to improve food safety, quality and nutrition while pursuing a U.S. faculty position.",
+    "evidence": "The record included citation data, a letter describing potential uses of quinoa peptides and an offer for an hourly research specialist role.",
+    "reasoning": "The AAO found insufficient support for claimed industry benefits. It also could not see how the specialist role would lead to the faculty position central to the research plan.",
+    "pages": [
+      2,
+      3,
+      7,
+      8,
+      9
+    ],
+    "theme": "Research",
+    "date": "2026-06-26",
+    "order": "dismissed",
+    "orderPage": 9,
+    "status": "not_established",
+    "sha256": "985b0aaeb250124b9aa94255309ba48b9e9feb985d07ad5b55df99fad3bc1076"
+  },
+  "MAR182022_02B5203.pdf": {
+    "title": "Predicting how tumors respond to treatment",
+    "work": "A cancer biologist proposed studying how tumors respond to different drugs to improve targeted treatment. A research plan described work on lung cancer and expansion to other cancers.",
+    "evidence": "Experts gave examples of how the biologist’s work on targeted therapies had influenced the field. Citation data showed how often independent researchers cited the work compared with others in the field.",
+    "reasoning": "The AAO found the biologist well positioned because the publications, unusually frequent citations and progress on earlier projects supported the experts’ account of success in this area.",
+    "pages": [
+      3,
+      4,
+      5
+    ],
+    "theme": "Health",
+    "date": "2022-03-18",
+    "order": "sustained",
+    "orderPage": 5,
+    "status": "established",
+    "sha256": "f3fa9882cbed9aba2934be20e764570a4439857bf72272bb1e5049766b1fe51e"
+  },
+  "NOV012024_04B5203.pdf": {
+    "title": "Comparing African American and Mamluk archaeology",
+    "work": "An archaeologist proposed comparing African American archaeological evidence with material from the Mamluk civilization.",
+    "evidence": "Letters described expertise in Islamic art and architecture. An expert discussed earlier research on food practices along the Nile.",
+    "reasoning": "AAO accepted the project's national importance. It found little explanation of how the earlier work prepared the researcher for this comparison or how the U.S. research would be supported.",
+    "pages": [
+      3,
+      4,
+      5,
+      7
+    ],
+    "theme": "Research",
+    "date": "2024-11-01",
+    "order": "dismissed",
+    "orderPage": 7,
+    "status": "not_established",
+    "sha256": "8f2cdf2071217fa5208eba5e3ffcacc103957d50612291729b7f9fd1eac4ac53"
+  },
+  "NOV022022_03B5203.pdf": {
+    "title": "Split finding on an online school and freelance work",
+    "work": "A database engineer planned to serve clients through a freelance network and launch an online school and employment portal.",
+    "evidence": "The network confirmed a signed contract. Former partners described startup experience, and the engineer supplied formation documents and a business plan.",
+    "reasoning": "AAO found the engineer well positioned for freelance work. The negative label covers only the school and portal, where funding, progress and prospective client interest were insufficiently documented.",
+    "pages": [
+      5,
+      6
+    ],
+    "theme": "Technology",
+    "date": "2022-11-02",
+    "order": "dismissed",
+    "orderPage": 6,
+    "status": "not_established",
+    "sha256": "f04c0d8d5cd5a8034881ca300c45314eb61926d1823976fe9058854ba7ce9707"
+  },
+  "NOV132025_02B5203.pdf": {
+    "title": "A nationwide teacher residency network",
+    "work": "An educator proposed teacher residencies, training academies and AI feedback to improve instruction, including in early childhood education.",
+    "evidence": "The educator submitted a rollout plan, teaching credentials and letters describing academic and professional achievements.",
+    "reasoning": "AAO found that the letters did little to explain how the educator would implement the framework nationwide. The record also showed limited support from education officials or other potential partners.",
+    "pages": [
+      1,
+      2,
+      5,
+      6,
+      7
+    ],
+    "theme": "Education",
+    "date": "2025-11-13",
+    "order": "dismissed",
+    "orderPage": 7,
+    "status": "not_established",
+    "sha256": "9a21c43e597067416a5639000145ff1036f4962bc5b4f0055ee4e8e801de1e5b"
+  },
+  "NOV142022_02B5203.pdf": {
+    "title": "Adding dental care to a facial spa",
+    "work": "A dentist licensed in Brazil initially proposed dental research and training. In response to a request for evidence, the dentist described opening a dental clinic with a facial spa.",
+    "evidence": "The dentist documented professional experience, company formation and a lease for the spa.",
+    "reasoning": "AAO found no indication that the dentist had begun the additional education needed for local licensure. The record also lacked a plan and funding evidence for expanding into dental care.",
+    "pages": [
+      4,
+      5
+    ],
+    "theme": "Health",
+    "date": "2022-11-14",
+    "order": "dismissed",
+    "orderPage": 6,
+    "status": "not_established",
+    "sha256": "d09eb894019e1763a3ca298216014d0d69eb2006549520ed7b8f1cee1389af5c"
+  },
+  "NOV152022_01B5203.pdf": {
+    "title": "Reading across languages and testing in virtual reality",
+    "work": "A psychologist planned to compare how people read different languages and explore whether virtual reality could make training and testing more affordable.",
+    "evidence": "Experts explained how earlier findings on word recognition and reading comprehension had influenced the field. The psychologist submitted publications, presentations, peer reviews and independent citation records.",
+    "reasoning": "The AAO credited the psychologist’s experience and progress on research projects. Independent citations reinforced the experts’ examples of the work’s influence.",
+    "pages": [
+      3,
+      4,
+      5
+    ],
+    "theme": "Education",
+    "date": "2022-11-15",
+    "order": "sustained",
+    "orderPage": 5,
+    "status": "established",
+    "sha256": "f603cb88f9b7ead33911922a06eb4745b55bdcf60a5f3805180f34b800cc9bac"
+  },
+  "NOV162023_09B5203.pdf": {
+    "title": "Developing cell and gene therapies",
+    "work": "A biomedical engineer proposed continuing research and development of cell and gene therapies.",
+    "evidence": "The record included public and private research grants, publications and expert accounts of the engineer’s contributions. Independent researchers cited the work frequently relative to others in the field.",
+    "reasoning": "The director accepted the importance of the work but questioned the engineer’s ability to advance it. The AAO found that the engineer’s contributions to earlier projects and the influence of published findings resolved that question.",
+    "pages": [
+      2,
+      3
+    ],
+    "theme": "Health",
+    "date": "2023-11-16",
+    "order": "sustained",
+    "orderPage": 3,
+    "status": "established",
+    "sha256": "7aa7bebc595ab3f527c32d03f0a73ef1b3806c29379c51fddc213c80af0aa5d9"
+  },
+  "NOV172022_02B5203.pdf": {
+    "title": "Forecasting travel and energy demand",
+    "work": "A transportation researcher aimed to improve forecasting for planners. Ongoing projects included estimating ride-hailing use and energy demand as more vehicles run on electricity.",
+    "evidence": "A supervisor described projects using data gathered outside traditional surveys. The record included federal and state grants, expert accounts of advances in modeling and independent citation data.",
+    "reasoning": "The AAO emphasized the researcher’s contributions to government-funded projects. Published results and high citation rates relative to peers supported the evidence of progress in transportation research.",
+    "pages": [
+      3,
+      4,
+      5
+    ],
+    "theme": "Research",
+    "date": "2022-11-17",
+    "order": "sustained",
+    "orderPage": 5,
+    "status": "established",
+    "sha256": "0474b55a0b98d2c0268b17aaa228c1720f9da1172a4ae9266ef63820e1b0ea52"
+  },
+  "NOV172025_01B5203.pdf": {
+    "title": "AI for surgery and pathology",
+    "work": "A machine learning scientist planned to develop surgical assistance technology for an employer and later expand into AI for pathology.",
+    "evidence": "The record included a doctorate, published research and letters from two professors. The employer's president also described patent applications and contracts.",
+    "reasoning": "AAO accepted national importance but found conflicting accounts of the employer's role. The scientist did not corroborate the claimed patent filings or contracts that would support the work.",
+    "pages": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "theme": "Health",
+    "date": "2025-11-17",
+    "order": "dismissed",
+    "orderPage": 7,
+    "status": "not_established",
+    "sha256": "2021b9323dc678368b22c3cb54c01755acbee7d89905348d9943273561054247"
+  },
+  "NOV182022_03B5203.pdf": {
+    "title": "Managing three education franchises",
+    "work": "A business administrator proposed running daily operations for three Florida franchises, including budgets, marketing and facilities.",
+    "evidence": "References documented management experience in dental equipment sales. A letter about the proposed arrangement came from a business in which the administrator claimed an ownership stake.",
+    "reasoning": "AAO found no demonstrated experience in education administration. It gave the letter little weight as evidence of outside demand given the ownership ties and missing certified translation.",
+    "pages": [
+      3,
+      4,
+      6
+    ],
+    "theme": "Business",
+    "date": "2022-11-18",
+    "order": "dismissed",
+    "orderPage": 7,
+    "status": "not_established",
+    "sha256": "c8b9414e0abaa82ef92db15e18e0d7ce384fe238779eb892281c182b5d1ea7f4"
+  },
+  "NOV182024_11B5203.pdf": {
+    "title": "Removing pollutants from water with nanomaterials",
+    "work": "A chemist proposed developing materials to remove microplastics and radioactive contaminants from water and testing metal oxides that could break down pollutants using light.",
+    "evidence": "Experts identified ways the chemist’s work had improved wastewater treatment. Publications, peer review service and citation data placed that work in the context of the wider field.",
+    "reasoning": "The AAO withdrew the director’s negative finding. It credited progress on earlier projects and found that unusually frequent independent citations supported the experts’ descriptions of the chemist’s contributions.",
+    "pages": [
+      2,
+      3,
+      4
+    ],
+    "theme": "Research",
+    "date": "2024-11-18",
+    "order": "sustained",
+    "orderPage": 4,
+    "status": "established",
+    "sha256": "4089a07d15bb4e9db299d45f893a778ed079a50a83f275f36294c0e3ca1cc6df"
+  },
+  "NOV192025_02B5203.pdf": {
+    "title": "Recovering waste heat for district heating",
+    "work": "A mechanical engineering researcher planned to work with software designers and heating system operators to reuse waste heat in buildings.",
+    "evidence": "The researcher cited three lead-author papers, work on a campus test building and emails with an energy consulting firm.",
+    "reasoning": "AAO found that the emails discussed hiring possibilities. Beyond the campus project, the record showed little progress toward the collaborations central to putting the research into practice.",
+    "pages": [
+      2,
+      3,
+      4
+    ],
+    "theme": "Research",
+    "date": "2025-11-19",
+    "order": "dismissed",
+    "orderPage": 5,
+    "status": "not_established",
+    "sha256": "29f4ee745301999b7088b375959d39fcfc4849231930ff395e3d3bfb0d81fb15"
+  },
+  "NOV192026_01B5203.pdf": {
+    "title": "Taking layoff forecasts and spending tools to agencies",
+    "work": "A data scientist proposed sharing tools for forecasting unemployment claims from layoff notices and tracking federal spending with agencies and contractors.",
+    "evidence": "The scientist documented work in the field and submitted letters praising the tools and proposed partnerships.",
+    "reasoning": "AAO found that the writers had not shown commitments from the proposed partners. At filing, there was insufficient evidence that outside users had adopted the tools or expressed interest in doing so.",
+    "pages": [
+      2,
+      4,
+      5,
+      6
+    ],
+    "theme": "Technology",
+    "date": "2026-11-19",
+    "order": "dismissed",
+    "orderPage": 7,
+    "status": "not_established",
+    "sha256": "b47f9a6acac5f63039d0a13bba1e6da013e7315cd02a5f1ed318c4113df41f99"
+  },
+  "NOV242025_05B5203.pdf": {
+    "title": "Developing more durable, lower-impact cement",
+    "work": "A structural engineering researcher planned to pursue alternative cement production methods through a faculty or postdoctoral position.",
+    "evidence": "The researcher supplied coauthored publications and an updated career plan. AAO recognized a comparatively high rate of independent citations.",
+    "reasoning": "AAO found little documentation of contact with universities or steps toward securing the position the plan depended on. It treated those steps as relevant to this particular plan without requiring a job offer.",
+    "pages": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "theme": "Research",
+    "date": "2025-11-24",
+    "order": "dismissed",
+    "orderPage": 6,
+    "status": "not_established",
+    "sha256": "c2797461653b77b1767a4600913ba55711ef2b5506880ee23611f000507fe79d"
+  },
+  "NOV252024_03B5203.pdf": {
+    "title": "Treatments for autoimmune disease",
+    "work": "A postdoctoral scientist planned to investigate autoimmune and inflammatory diseases and develop treatments.",
+    "evidence": "Independent researchers frequently cited papers the scientist coauthored. Several organizations funded research involving the scientist.",
+    "reasoning": "The AAO credited those citations as evidence of past success. It could not tell how the scientist helped secure the grants or how that funding supported the proposed work.",
+    "pages": [
+      2,
+      3,
+      4
+    ],
+    "theme": "Research",
+    "date": "2024-11-25",
+    "order": "dismissed",
+    "orderPage": 4,
+    "status": "not_established",
+    "sha256": "19bb8a50a69ea4783179143a0e94c873112e6b72de2d7c4ecc68c04c3b9e4383"
+  },
+  "NOV252025_02B5203.pdf": {
+    "title": "Cryptography that limits data leaks",
+    "work": "A researcher planned to start collaborations during a postdoctoral appointment and later lead a group developing privacy-preserving cryptography.",
+    "evidence": "The researcher outlined two projects and documented frequent independent citations to earlier work.",
+    "reasoning": "The AAO accepted the national importance of the work but reversed the favorable assessment of the researcher. Only the researcher’s own statement supported the claimed appointment, and the record left the researcher’s role in obtaining grants unclear.",
+    "pages": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "theme": "Technology",
+    "date": "2025-11-25",
+    "order": "dismissed",
+    "orderPage": 7,
+    "status": "not_established",
+    "sha256": "be21324c215a406e49ca81d37512b37a776281d200db9f01b43fe9f7f3af481e"
+  },
+  "OCT082025_04B5203.pdf": {
+    "title": "Detecting skin cancer from images",
+    "work": "An IT researcher proposed using machine learning to analyze images for early signs of skin cancer.",
+    "evidence": "The two most cited papers concerned cancer detection. Other publications covered topics including stock prices and crop disease.",
+    "reasoning": "Only the first pages of the two cancer papers were submitted, leaving the researcher’s contribution unclear. The AAO found much of the remaining publication record too distant from the proposed work.",
+    "pages": [
+      2,
+      3,
+      4
+    ],
+    "theme": "Health",
+    "date": "2025-10-08",
+    "order": "dismissed",
+    "orderPage": 5,
+    "status": "not_established",
+    "sha256": "2ffc5ef41127630c4e0074eab9fa6fe8a5396344ddca68f560f1fb863ba3c2cf"
+  },
+  "OCT092025_03B5203.pdf": {
+    "title": "Curing concrete in flood zones",
+    "work": "A civil engineer proposed controlling temperature as concrete hardens so construction could proceed in wet conditions.",
+    "evidence": "One letter discussed building homes for the public. Another expressed interest in developing a concrete technology course in Brazil.",
+    "reasoning": "The AAO read the housing work as requiring a U.S. license and found no confirmation of licensed partners. The proposed course did not appear in the engineer’s plan.",
+    "pages": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "theme": "Technology",
+    "date": "2025-10-09",
+    "order": "dismissed",
+    "orderPage": 5,
+    "status": "not_established",
+    "sha256": "7c946b368e5ea1b54aaef0604a5b70f548986adfe770b9e2a0ea314f0c6b2e85"
+  },
+  "OCT102025_02B5203.pdf": {
+    "title": "Training clinicians to use medical technology",
+    "work": "A prospective founder planned a consultancy to train healthcare professionals to adopt advanced medical technologies safely.",
+    "evidence": "The filing included a business plan, endorsements from colleagues and an exhibitor badge from an annual meeting.",
+    "reasoning": "The AAO found little independent support for the expert’s assessment. The record also lacked evidence of financing or correspondence with prospective clients to show how the business could launch.",
+    "pages": [
+      4,
+      5,
+      9,
+      10
+    ],
+    "theme": "Health",
+    "date": "2025-10-10",
+    "order": "dismissed",
+    "orderPage": 11,
+    "status": "not_established",
+    "sha256": "f935fe2d7d648fddbec2013fa6e483fdc219e752bc2d8633f3fa4957cb586879"
+  },
+  "OCT192022_01B5203.pdf": {
+    "title": "Testing drugs on human cell models",
+    "work": "A medical researcher planned to build models from human cells, design laboratory instruments and screen large numbers of potential drugs outside the body.",
+    "evidence": "A letter described a model already under development. Experts gave examples of how earlier treatment research had influenced the field, backed by publications and independent citations.",
+    "reasoning": "The AAO found that the researcher’s contributions to earlier projects showed progress toward the proposed work. Independent citations helped confirm the significance of the published findings.",
+    "pages": [
+      3,
+      4,
+      5
+    ],
+    "theme": "Health",
+    "date": "2022-10-19",
+    "order": "sustained",
+    "orderPage": 5,
+    "status": "established",
+    "sha256": "04690b4172842d06f30d8a5801e8acced8905c404f82d84f5b05089cdfbafbdf"
+  },
+  "OCT212024_04B5203.pdf": {
+    "title": "Using lasers to fight tooth decay",
+    "work": "A dental researcher planned to study lasers and restorative techniques to prevent advanced tooth decay in a U.S. research position.",
+    "evidence": "The researcher reported 572 citations at filing. Letters described work on dental adhesives and a patented automatic shading system.",
+    "reasoning": "The plan depended on obtaining a research post. The AAO found no documentation of steps toward that post or of the university’s support, funding or available position.",
+    "pages": [
+      3,
+      4,
+      5
+    ],
+    "theme": "Research",
+    "date": "2024-10-21",
+    "order": "dismissed",
+    "orderPage": 5,
+    "status": "not_established",
+    "sha256": "f8f8aaafdd87ed7eb010f66e343b32fe53826ddb491ac1a42e762677092c9ae6"
+  },
+  "OCT252022_01B5203.pdf": {
+    "title": "Liver transplant research after a job change",
+    "work": "A medical scientist planned to continue liver transplantation research in the United States after changing employers.",
+    "evidence": "Letters described a poster at the American Transplant Congress and research submitted for journal review.",
+    "reasoning": "The AAO accepted the change of employer as consistent with the research plan. The letters offered little basis to measure the reported progress or assess interest from other researchers.",
+    "pages": [
+      3,
+      5,
+      6,
+      7
+    ],
+    "theme": "Research",
+    "date": "2022-10-25",
+    "order": "dismissed",
+    "orderPage": 7,
+    "status": "not_established",
+    "sha256": "08db83c63107f50a8bf0d1b6e790dd852b9eb43bdf44675423bc5965d04dcdaa"
+  },
+  "OCT312022_04B5203.pdf": {
+    "title": "Helping U.S. businesses navigate Chinese customs",
+    "work": "A former customs official planned to start a firm advising U.S. companies on Chinese customs procedures and acting as a clearance agent.",
+    "evidence": "A degree in economics and customs administration and an employment letter documented nearly 18 years of customs experience.",
+    "reasoning": "The AAO credited the customs expertise. It found little evidence of experience running a business, a plan to operate the firm or interest from potential users.",
+    "pages": [
+      3,
+      5
+    ],
+    "theme": "Business",
+    "date": "2022-10-31",
+    "order": "dismissed",
+    "orderPage": 6,
+    "status": "not_established",
+    "sha256": "5126cab9e00766f29b83e0487a577b0431f410dead49b7b04960de0c22dd72e5"
+  },
+  "SEP222025_01B5203.pdf": {
+    "title": "An adaptive sports center for boccia",
+    "work": "An instructor planned to open a center where people with disabilities could play boccia and develop physical and social skills.",
+    "evidence": "The record included graduate training in adapted physical education and recommendations describing the instructor’s qualifications.",
+    "reasoning": "The AAO found little evidence of experience managing a sports club. The recommendations did not describe plans to collaborate or provide funding, and the claimed sponsor letters were missing.",
+    "pages": [
+      2,
+      4,
+      5
+    ],
+    "theme": "Public service",
+    "date": "2025-09-22",
+    "order": "dismissed",
+    "orderPage": 6,
+    "status": "not_established",
+    "sha256": "e2a787a39bcd25af95cab788d958e5de020ebf4c5a245541b80ae5fd21eab241"
+  },
+  "SEP292025_03B5203.pdf": {
+    "title": "Data models for rural healthcare access",
+    "work": "A clinical data scientist proposed building models to improve access to care and patient outcomes in rural communities.",
+    "evidence": "The employer submitted letters from collaborators and independent experts alongside evidence of published research and conference presentations.",
+    "reasoning": "The AAO found little evidence that the work had prompted advances or substantial discussion among clinical data scientists. It also found no showing that the researcher personally secured research funding.",
+    "pages": [
+      2,
+      3,
+      4
+    ],
+    "theme": "Health",
+    "date": "2025-09-29",
+    "order": "dismissed",
+    "orderPage": 4,
+    "status": "not_established",
+    "sha256": "794526ae0533cf2c249eeed7652a8c9b5329d39f0d27c94f5a62104236f67dc6"
+  }
+}

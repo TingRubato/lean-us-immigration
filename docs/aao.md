@@ -2,6 +2,12 @@
 
 [Register](../data/decisions/niw.json) · [Row comparisons](../reports/aao/comparisons.csv) · [USCIS index](https://www.uscis.gov/administrative-appeals/aao-decisions/aao-non-precedent-decisions) · [Spark observations](https://github.com/TingRubato/lean-us-immigration/tree/observations/aao)
 
+## Reading the case browser
+
+The [case browser](https://tingrubato.github.io/lean-us-immigration/#cases) pairs two independently selected decisions. The [summaries](../reports/aao/case-stories.json) cover all 8 established and 28 not-established second-prong labels in the 801-appeal snapshot. Each separates proposed work, evidence, AAO reasoning and appeal order. Page links refer to the official PDF. The digest identifies the reviewed version.
+
+The labels summarize documents. A single document can address multiple activities. In [one split finding](https://tingrubato.github.io/lean-us-immigration/#NOV022022_03B5203.pdf), the adverse label concerns the school and portal only. Reserved or uncoded issues are excluded from both columns. Lean checks conditional implications of coded inputs. It does not verify narrative interpretations or predict outcomes.
+
 ## Selection and limits
 
 The December 13, 2026 baseline contains 100 distinct publications. The four pilot annotations came from the first unfiltered index page. Spark checked those four digests and retained their original retrieval times. The B5 filter (uri_1=18, 50 results per page) returned these same four among the first 122 unique candidates. In index order, 96 more passed the NIW header, date, posture and order filters. Five failed scope checks, fifteen failed header checks, one failed posture and one failed order recognition. OCR errors can cause exclusions. An additional 23 candidates yielded 21 pending additions on the separate observations branch.

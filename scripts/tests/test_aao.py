@@ -56,3 +56,23 @@ class DecisionTests(unittest.TestCase):
         with patch.object(aao, "fetch", return_value=(b"changed", "application/pdf")):
             with self.assertRaisesRegex(aao.SourceError, "changed"):
                 aao.verify_remote(self.row)
+
+
+class CaseStoryTests(unittest.TestCase):
+    def test_story_provenance_and_coverage(self):
+        from build_pages import validated_stories
+
+        name = "JAN012020_01B5203.pdf"
+        finding = {"status": "established", "page": 2}
+        reasons = {name: {"findings": {"well_positioned": finding}, "sha256": "a" * 64}}
+        story = dict(title="Example", theme="Research", work="Study", evidence="Letters",
+                     reasoning="Corroboration", pages=[2], date="2020-01-01", orderPage=3,
+                     order="sustained", status="established", sha256="a" * 64)
+        self.assertEqual(validated_stories({name: story}, reasons)[name], story)
+        with self.assertRaises(ValueError):
+            validated_stories({}, reasons)
+        for edit in [dict(pages=[1]), dict(pages=[2, 4]), dict(date="2020-02-01"),
+                     dict(sha256="b" * 64), dict(status="not_established"), dict(raw="text"),
+                     dict(reasoning="")]:
+            with self.subTest(edit=edit), self.assertRaises(ValueError):
+                validated_stories({name: story | edit}, reasons)
