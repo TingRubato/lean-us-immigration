@@ -43,7 +43,7 @@ def validate_reasoning(rows: Any) -> dict[str, dict[str, Any]]:
         document = row["document"]
         if not isinstance(document, str) or not re.fullmatch(r"[A-Z]{3}[0-9]{6}_[0-9]{2}B5203\.pdf", document) or document in observations:
             raise ComparisonError("Invalid or duplicate document")
-        if (row["method"] != "dhanasar_reasoning_v1"
+        if (row["method"] not in {"dhanasar_reasoning_v1", "dhanasar_reasoning_v3"}
                 or not isinstance(row["sha256"], str) or not re.fullmatch("[0-9a-f]{64}", row["sha256"])):
             raise ComparisonError("Invalid reason provenance")
         if not isinstance(row["findings"], dict) or set(row["findings"]) != set(FINDINGS):

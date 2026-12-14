@@ -1,6 +1,6 @@
 # Research status · 2026-12-13
 
-v0.3 [AAO baseline](aao.md) includes 88 appeals and 12 motion decisions. Spark has published a 1,000-record observations checkpoint for 2022–2026. The scheduled workflow checks the baseline prefix and checks the observation register and a separate 100-appeal reasoning sample against Lean. It also reproduces the candidate-pair report. The v0.2 policy monitor runs separately. Legal mappings remain pending independent review. No formal release or legal sign-off.
+v0.3 [AAO baseline](aao.md) includes 88 appeals and 12 motion decisions. The 1,000-record Spark checkpoint for 2022–2026 has full reasoning coverage for its 801 non-remanded appeals. The scheduled workflow checks the pinned prefix, replays Lean and publishes reasoning coverage and candidate pairs. All eight pairs from the original sample have a PDF-level review. The v0.2 policy monitor runs separately. Legal mappings remain pending independent review. No formal release or legal sign-off.
 
 ## Verified scope
 

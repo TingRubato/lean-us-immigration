@@ -60,18 +60,32 @@ The sample is filtered by index order within each year. It has no random draw or
 
 The [December 13, 2026 observations checkpoint](https://github.com/TingRubato/lean-us-immigration/tree/6409cdfbcb8b90ceec2f9215f9f3177967780ade) contains 1,000 publications. The year counts are 176 in 2022, 200 in 2023, 224 in 2024, 200 in 2025 and 200 in 2026. After the 2022 index was exhausted, its shortfall was filled with eligible 2024 publications. The checker preserved the 100-record main baseline and processed 900 pending additions. It compiled 398 comparison obligations from the register and 22 more from the reasoning sample. The remainder comprise 403 deferred appeals, 179 motion decisions and 20 remands.
 
-Use the reasoning extractor on a hash-verified subset before comparing decisions. The enrichment is separate from the append-only observation register. It records controlled statuses, page numbers and references to evidence topics. The default sample includes up to 20 merits appeals per year and puts sustained appeals first to exercise positive finding extraction.
+The enrichment is separate from the append-only observation register. It records controlled statuses, page numbers and references to evidence topics. The full run re-fetches every non-remanded B5 NIW appeal in the pinned register and verifies each PDF against its recorded SHA-256. It processes the previously deferred appeals first. Motion decisions and remands have no merits annotations in this run. Keep the checkpoint private. Retry with the same register, extraction method and checkpoint after a retrieval error.
 
 ```sh
-python3.12 scripts/enrich_aao.py /tmp/niw-candidate.json /tmp/niw-reasons.jsonl
-python3.12 -c 'import json,sys; json.dump([json.loads(line) for line in sys.stdin], sys.stdout)' \
-  < /tmp/niw-reasons.jsonl > /tmp/niw-reasons.json
-python3.12 scripts/check_aao.py --candidate /tmp/niw-candidate.json --reasons /tmp/niw-reasons.json
+git fetch --depth=1 origin 6409cdfbcb8b90ceec2f9215f9f3177967780ade
+git show FETCH_HEAD:niw.json > /tmp/niw-scope.json
+umask 077
+python3.12 scripts/enrich_aao.py /tmp/niw-scope.json /tmp/niw-reasons.json \
+  --all-appeals --checkpoint /tmp/niw-reasons-checkpoint.jsonl
+python3.12 scripts/check_aao.py --candidate /tmp/niw-scope.json --reasons /tmp/niw-reasons.json \
+  --reasoning-scope-count 1000 --reasoning-coverage /tmp/niw-reasoning-coverage.json
 python3.12 scripts/compare_aao.py /tmp/niw-reasons.json --mode indicators --csv /tmp/niw-pairs.csv
 ```
 
 Different coded findings on the same element and at least two shared evidence topics surface a review candidate. Open both PDF pinpoints and read the legal and procedural context. Topic matches capture vocabulary in the discussion. Fact equivalence and differences in interpretation require review. All extracted findings are pending annotations.
 
-The [100-appeal reasoning sample](../reports/aao/reasons-sample.json) records 20 appeals per year. Spark retrieved each official PDF again and verified its recorded SHA-256 before extracting page pinpoints. The [eight candidate pairs](../reports/aao/review-candidates.csv) differ on national importance and share at least two evidence topics. The scheduled workflow replays Lean and reproduces the CSV from the committed reasoning sample.
+The [full reasoning register](../reports/aao/reasons.json) covers all 801 eligible appeals. The checker requires one annotation per eligible PDF in the pinned prefix, verifies digests and page bounds, and compiles 155 conditional checks for unestablished elements. For seven appeals with all Dhanasar elements established, Lean also checks the framework under a separate EB-2 premise. The [coverage report](../reports/aao/reasoning-coverage.json) tracks all 403 previously deferred appeals. A record goes into its first applicable group: negative witness, affirmative framework witness, partial affirmative finding, explicit reservation, ambiguous attribution, or no matched finding. A null field remains unknown. The checks concern the formal model under these coded premises. They provide no final adjudication.
 
-One pair received a PDF-level review. Both appeals discuss proposed cancer research and support letters. In the December 17, 2024 decision, AAO accepted national importance for proposed breast-cancer biomarker research. The letters addressed the proposed work in the United States (PDF page 2). In the November 9, 2026 decision, AAO found national importance unestablished. The letters discussed prior research and did not explain the proposed trials or their broader implications (PDF pages 2–4). The different treatment is consistent with a shared inquiry into the prospective impact of the specific endeavor. [December 17 decision, page 2](https://www.uscis.gov/sites/default/files/err/B5%20-%20Members%20of%20the%20Professions%20holding%20Advanced%20Degrees%20or%20Aliens%20of%20Exceptional%20Ability/Decisions_Issued_in_2024/DEC172024_04B5203.pdf#page=2) · [November 9 decision, page 2](https://www.uscis.gov/sites/default/files/err/B5%20-%20Members%20of%20the%20Professions%20holding%20Advanced%20Degrees%20or%20Aliens%20of%20Exceptional%20Ability/Decisions_Issued_in_2026/NOV092026_03B5203.pdf#page=2)
+| Outcome for the 403 previously deferred appeals | Appeals |
+|---|---:|
+| At least one unestablished element with a Lean proof | 51 |
+| All Dhanasar elements established, with a Lean proof conditional on EB-2 | 7 |
+| Partial affirmative findings | 10 |
+| Express reservation as the strongest attributable result | 96 |
+| Unresolved attribution or competing phrases | 89 |
+| No recognized finding | 150 |
+
+For example, in a previously deferred decision, AAO expressly found that positioning was unestablished and reserved balancing. The checker generates a conditional framework-exclusion proof from the positioning finding. The opinion also states that the endeavor has substantial merit, a phrasing that this automated pass left uncoded. [NOV192026_01B5203, PDF pp. 3–6](https://www.uscis.gov/sites/default/files/err/B5%20-%20Members%20of%20the%20Professions%20holding%20Advanced%20Degrees%20or%20Aliens%20of%20Exceptional%20Ability/Decisions_Issued_in_2026/NOV192026_01B5203.pdf#page=3)
+
+The [100-appeal sample](../reports/aao/reasons-sample.json) and its [original candidate list](../reports/aao/review-candidates.csv) preserve the earlier extraction method. All eight pairs now have a [PDF-level review](../reports/aao/candidate-review.md). The current method recognizes some direct second-prong conclusions, express decisions to reserve later prongs, and prior-office attributions exposed by that review. The scheduled workflow checks the live observation register against the pinned prefix, replays Lean, reproduces the original list and uploads a separate list of unreviewed candidates from the full register.

@@ -105,6 +105,13 @@ class ReasonTests(unittest.TestCase):
         self.assertEqual(result["findings"]["well_positioned"]["status"], "reserved")
         self.assertEqual(result["findings"]["balancing"]["status"], "reserved")
 
+    def test_negated_record_conclusion_cannot_trigger_a_positive(self):
+        result = self.extract(
+            "We conclude that the record does not establish the Petitioner's proposed endeavor is of "
+            "national importance and therefore he is not eligible for a national interest waiver."
+        )
+        self.assertEqual(result["findings"]["national_importance"]["status"], "not_established")
+
     def test_explicit_positive_first_prong_conclusion(self):
         result = self.extract(
             "As the Petitioner has demonstrated both the substantial merit and national importance of his "
@@ -112,6 +119,30 @@ class ReasonTests(unittest.TestCase):
         )
         self.assertEqual(result["findings"]["substantial_merit"]["status"], "established")
         self.assertEqual(result["findings"]["national_importance"]["status"], "established")
+
+    def test_bounded_positive_second_prong_conclusion(self):
+        result = self.extract(
+            "Accordingly, the Petitioner has demonstrated that he satisfies the second prong of the Dhanasar framework."
+        )
+        self.assertEqual(result["findings"]["well_positioned"]["status"], "established")
+
+    def test_letter_positioning_and_prior_finding_are_not_current_findings(self):
+        result = self.extract(
+            "A letter says the Petitioner has established that she is well-positioned to advance her endeavor. "
+            "SCOPS further determined that the Petitioner has established that she is well-positioned to advance it."
+        )
+        self.assertIsNone(result["findings"]["well_positioned"])
+        self.assertEqual({item["reason"] for item in result["ambiguous"]},
+                         {"unattributed", "reported_prior_finding"})
+
+    def test_explicit_reservation_after_dispositive_first_prong(self):
+        language = "We decline to reach and hereby reserve the remaining arguments under the remaining Dhanasar prongs."
+        result = self.extract(
+            "The Petitioner has not met the requisite first prong of the Dhanasar analytical framework. " + language
+        )
+        self.assertEqual(result["findings"]["well_positioned"]["status"], "reserved")
+        self.assertEqual(result["findings"]["balancing"]["status"], "reserved")
+        self.assertIsNone(self.extract(language)["findings"]["balancing"])
 
     def test_motion_has_no_merits_extraction(self):
         raw = b"official pdf"

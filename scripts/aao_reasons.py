@@ -11,8 +11,9 @@ import subprocess
 from typing import Any
 
 
-METHOD = "dhanasar_reasoning_v1"
+METHOD = "dhanasar_reasoning_v3"
 PRONGS = ("substantial_merit", "national_importance", "well_positioned", "balancing")
+ENDEAVOR = r"(?:(?:the(?: petitioner['’]s)?|his|her|their|its) )?proposed endeavor"
 INDICATOR_PATTERNS = {
     "business_plan": re.compile(r"\bbusiness plan\b", re.I),
     "economic_impact": re.compile(r"\b(?:economic impact|economic benefit)\b", re.I),
@@ -32,12 +33,13 @@ NEGATIVE_PATTERNS = {
     "national_importance": re.compile(
         r"\b(?:has not|did not) (?:established|establish|demonstrated|demonstrate|shown|show) "
         r"(?:(?:its|the) national importance|that .*? proposed endeavor .*? national importance)\b|"
-        r"\bthe record does not establish (?:that )?the proposed endeavor (?:has|is of) national importance\b",
+        rf"\bthe record does not establish (?:that )?{ENDEAVOR} (?:has|is of) national importance\b",
         re.I,
     ),
     "well_positioned": re.compile(
         r"\b(?:has not|did not) (?:established|establish|demonstrated|demonstrate|shown|show) "
-        r"(?:that .*? is well positioned|.*? well positioned to advance)\b",
+        r"(?:that .*? is well[- ]positioned|.*? well[- ]positioned to advance|"
+        r"that (?:he|she|they) (?:meets?|satisf(?:y|ies)) (?:the )?second (?:Dhanasar )?prong)\b",
         re.I,
     ),
     "balancing": re.compile(
@@ -53,16 +55,17 @@ POSITIVE_PATTERNS = {
     "substantial_merit": re.compile(
         r"\b(?:has|have) (?:established|demonstrated|shown) "
         r"(?:substantial merit|that .*? proposed endeavor [^,;]*? substantial merit)\b|"
-        r"\b(?:we|and) (?:conclude|find|determine) that (?:the .*? )?proposed endeavor "
+        rf"\b(?:we|and) (?:conclude|find|determine) that {ENDEAVOR} "
         r"(?:has|is of) substantial merit\b", re.I),
     "national_importance": re.compile(
         r"\b(?:has|have) (?:established|demonstrated|shown) "
         r"(?:the national importance of|that .*? proposed endeavor [^,;]*? national importance)\b|"
-        r"\b(?:we|and) (?:conclude|find|determine) that (?:the .*? )?proposed endeavor "
+        rf"\b(?:we|and) (?:conclude|find|determine) that {ENDEAVOR} "
         r"(?:has|is of) (?:substantial merit (?:as well as|and) )?national importance\b", re.I),
     "well_positioned": re.compile(
         r"\b(?:has|have) (?:established|demonstrated|shown) "
-        r"(?:that .*? is well positioned|.*? well positioned to advance)\b", re.I),
+        r"(?:that .*? is well[- ]positioned|.*? well[- ]positioned to advance|"
+        r"that (?:he|she|they) (?:meets?|satisf(?:y|ies)) (?:the )?second (?:Dhanasar )?prong)\b", re.I),
     "balancing": re.compile(
         r"\b(?:has|have) (?:established|demonstrated|shown) "
         r"(?:that waiving the job offer would be beneficial to the united states|"
@@ -82,13 +85,14 @@ RESERVED_PATTERNS = {
         re.I),
 }
 CURRENT_AAO = re.compile(
-    r"\b(?:we (?:agree|conclude|find|determine|affirm|reserve)|upon (?:de novo )?review,? we|"
+    r"\b(?:we (?:agree|conclude|find|determine|affirm|reserve|"
+    r"(?:decline to reach|need not reach)[^;]*?\breserve)|upon (?:de novo )?review,? we|"
     r"on appeal,? we)\b",
     re.I,
 )
 PRIOR_DECISION = re.compile(
-    r"\b(?:uscis|the director|the service center|the prior decision) "
-    r"(?:concluded|found|determined|stated|denied)\b",
+    r"\b(?:uscis|scops|the director|the service center|the prior decision) "
+    r"(?:further )?(?:concluded|found|determined|stated|denied)\b",
     re.I,
 )
 CLAUSE_BOUNDARY = re.compile(r"[,;]\s*(?:but|whereas|while)\s+", re.I)
@@ -97,14 +101,29 @@ FIRST_PRONG_CONCLUSION = re.compile(
     r"of (?:his|her|their) proposed (?:research|endeavor)[^,;]*, "
     r"(?:he|she|they) (?:has|have) established that (?:he|she|they) meets? the first prong "
     r"of the Dhanasar framework\b", re.I)
+SECOND_PRONG_CONCLUSION = re.compile(
+    r"^accordingly, the petitioner has demonstrated that (?:he|she|they) "
+    r"(?:meets?|satisf(?:y|ies)) the second prong of the Dhanasar framework\b", re.I)
+FIRST_PRONG_SHORTFALL = re.compile(
+    r"^(?:as )?the petitioner has not (?:met|satisfied) the (?:requisite )?first prong "
+    r"of the Dhanasar (?:analytical )?framework\b", re.I)
+RESERVES_REMAINING = re.compile(
+    r"\bwe (?:decline to reach and hereby )?reserve\b[^.;]*"
+    r"\bremaining (?:Dhanasar prongs|prongs of the Dhanasar (?:analytical )?framework)\b", re.I)
+NEGATION = re.compile(r"\b(?:(?:does|do|is|are|was|were|has|have|would|will) not|lacks?)\b", re.I)
 
 
-def matches_finding(pattern: re.Pattern[str], field: str, status: str, clause: str) -> bool:
+def matches_finding(pattern: re.Pattern[str], field: str, status: str, clause: str,
+                    after_first_prong_shortfall: bool) -> bool:
     if FIRST_PRONG_CONCLUSION.search(clause):
         return status == "established" and field in {"substantial_merit", "national_importance"}
-    if field == "national_importance" and status == "established" and NEGATIVE_PATTERNS[field].search(clause):
+    if status == "established" and NEGATIVE_PATTERNS[field].search(clause):
         return False
-    return bool(pattern.search(clause))
+    if (status == "reserved" and field in {"well_positioned", "balancing"}
+            and after_first_prong_shortfall and RESERVES_REMAINING.search(clause)):
+        return True
+    match = pattern.search(clause)
+    return bool(match and (status != "established" or not NEGATION.search(match[0])))
 
 
 def pdf_pages(raw: bytes) -> list[str]:
@@ -126,7 +145,8 @@ def attribution(clause: str, inherited: str) -> str:
     """Prefer the expressed speaker and retain the source across a conjunction."""
     if PRIOR_DECISION.search(clause):
         return "reported_prior_finding"
-    if CURRENT_AAO.search(clause) or FIRST_PRONG_CONCLUSION.search(clause):
+    if (CURRENT_AAO.search(clause) or FIRST_PRONG_CONCLUSION.search(clause)
+            or SECOND_PRONG_CONCLUSION.search(clause)):
         return "current_aao"
     return inherited
 
@@ -150,8 +170,16 @@ def extract_reasons(row: dict[str, Any], raw: bytes) -> dict[str, Any]:
     ambiguous: list[dict[str, Any]] = []
     indicators: dict[str, dict[str, Any]] = {}
     conflicts = set()
-    for page_number, page in enumerate(pdf_pages(raw)[:row.get("order_page")], 1):
-        for sentence in sentences(page):
+    pages = pdf_pages(raw)
+    order = row.get("order_page")
+    if not any(pages[:order]) or (order is not None and (len(pages) < order or not pages[order - 1])):
+        raise ValueError("Decision text does not reach the registered order page")
+    for page_number, page in enumerate(pages[:order], 1):
+        recent_shortfall = 0
+        for sentence_number, sentence in enumerate(sentences(page), 1):
+            if FIRST_PRONG_SHORTFALL.search(sentence):
+                recent_shortfall = sentence_number
+            after_shortfall = 0 < recent_shortfall >= sentence_number - 2
             source = "unattributed"
             clauses = []
             for clause in CLAUSE_BOUNDARY.split(sentence):
@@ -162,7 +190,7 @@ def extract_reasons(row: dict[str, Any], raw: bytes) -> dict[str, Any]:
                                      ("reserved", RESERVED_PATTERNS)):
                 for prong, pattern in patterns.items():
                     for clause, source in clauses:
-                        if prong in conflicts or not matches_finding(pattern, prong, status, clause):
+                        if prong in conflicts or not matches_finding(pattern, prong, status, clause, after_shortfall):
                             continue
                         existing = findings[prong]
                         if source == "current_aao" and existing and existing["status"] != status:

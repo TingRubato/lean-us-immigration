@@ -3,15 +3,16 @@ Parent [AGENTS.md](../AGENTS.md)
 
 - backfill_aao.py collects historical strata and publishes validated checkpoint records.
 - aao_reasons.py extracts page-cited Dhanasar findings and evidence topic indicators from PDFs.
-- enrich_aao.py rechecks decision hashes and writes separate reason observations.
+- enrich_aao.py rechecks decision hashes, prioritizes deferred merits appeals and resumes batch reasoning extraction.
 - compare_aao.py finds differing coded findings among decisions with shared evidence topics.
 - tests/test_aao_reasons.py exercises attribution, ambiguity and extraction.
+- tests/test_enrich_aao.py exercises scope, priority, resume and incomplete retrieval.
 - tests/test_compare_aao.py exercises review candidate selection and page citations.
 - discover_aao.py reads the B5 index and extracts controlled findings with PDF page references.
 - collect_aao.py extends the Spark checkpoint and publishes pending metadata.
 - niw-aao.service runs the incremental collector in the user profile.
 - niw-aao.timer schedules daily AAO discovery at 09:05 UTC.
-- check_aao.py checks the accepted prefix and generates Lean obligations and a CSV.
+- check_aao.py checks the accepted prefix, scoped reasoning coverage and conditional Lean obligations.
 - tests/test_collect_aao.py exercises exclusion, order extraction and idempotence.
 - tests/test_check_aao.py checks calibration coverage and contradictory findings.
 - aao.py validates public decision annotations, verifies official PDF hashes and builds SQLite.
