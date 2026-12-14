@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- [INPUT]: Static findings data. [OUTPUT]: Research explorer.
+<!-- [INPUT]: Corpus findings and Lean checks. [OUTPUT]: Research explorer.
 [POS]: Pages entry point. [PROTOCOL]: Update this header on change, then check AGENTS.md -->
 <html lang="en">
 <head>
@@ -22,6 +22,29 @@
 <span id="date">Loading findings…</span>
 </div>
 <p id="summary" role="status"></p>
+<section hidden id="insights">
+<div class="topics" aria-label="Key findings" role="group"></div>
+<div class="split">
+<div id="story">
+<small>FROM THE CORPUS</small>
+<h2 id="headline"></h2>
+<p id="finding"></p>
+<button id="sample"></button>
+<div id="sources"></div>
+</div>
+<div id="proof">
+<div class="toolbar"><small>LEAN 4 · RULE EXPLORER</small><button id="reset">Reset ↺</button></div>
+<p class="hint">Illustrative assumptions · 81 combinations checked by Lean. Change a premise to trace the result.</p>
+<div id="premises"></div>
+<div class="junction" id="first"></div>
+<div class="junction" id="prongs"></div>
+<label id="base"><input type="checkbox" checked> Assume EB-2 eligibility</label>
+<div id="result" role="status"></div>
+<details><summary>Related Lean theorem</summary><pre id="code"></pre><a id="theorem">Open source ↗</a></details>
+</div>
+</div>
+</section>
+<div class="heading"><h2>Explore the appeals</h2></div>
 <section hidden id="explorer">
 <div class="toolbar"><div id="tabs"><button id="deferred">Previously deferred</button><button id="all">All appeals</button></div>
 <button id="motion"></button></div>

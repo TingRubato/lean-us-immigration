@@ -23,7 +23,9 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: python scripts/build_pages.py _site
+      - run: sudo apt-get update -qq && sudo apt-get install -y elan
+      - name: Check Lean scenarios and stage dashboard assets
+        run: python scripts/build_pages.py _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

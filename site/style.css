@@ -79,3 +79,43 @@ footer{gap:14px}
 #revision{margin:0}
 }
 select{margin-top:16px;background:#1b2638;color:white;border:1px solid #41516a;padding:9px;border-radius:6px;font-size:15px}
+/* Corpus stories and model dependency view */
+.topics{display:flex;gap:24px;border-bottom:1px solid var(--line)}
+.topics button{padding:0 0 13px;color:var(--muted);border-bottom:2px solid transparent}
+.topics [aria-pressed=true]{color:var(--mint);border-color:currentColor}
+.split{display:grid;grid-template-columns:42% 1fr;gap:5%;margin:26px 0 12px}
+#story h2{font-size:clamp(26px,2.6vw,36px);line-height:1.18;margin:15px 0}
+#finding{color:#c4cfde;line-height:1.65}
+#sample{color:var(--mint);margin:16px 0;font-weight:600;text-align:left}
+#sources{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:8px;font-size:14px}
+#proof{min-width:0;background:#0a121f;padding:18px 21px;border-radius:14px;border:1px solid #314052}
+#proof small{color:#b9a8ff}
+#reset,.hint,details{font-size:14px;color:var(--muted)}
+#premises{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+#premises label,.junction,#result{padding:8px 12px;border:1px solid currentColor;border-radius:8px;font-size:14px;background:color-mix(in srgb,currentColor 6%,transparent)}
+#premises select{display:block;width:100%;margin-top:4px;font-size:14px;padding:5px}
+[data-state=s]{color:var(--mint)}
+[data-state=u]{color:#f4c17d}
+[data-state=n]{color:#ff9378}
+.junction,#result{text-align:center;position:relative;margin-top:14px}
+.junction:before,#result:before{content:'';position:absolute;top:-15px;left:50%;height:14px;border-left:1px solid #61748b}
+#base{display:block;text-align:center;font-size:14px;margin-top:10px}
+#base input{accent-color:var(--mint)}
+#result{font-weight:600}
+details{margin-top:14px}
+summary{cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#badbff}
+@media(max-width:850px){
+.split{grid-template-columns:minmax(0,1fr);gap:22px}
+.topics{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px}
+.topics button{padding:6px 0}
+#proof{padding:12px}
+#premises label{padding:6px;font-size:12px}
+#premises select{padding:5px 0;font-size:13px}
+#proof small{font-size:10px;letter-spacing:1px}
+}
+
+#first{grid-column:1/-1;margin:4px 0}
+#first:after{content:'';position:absolute;bottom:-15px;left:50%;height:14px;border-left:1px solid #61748b}
+#proof summary{overflow-wrap:anywhere}
+#proof label{min-width:0}

@@ -1,14 +1,17 @@
-"""[INPUT]: Committed AAO reasoning and coverage reports, site assets and Git history.
-[OUTPUT]: A self-contained GitHub Pages directory with validated public data.
+"""[INPUT]: Committed AAO reports, Lean NIW definitions, site assets and Git history.
+[OUTPUT]: GitHub Pages assets with validated findings and Lean-checked scenarios.
 [POS]: Stages the findings dashboard independently of live AAO collection.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
 import argparse
 from datetime import date
+from itertools import product
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
+import tempfile
 
 from aao import BASE
 from check_aao import reasoning_coverage
@@ -18,10 +21,55 @@ from monitor import ROOT
 REPORTS = ROOT / "reports" / "aao"
 RECORDS = REPORTS / "reasons.json"
 COVERAGE = REPORTS / "reasoning-coverage.json"
+NIW = ROOT / "USImmigration" / "NIW.lean"
+THEOREMS = (
+    "first_required", "second_required", "third_required", "merit_alone",
+    "unresolved_importance", "prongs_cannot_replace_base", "framework_allows_denial",
+)
 
 
 def git(*arguments):
     return subprocess.check_output(["git", *arguments], cwd=ROOT, text=True).strip()
+
+
+def theorem_sources():
+    source = NIW.read_text(encoding="utf-8")
+    results = {}
+    for name in THEOREMS:
+        match = re.search(rf"^theorem {name}\b[^\n]*(?:\n[ \t]+[^\n]*)*", source, re.MULTILINE)
+        if match is None:
+            raise ValueError(f"Missing dashboard theorem {name}")
+        results[name] = {"code": match[0], "line": source.count("\n", 0, match.start()) + 1}
+    return results
+
+
+def checked_scenarios():
+    """Check every concrete display result before staging any dashboard assets."""
+    states = {"s": ".satisfied", "u": ".undetermined", "n": ".notSatisfied"}
+    cases = {}
+    proofs = ["import USImmigration.NIW", "open Immigration"]
+    for inputs in product(states, repeat=4):
+        key = "".join(inputs)
+        merit, importance, position, balance = [states[state] for state in inputs]
+        inquiry = f"⟨⟨{merit}, {importance}⟩, {position}, {balance}⟩"
+        first = key[:2] == "ss"
+        prongs = key == "ssss"
+        cases[key] = {"first": first, "prongs": prongs}
+        first_sign = "" if first else "¬ "
+        prong_sign = "" if prongs else "¬ "
+        proofs.append(
+            f"-- {key}\nexample (p : Petition) (hb : base p) :\n"
+            f"    ({first_sign}first {inquiry}) ∧ ({prong_sign}prongs {inquiry}) ∧\n"
+            f"    ({prong_sign}framework p {inquiry}) := by\n"
+            "  simp [framework, hb, prongs, first]"
+        )
+    with tempfile.TemporaryDirectory() as directory:
+        path = Path(directory) / "DashboardCases.lean"
+        path.write_text("\n".join(proofs) + "\n", encoding="utf-8")
+        subprocess.run(["lake", "build", "USImmigration.NIW"], cwd=ROOT, check=True)
+        subprocess.run(["lake", "env", "lean", str(path)], cwd=ROOT, check=True)
+    print(f"Lean checked {len(cases)} dashboard scenarios")
+    return cases
 
 
 def dashboard_data():
@@ -48,6 +96,8 @@ def dashboard_data():
         "date": date.fromisoformat(report_date).isoformat(),
         "commit": git("rev-parse", "HEAD"),
         "pdfBase": BASE,
+        "leanCases": checked_scenarios(),
+        "theorems": theorem_sources(),
     }
 
 

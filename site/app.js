@@ -1,4 +1,4 @@
-// [INPUT]: Published AAO coverage and reasoning annotations.
+// [INPUT]: Published AAO coverage, annotations and Lean evaluations.
 // [OUTPUT]: Animated appeal flows, finding counts and PDF links.
 // [POS]: Pages explorer. [PROTOCOL]: Update this header on change, then check AGENTS.md
 const get = id => document.getElementById(id)
@@ -177,7 +177,7 @@ async function start() {
   get('revision').href = 'https://github.com/TingRubato/lean-us-immigration/commit/' + commit
   const checked = counts.negative_witness + counts.affirmative_witness
   element('strong', checked + ' previously deferred appeals', get('summary'))
-  get('summary').append(' now support conditional Lean checks. Explore all ' + coverage.analyzed_appeals + ' analyzed appeals below.')
+  get('summary').append(' now support conditional Lean checks. ' + coverage.analyzed_appeals + ' appeals analyzed.')
   for (const [name, color] of Object.values(statuses)) {
     element('span', name, get('legend')).style.setProperty('--color', color)
   }
@@ -191,6 +191,7 @@ async function start() {
   get('deferred').onclick = () => choose(true)
   get('motion').onclick = () => { moving = !moving; motionLabel(); draw(performance.now()) }
   motionLabel()
+  setupFindings()
   choose(true)
   new ResizeObserver(layout).observe(canvas.parentElement)
   dialog.onclose = document.onvisibilitychange = () => draw(performance.now())
@@ -200,3 +201,108 @@ start().catch(error => {
   get('summary').textContent = 'Reload the page or open the source reports on GitHub.'
   console.error(error)
 })
+
+const stories = [
+  {
+    topic: 'Merit & importance',
+    pattern: 'Merit established, importance unproven',
+    title: 'A worthwhile project can still leave national importance unresolved.',
+    matches: f => f.substantial_merit?.status === 'established' && f.national_importance?.status === 'not_established',
+    text: 'The AAO accepted substantial merit but found insufficient evidence of national importance in these coded appeals. The first prong requires both findings.',
+    sources: [['DEC292022_01', 3, 'Merit accepted, importance unproven']],
+    preset: 'suuu'
+  },
+  {
+    topic: 'Support letters',
+    pattern: 'Importance unproven, both later prongs reserved',
+    title: 'What did the letters say about the proposed work?',
+    matches: f => f.national_importance?.status === 'not_established' &&
+      f.well_positioned?.status === 'reserved' && f.balancing?.status === 'reserved',
+    text: 'In the biomarker appeal, letters explained how the research could improve diagnosis. In the clinical-trial appeal, they focused on past research. AAO found national importance unproven in the latter and reserved both later prongs.',
+    sources: [['DEC172024_04', 2, 'Biomarkers · expected impact'], ['NOV092026_03', 4, 'Clinical trials · past work']],
+    preset: 'uuuu'
+  },
+  {
+    topic: 'Positioning',
+    pattern: 'Positioning unproven, balancing reserved',
+    title: 'Can the petitioner advance the proposed work?',
+    matches: f => f.well_positioned?.status === 'not_established' && f.balancing?.status === 'reserved',
+    text: 'In the November 2026 decision below, the project depended on use outside the petitioner’s organization. AAO questioned whether the petitioner could secure that use at filing and left the balancing question open.',
+    sources: [['NOV192026_01', 4, 'Positioning analysis'], ['NOV192026_01', 6, 'Outside use and reservation']],
+    preset: 'ssuu'
+  },
+  {
+    topic: 'Discretion',
+    pattern: 'All four elements established',
+    title: 'What follows when all three prongs are met?',
+    matches: f => Object.values(f).every(v => v?.status === 'established'),
+    text: 'The biomarker appeal contains affirmative findings on all four elements. Lean still requires the separate EB-2 premise. Even when the framework holds, the model permits a discretionary denial.',
+    sources: [['DEC172024_04', 3, 'Biomarkers · balancing and order']],
+    preset: 'ssss'
+  }
+]
+
+function setupFindings() {
+  get('insights').hidden = false
+  for (const name of Object.values(fields)) {
+    const label = element('label', name, get('premises'))
+    const select = element('select', '', label)
+    for (const [value, text] of [['s','Satisfied'], ['u','Unknown'], ['n','Not satisfied']]) {
+      element('option', text, select).value = value
+    }
+    select.onchange = renderProof
+  }
+  get('premises').insertBefore(get('first'), get('premises').children[2])
+  get('base').querySelector('input').onchange = renderProof
+  for (const story of stories) {
+    const button = element('button', story.topic, document.querySelector('.topics'))
+    button.onclick = () => {
+      for (const tab of button.parentElement.children) tab.setAttribute('aria-pressed', tab === button)
+      get('headline').textContent = story.title
+      get('finding').textContent = story.text
+      const matches = dataset.records.filter(row => story.matches(row.findings))
+      get('sample').textContent = matches.length + ' appeals · ' + story.pattern + ' →'
+      get('sample').onclick = () => inspect(story.pattern, 'Machine-coded pattern across ' +
+        dataset.records.length + ' appeals. Open the linked PDF pages to review the language.', matches)
+      get('sources').replaceChildren()
+      for (const [id, page, text] of story.sources) {
+        const link = element('a', text + ' · p. ' + page + ' ↗', get('sources'))
+        link.href = dataset.pdfBase + id.slice(5, 9) + '/' + id + 'B5203.pdf#page=' + page
+      }
+      get('reset').onclick = () => {
+        document.querySelectorAll('#premises select').forEach((input, i) => { input.value = story.preset[i] })
+        get('base').querySelector('input').checked = true
+        renderProof()
+      }
+      get('reset').click()
+    }
+  }
+  document.querySelector('.topics button').click()
+}
+
+function renderProof() {
+  const values = Array.from(document.querySelectorAll('#premises select'), input => {
+    input.parentElement.dataset.state = input.value
+    return input.value
+  })
+  const evaluation = dataset.leanCases[values.join('')]
+  const base = get('base').querySelector('input').checked
+  for (const [id, name] of [['first','Prong 1 · merit AND importance'], ['prongs','All three prongs']]) {
+    get(id).dataset.state = evaluation[id] ? 's' : 'u'
+    get(id).textContent = name + (evaluation[id] ? '  ✓ Met' : '  ·  Not established')
+  }
+  const met = evaluation.prongs && base
+  get('result').dataset.state = met ? 's' : 'u'
+  get('result').textContent = met ? 'Framework met · discretion remains' :
+    evaluation.prongs ? 'Framework requires EB-2 eligibility' : 'Framework not established'
+  let theorem = 'first_required'
+  if (evaluation.prongs) theorem = base ? 'framework_allows_denial' : 'prongs_cannot_replace_base'
+  else if (evaluation.first) theorem = values[2] === 's' ? 'third_required' : 'second_required'
+  else if (values[1] === 'u') theorem = 'unresolved_importance'
+  else if (values[0] === 's') theorem = 'merit_alone'
+  const source = dataset.theorems[theorem]
+  document.querySelector('#proof summary').textContent = 'Lean theorem · ' + theorem
+  get('code').textContent = source.code
+  get('theorem').href = 'https://github.com/TingRubato/lean-us-immigration/blob/' +
+    dataset.commit + '/USImmigration/NIW.lean#L' + source.line
+}
