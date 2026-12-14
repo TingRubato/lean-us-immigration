@@ -18,29 +18,46 @@ LINK = re.compile('href="' + re.escape(BASE.removeprefix("https://www.uscis.gov"
                   + r'([0-9]{4})/([A-Z]{3}[0-9]{6}_[0-9]{2}B5203\.pdf)"')
 
 
-def discover(pages):
+def discover(pages, year=None):
+    index = INDEX
+    if year is not None:
+        page, _ = fetch(dict(source_id="aao-b5", format="html", canonical_url=INDEX,
+                             identity_terms=["Non-Precedent Decisions"]))
+        form = re.search(r'<select[^>]*name="y"[^>]*>(.*?)</select>', page.decode(), re.S)
+        option = re.search(r'<option value="([0-9]+)"[^>]*>\s*' + str(year) + r'\s*</option>',
+                           form[1] if form else "")
+        if not option:
+            raise SourceError(f"AAO index lacks year {year}")
+        index += f"&y={option[1]}"
+
     seen = set()
     for page in range(pages):
         time.sleep(1)
         raw, _ = fetch(dict(source_id="aao-b5", format="html",
-                            canonical_url=INDEX + f"&page={page}",
+                            canonical_url=index + f"&page={page}",
                             identity_terms=["Non-Precedent Decisions"]))
-        links = LINK.findall(raw.decode())
+        text = raw.decode()
+        links = LINK.findall(text)
         if not links or not any(name not in seen for _, name in links):
             raise SourceError("Missing or repeated B5 index page")
-        for year, name in links:
+        for folder_year, name in links:
             day = datetime.strptime(name[:9], "%b%d%Y").date()
-            if year != str(day.year):
+            if folder_year != str(day.year) or (year is not None and day.year != year):
                 raise SourceError("Inconsistent B5 year")
             if name not in seen:
                 seen.add(name)
                 yield name, day.isoformat()
+        if year is not None:
+            counter = re.search(r'view__counter-text">[0-9]+ - ([0-9]+)</span> of ([0-9]+)', text)
+            if counter and counter[1] == counter[2]:
+                return
 
 
-def download(name, day):
+def download(name, day, *, strict_identity=True):
     time.sleep(1)
+    terms = ["Administrative Appeals Office"] if strict_identity else []
     raw, _ = fetch(dict(source_id=name, format="pdf", canonical_url=BASE + day[:4] + "/" + name,
-                        identity_terms=["Administrative Appeals Office"]))
+                        identity_terms=terms))
     return raw
 
 

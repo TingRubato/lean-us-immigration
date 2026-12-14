@@ -23,8 +23,15 @@ jobs:
           git show FETCH_HEAD:niw.json > "$RUNNER_TEMP/niw.json"
       - run: lake build
       - name: Check the accepted prefix and run Lean on all observations
-        run: python scripts/check_aao.py --candidate "$RUNNER_TEMP/niw.json" --csv comparisons.csv
+        run: |
+          python scripts/check_aao.py --candidate "$RUNNER_TEMP/niw.json" \
+            --reasons reports/aao/reasons-sample.json --csv comparisons.csv
+          python scripts/compare_aao.py reports/aao/reasons-sample.json \
+            --mode indicators --csv review-candidates.csv
+          cmp review-candidates.csv reports/aao/review-candidates.csv
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: aao-comparisons
-          path: comparisons.csv
+          path: |
+            comparisons.csv
+            review-candidates.csv

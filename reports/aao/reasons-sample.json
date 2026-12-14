@@ -1,0 +1,3521 @@
+[
+  {
+    "document": "NOV172022_02B5203.pdf",
+    "sha256": "0474b55a0b98d2c0268b17aaa228c1720f9da1172a4ae9266ef63820e1b0ea52",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": {
+        "status": "established",
+        "page": 4,
+        "attribution": "current_aao"
+      },
+      "national_importance": {
+        "status": "established",
+        "page": 4,
+        "attribution": "current_aao"
+      },
+      "well_positioned": null,
+      "balancing": {
+        "status": "established",
+        "page": 4,
+        "attribution": "current_aao"
+      }
+    },
+    "ambiguous": [],
+    "indicators": [
+      {
+        "name": "recommendation_letter",
+        "page": 3,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "NOV152022_01B5203.pdf",
+    "sha256": "f603cb88f9b7ead33911922a06eb4745b55bdcf60a5f3805180f34b800cc9bac",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": {
+        "status": "established",
+        "page": 4,
+        "attribution": "current_aao"
+      },
+      "national_importance": {
+        "status": "established",
+        "page": 4,
+        "attribution": "current_aao"
+      },
+      "well_positioned": null,
+      "balancing": {
+        "status": "established",
+        "page": 4,
+        "attribution": "current_aao"
+      }
+    },
+    "ambiguous": [],
+    "indicators": [
+      {
+        "name": "recommendation_letter",
+        "page": 3,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "OCT192022_01B5203.pdf",
+    "sha256": "04690b4172842d06f30d8a5801e8acced8905c404f82d84f5b05089cdfbafbdf",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": {
+        "status": "established",
+        "page": 4,
+        "attribution": "current_aao"
+      },
+      "national_importance": {
+        "status": "established",
+        "page": 4,
+        "attribution": "current_aao"
+      },
+      "well_positioned": null,
+      "balancing": {
+        "status": "established",
+        "page": 5,
+        "attribution": "current_aao"
+      }
+    },
+    "ambiguous": [],
+    "indicators": [
+      {
+        "name": "recommendation_letter",
+        "page": 4,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "OCT042022_01B5203.pdf",
+    "sha256": "4fc8d3a6531825b2c10a602a24b2dd7f3c3d63529a9afe86647e31dab4cdfaa2",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [],
+    "indicators": []
+  },
+  {
+    "document": "DEC292022_02B5203.pdf",
+    "sha256": "fe3ad21c4a167d4f600c50c276c210218dfc9b1e661b8d1a8e409e1fc504bf7f",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [],
+    "indicators": []
+  },
+  {
+    "document": "DEC292022_01B5203.pdf",
+    "sha256": "e5ab024d28166f8f2611dceb84b2e8f1ff7d3362799146be3922b4c82fcb59f2",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": {
+        "status": "established",
+        "page": 3,
+        "attribution": "current_aao"
+      },
+      "national_importance": {
+        "status": "not_established",
+        "page": 3,
+        "attribution": "current_aao"
+      },
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 3,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": []
+  },
+  {
+    "document": "DEC212022_03B5203.pdf",
+    "sha256": "7ddf3258d32e389982594e216767b5c869d06e9ee9a24023fbfd311f0910930b",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "well_positioned",
+        "page": 6,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "balancing",
+        "page": 6,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "business_plan",
+        "page": 4,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "economic_impact",
+        "page": 4,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "job_creation",
+        "page": 5,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC222022_01B5203.pdf",
+    "sha256": "83e6b57008857b8d630e58d19afd935e2ce3762adf7f1265ad0a273cda8c8cd8",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": {
+        "status": "not_established",
+        "page": 4,
+        "attribution": "current_aao"
+      },
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "well_positioned",
+        "page": 6,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "balancing",
+        "page": 6,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "recommendation_letter",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "economic_impact",
+        "page": 4,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "job_creation",
+        "page": 4,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC222022_02B5203.pdf",
+    "sha256": "fe2578f7bf16282b3d184bded751b5ea5df41d5f7a47931948f05850427b7e0a",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": {
+        "status": "not_established",
+        "page": 4,
+        "attribution": "current_aao"
+      },
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "well_positioned",
+        "page": 6,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "balancing",
+        "page": 6,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "recommendation_letter",
+        "page": 4,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "economic_impact",
+        "page": 5,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "job_creation",
+        "page": 5,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC232022_01B5203.pdf",
+    "sha256": "11d9ab564623165cc90aab8a29ba69dd02944ee76d05eec8cfb77845892c0854",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "well_positioned",
+        "page": 1,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 7,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "business_plan",
+        "page": 4,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "patent",
+        "page": 5,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC282022_01B5203.pdf",
+    "sha256": "292dcc91611aef3521db290a01d15f54cd9205634c62b6acf7a7d8e5ebd1a5c8",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 1,
+        "reason": "reported_prior_finding"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "economic_impact",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "job_creation",
+        "page": 4,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "business_plan",
+        "page": 4,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC212022_01B5203.pdf",
+    "sha256": "61a08f3f2314591505ec50458f618124cccadae7c7d04f8ca1d1b1df5ee26b70",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 1,
+        "reason": "reported_prior_finding"
+      },
+      {
+        "prong": "national_importance",
+        "page": 3,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "well_positioned",
+        "page": 3,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 4,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 4,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "economic_impact",
+        "page": 4,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "job_creation",
+        "page": 4,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC212022_02B5203.pdf",
+    "sha256": "45bc4ef9388dc7eda97b128b88b4a8ec5319d76c846d82aa71daf841f753d884",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "well_positioned",
+        "page": 2,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 5,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "business_plan",
+        "page": 5,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "economic_impact",
+        "page": 5,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC162022_01B5203.pdf",
+    "sha256": "217c3acae34a38dc6a5b88020e617a582e156e9f0032937b3e7670c736636981",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 1,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 3,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "business_plan",
+        "page": 3,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC132022_01B5203.pdf",
+    "sha256": "f0985bf9bad790d9b3d10d0ccd973e0f0911b5846420f25c51df197555c64e1d",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 1,
+        "reason": "reported_prior_finding"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "patent",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "business_plan",
+        "page": 4,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "job_creation",
+        "page": 4,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "economic_impact",
+        "page": 4,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC142022_01B5203.pdf",
+    "sha256": "88881d7e17831be08dadc8e487b3f08aea4025a99844537d21d965d117c240b7",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 1,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 3,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "recommendation_letter",
+        "page": 4,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC122022_04B5203.pdf",
+    "sha256": "a84bfa19eb49b1f8a64d3b8a3e14e55c033d2199761ea03a5d1003150b65d69a",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "well_positioned",
+        "page": 2,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": []
+  },
+  {
+    "document": "DEC122022_03B5203.pdf",
+    "sha256": "cb5d2d5bc12e5be37776f9ecccac01d23a3e4b109da17ffd6b9d02d64dff5807",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [],
+    "indicators": [
+      {
+        "name": "economic_impact",
+        "page": 5,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "job_creation",
+        "page": 5,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC122022_01B5203.pdf",
+    "sha256": "b246032ab99442a1002b9423be812ae502540c5ef11855ed3f620dab0dc90cfe",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": {
+        "status": "not_established",
+        "page": 4,
+        "attribution": "current_aao"
+      },
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "well_positioned",
+        "page": 5,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 5,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "well_positioned",
+        "page": 5,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "business_plan",
+        "page": 4,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC092022_01B5203.pdf",
+    "sha256": "dec06417cb93fad337c349603b154d533861bf350373fdff77a3d89b1b09f906",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [],
+    "indicators": [
+      {
+        "name": "recommendation_letter",
+        "page": 4,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC182023_02B5203.pdf",
+    "sha256": "d9438c18a403d80506c7be45e26d49739e554dbe3e5fc29d08bae8deebd52255",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": {
+        "status": "established",
+        "page": 3,
+        "attribution": "current_aao"
+      },
+      "national_importance": {
+        "status": "established",
+        "page": 3,
+        "attribution": "current_aao"
+      },
+      "well_positioned": null,
+      "balancing": {
+        "status": "established",
+        "page": 5,
+        "attribution": "current_aao"
+      }
+    },
+    "ambiguous": [],
+    "indicators": [
+      {
+        "name": "recommendation_letter",
+        "page": 3,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "APR132023_03B5203.pdf",
+    "sha256": "a4703eabff9a98e59659833fe57ca3c8d6caa2042f4d6d4333c31e998fe41ad5",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [],
+    "indicators": [
+      {
+        "name": "economic_impact",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "job_creation",
+        "page": 2,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC282023_03B5203.pdf",
+    "sha256": "42a9e427a3029ef5509f5aa29c87e94b53c9b70fa4c79be01a820ea12496ffa3",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [],
+    "indicators": [
+      {
+        "name": "business_plan",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "expert_opinion",
+        "page": 2,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC272023_01B5203.pdf",
+    "sha256": "ea24b127cac92d086cfbd155b70da5d2814844933c0b144db8cb3aa27b85fd2f",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [],
+    "indicators": [
+      {
+        "name": "business_plan",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "job_creation",
+        "page": 3,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC272023_06B5203.pdf",
+    "sha256": "1b1e17a10b970cab099ecfb8ba7fa59c192c68eac0888b2c3eafb90f237c95fb",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 4,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "balancing",
+        "page": 5,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "recommendation_letter",
+        "page": 3,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC272023_02B5203.pdf",
+    "sha256": "aeae6c1fa8df27820d589751247adb5760ad001ac9b4d4d6c36abe98e2cda15f",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "well_positioned",
+        "page": 4,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "well_positioned",
+        "page": 6,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "balancing",
+        "page": 6,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "business_plan",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "expert_opinion",
+        "page": 4,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "economic_impact",
+        "page": 5,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "job_creation",
+        "page": 5,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC282023_01B5203.pdf",
+    "sha256": "5c6174e159c3085b561e588cd0c3a280ba89737ef1042a162f566c8822fcdae9",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [],
+    "indicators": []
+  },
+  {
+    "document": "DEC272023_05B5203.pdf",
+    "sha256": "62b61979e6d47aea0692e085771218f6d87751dba7f9eb2b0f490b1dd46e445d",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 2,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 2,
+        "reason": "reported_prior_finding"
+      },
+      {
+        "prong": "national_importance",
+        "page": 4,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 5,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "business_plan",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "job_creation",
+        "page": 2,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC222023_02B5203.pdf",
+    "sha256": "f548120a689c9695fae765edf2404c47f0bc4e29ef72f7cb6edf91fb15a57228",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 2,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": []
+  },
+  {
+    "document": "DEC262023_02B5203.pdf",
+    "sha256": "29fbbe7c84ebeb602c8dc95ca7de9a8790eeb11c350319b814e07025a7853b28",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": {
+        "status": "not_established",
+        "page": 5,
+        "attribution": "current_aao"
+      },
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 1,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "expert_opinion",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "business_plan",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "economic_impact",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "job_creation",
+        "page": 5,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC222023_01B5203.pdf",
+    "sha256": "3a63324a503d902c2fd932e2afa2c9066337313e771459d8c88ae46c454e7e0c",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": {
+        "status": "reserved",
+        "page": 9,
+        "attribution": "current_aao"
+      }
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 6,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "well_positioned",
+        "page": 9,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "well_positioned",
+        "page": 9,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "business_plan",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "publication",
+        "page": 4,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC262023_01B5203.pdf",
+    "sha256": "2036cd3d238b4c58d4e22424934b78ee402edcadd9c4a92e82f235078da57c34",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 1,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 3,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "economic_impact",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "business_plan",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "recommendation_letter",
+        "page": 2,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC192023_04B5203.pdf",
+    "sha256": "baf5b81542422f4dc118c6ca67d3f656877140f7e5dfc56b0ef237cb46d2d8f0",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": {
+        "status": "not_established",
+        "page": 7,
+        "attribution": "current_aao"
+      },
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [],
+    "indicators": [
+      {
+        "name": "business_plan",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "job_creation",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "expert_opinion",
+        "page": 4,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "recommendation_letter",
+        "page": 4,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "patent",
+        "page": 4,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "publication",
+        "page": 5,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "economic_impact",
+        "page": 6,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC192023_03B5203.pdf",
+    "sha256": "29f575494ee713cdb48ee4aead674d2279d1f5f901529def88cd4595b223488e",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": {
+        "status": "not_established",
+        "page": 4,
+        "attribution": "current_aao"
+      },
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "substantial_merit",
+        "page": 4,
+        "reason": "conflicting_phrases"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "recommendation_letter",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "expert_opinion",
+        "page": 4,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC202023_04B5203.pdf",
+    "sha256": "3fa7c4655b5f55c18dbf817bf74b90890a009bb064c36e7e83d020d44aa81b0f",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "well_positioned",
+        "page": 5,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "balancing",
+        "page": 5,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "business_plan",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "recommendation_letter",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "expert_opinion",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "economic_impact",
+        "page": 5,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC192023_05B5203.pdf",
+    "sha256": "6d28bacefe127026671021811466c0625da9f75439e02dcc9fb053fd34d9dbea",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [],
+    "indicators": [
+      {
+        "name": "recommendation_letter",
+        "page": 5,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC192023_07B5203.pdf",
+    "sha256": "ca2f712c26f05e00d35f0e4aa67ac36b4dc4b608fc4cc0f1bc65325663a2223f",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [],
+    "indicators": [
+      {
+        "name": "publication",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "job_creation",
+        "page": 3,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC202023_07B5203.pdf",
+    "sha256": "4606dd07f8866e8e512283a473f088ae2bcdefafc91cb8f20732ed9e02245c5f",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 3,
+        "reason": "reported_prior_finding"
+      },
+      {
+        "prong": "well_positioned",
+        "page": 3,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "balancing",
+        "page": 3,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "well_positioned",
+        "page": 7,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "balancing",
+        "page": 7,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "business_plan",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "job_creation",
+        "page": 4,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "recommendation_letter",
+        "page": 4,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC202023_06B5203.pdf",
+    "sha256": "7fe79836eea098d17103eb0492f5207b00616b313e3f453ae5a705a751d73043",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [],
+    "indicators": []
+  },
+  {
+    "document": "DEC212023_04B5203.pdf",
+    "sha256": "f7eeb723d3a347a1a1ded3b89bd126e250f8b57cc43144d41abdef1e220d05f7",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [],
+    "indicators": []
+  },
+  {
+    "document": "DEC172024_04B5203.pdf",
+    "sha256": "4870094ed7ff515e3d07af73b8a8abeb988a4473c7d3309e70eb82dab6f13abb",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": {
+        "status": "established",
+        "page": 2,
+        "attribution": "current_aao"
+      },
+      "national_importance": {
+        "status": "established",
+        "page": 2,
+        "attribution": "current_aao"
+      },
+      "well_positioned": null,
+      "balancing": {
+        "status": "established",
+        "page": 3,
+        "attribution": "current_aao"
+      }
+    },
+    "ambiguous": [],
+    "indicators": [
+      {
+        "name": "recommendation_letter",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "publication",
+        "page": 2,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC202024_06B5203.pdf",
+    "sha256": "ec7bdee8db964c7bd45f116b05d6f97ba20ebfb9f7578275421af2643cb91216",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 2,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "balancing",
+        "page": 4,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "business_plan",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "economic_impact",
+        "page": 3,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC202024_07B5203.pdf",
+    "sha256": "74d5e2080ff2b6a80c19a3f209ee29e3b4e78e7b1c5a2f695b0a186e68200c96",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 2,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 3,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 6,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "well_positioned",
+        "page": 6,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "balancing",
+        "page": 6,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "economic_impact",
+        "page": 3,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC272024_01B5203.pdf",
+    "sha256": "6fefa284ada4c2c3311c2b7b5612e93c4031e19bd0dfe72d8e242e940595bd16",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 3,
+        "reason": "reported_prior_finding"
+      },
+      {
+        "prong": "well_positioned",
+        "page": 6,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "balancing",
+        "page": 6,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "job_creation",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "business_plan",
+        "page": 4,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "expert_opinion",
+        "page": 4,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "economic_impact",
+        "page": 4,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC312024_01B5203.pdf",
+    "sha256": "c38217855b85ca99a20395653cf1e6fd3f5ad85cdcffe82aee5decdffe75f96b",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 2,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 2,
+        "reason": "reported_prior_finding"
+      },
+      {
+        "prong": "national_importance",
+        "page": 4,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "expert_opinion",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "recommendation_letter",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "economic_impact",
+        "page": 4,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "job_creation",
+        "page": 4,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC192024_08B5203.pdf",
+    "sha256": "994498d8ee9d7adde73faf0451d548996e725fecd98c3040c6645f26a80754cd",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 5,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "expert_opinion",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "recommendation_letter",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "economic_impact",
+        "page": 4,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "job_creation",
+        "page": 4,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC202024_02B5203.pdf",
+    "sha256": "a592c709f48bb80e5e4c468b4c8d2316c05436a9b0c44620e41561ab82428527",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [],
+    "indicators": [
+      {
+        "name": "recommendation_letter",
+        "page": 8,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC202024_01B5203.pdf",
+    "sha256": "f336bd27aa9d1039d9b232c1271b93c8a6e2009354d3fefab1060baa63e0bf0a",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "balancing",
+        "page": 1,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "well_positioned",
+        "page": 2,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "well_positioned",
+        "page": 3,
+        "reason": "reported_prior_finding"
+      },
+      {
+        "prong": "well_positioned",
+        "page": 4,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "well_positioned",
+        "page": 4,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "recommendation_letter",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "publication",
+        "page": 3,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC202024_03B5203.pdf",
+    "sha256": "c5d94e4cf8f9717914e3646a14a962ae68ba2d105a6e37f0b6a5af1aa10d6ff5",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [],
+    "indicators": [
+      {
+        "name": "job_creation",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "business_plan",
+        "page": 3,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC192024_07B5203.pdf",
+    "sha256": "37dd854abc1b5d66838d39884fd98f7857d61884e881bb1b21c0243a087f03ff",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 3,
+        "reason": "reported_prior_finding"
+      },
+      {
+        "prong": "national_importance",
+        "page": 3,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "well_positioned",
+        "page": 6,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "balancing",
+        "page": 6,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "expert_opinion",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "economic_impact",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "job_creation",
+        "page": 3,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC192024_01B5203.pdf",
+    "sha256": "31e6c17449590b5a0e39eae4784fe2d13439542e0582c428d1a6bebf11fb8b85",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 1,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "recommendation_letter",
+        "page": 3,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC192024_04B5203.pdf",
+    "sha256": "60051e67cbf61bcdad354cc0c9abd9a8f0225c029c6a3a5506592efe44b0d57c",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 4,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": []
+  },
+  {
+    "document": "DEC192024_03B5203.pdf",
+    "sha256": "a8342aa51898a4e7adf495b59926444b6de133698967d4df58c953e65da0f1ca",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": {
+        "status": "not_established",
+        "page": 2,
+        "attribution": "current_aao"
+      },
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "well_positioned",
+        "page": 4,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "balancing",
+        "page": 4,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "expert_opinion",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "recommendation_letter",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "economic_impact",
+        "page": 3,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC182024_03B5203.pdf",
+    "sha256": "d3f556bd3f53cc3e20f7297cdd77c08620abb843adaaad0888e2f4be31b403c4",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [],
+    "indicators": [
+      {
+        "name": "expert_opinion",
+        "page": 1,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "business_plan",
+        "page": 2,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC182024_02B5203.pdf",
+    "sha256": "f705de81938e3562870b62eee7e80b39e477a6571d84a6225d75fdfcc3d7bca3",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 2,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 3,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 6,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "well_positioned",
+        "page": 6,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "balancing",
+        "page": 6,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "recommendation_letter",
+        "page": 5,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC162024_02B5203.pdf",
+    "sha256": "a9a74d0540438f6dd37ed3a87bb31d294ff3d0bcb32c80221ee1b673842aea97",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": {
+        "status": "reserved",
+        "page": 4,
+        "attribution": "current_aao"
+      }
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 4,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "business_plan",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "economic_impact",
+        "page": 3,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC162024_03B5203.pdf",
+    "sha256": "414c865b9b2bb3f7652416e29ac5988c35fc2f8f176228e9540ee6c3d56268b4",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [],
+    "indicators": [
+      {
+        "name": "business_plan",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "job_creation",
+        "page": 3,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC172024_01B5203.pdf",
+    "sha256": "ed0db8a4c77345eb625815708a5510e49d6aac970418c408d7b242f2b31a8ec4",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 3,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "well_positioned",
+        "page": 4,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "balancing",
+        "page": 4,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "recommendation_letter",
+        "page": 3,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC132024_01B5203.pdf",
+    "sha256": "3ba6611eb0bbb36b40ac50d8ee178062243b074586033ef2d7a32746fa10e5a5",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 3,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "well_positioned",
+        "page": 4,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "balancing",
+        "page": 4,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "economic_impact",
+        "page": 4,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "job_creation",
+        "page": 4,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "DEC132024_05B5203.pdf",
+    "sha256": "17f2bd4acec48352f2e6cfcdf8b9b8be6cec088799dd3e3a444b5bbd4321c6e4",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": {
+        "status": "not_established",
+        "page": 4,
+        "attribution": "current_aao"
+      },
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "balancing",
+        "page": 8,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "well_positioned",
+        "page": 8,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "balancing",
+        "page": 8,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "business_plan",
+        "page": 4,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "recommendation_letter",
+        "page": 4,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "economic_impact",
+        "page": 5,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "SEP252025_06B5203.pdf",
+    "sha256": "b61858f3efb9e5cf04d5c2f07392156a10628e7e5e22d8e87784ac32e32dffeb",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 3,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "recommendation_letter",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "expert_opinion",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "economic_impact",
+        "page": 4,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "OCT302025_03B5203.pdf",
+    "sha256": "f9b66255ecf23db69f480278f48296e0768c2e3fb0cfcf49af514e05ba76c7a1",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 3,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 4,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "well_positioned",
+        "page": 4,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "balancing",
+        "page": 4,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 4,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "publication",
+        "page": 3,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "OCT312025_02B5203.pdf",
+    "sha256": "16212f911674a9b8e014197aad91716ece71cab566dfe89713eb802b84f71853",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": {
+        "status": "not_established",
+        "page": 2,
+        "attribution": "current_aao"
+      },
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [],
+    "indicators": [
+      {
+        "name": "publication",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "recommendation_letter",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "patent",
+        "page": 3,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "OCT292025_02B5203.pdf",
+    "sha256": "a451ac42f8fed6032406d86e70c5c6377e58c7882a9522b4fddbaa194c0d458e",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 2,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "business_plan",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "job_creation",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "economic_impact",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "recommendation_letter",
+        "page": 4,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "SEP252025_08B5203.pdf",
+    "sha256": "f5f7d311491ddd005ad84659f26dc932285e48ec86d8cb582453e68167754960",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [],
+    "indicators": [
+      {
+        "name": "business_plan",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "job_creation",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "economic_impact",
+        "page": 5,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "SEP292025_08B5203.pdf",
+    "sha256": "ccb45a08f0aed07732321c0d2baecd8059d1ee8189dde7051061c0a78204da10",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [],
+    "indicators": [
+      {
+        "name": "expert_opinion",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "recommendation_letter",
+        "page": 3,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "OCT242025_04B5203.pdf",
+    "sha256": "8a81ac1c5679942e27f84d1dbf3b97ae5980bb85dc403eb9648e30a21279dbce",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": {
+        "status": "not_established",
+        "page": 2,
+        "attribution": "current_aao"
+      },
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "well_positioned",
+        "page": 6,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "balancing",
+        "page": 6,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "patent",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "publication",
+        "page": 4,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "recommendation_letter",
+        "page": 4,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "SEP262025_02B5203.pdf",
+    "sha256": "846fd7fe4efaaac4e0613c5277e7a70c3ba0b1ad23292da803db67186027a258",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": {
+        "status": "not_established",
+        "page": 3,
+        "attribution": "current_aao"
+      },
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 2,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "balancing",
+        "page": 7,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "expert_opinion",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "publication",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "job_creation",
+        "page": 6,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "OCT232025_02B5203.pdf",
+    "sha256": "2ce05059efec5dd5a9f664afcf8d48271f09432155de79fc8cfb64901cc7a739",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 2,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 4,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 5,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "well_positioned",
+        "page": 5,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "balancing",
+        "page": 5,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 5,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "publication",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "recommendation_letter",
+        "page": 3,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "OCT272025_07B5203.pdf",
+    "sha256": "13c3ff06d915aa1b733cf7733ca3258ab70547cb76a50e021fc5c3ef0d4e9971",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "substantial_merit",
+        "page": 2,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 2,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 3,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 4,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "publication",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "recommendation_letter",
+        "page": 3,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "OCT232025_04B5203.pdf",
+    "sha256": "6259e1bc08cd75f2c01d0854b362c170be526b2d921821b6c5b5a7f2444d253e",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": {
+        "status": "not_established",
+        "page": 2,
+        "attribution": "current_aao"
+      },
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 4,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "recommendation_letter",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "expert_opinion",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "economic_impact",
+        "page": 3,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "SEP262025_03B5203.pdf",
+    "sha256": "911acfec12e8fedfde0b45baa133ff044ec518bb4e379094bec9577102a31210",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 5,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "expert_opinion",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "recommendation_letter",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "business_plan",
+        "page": 5,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "economic_impact",
+        "page": 5,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "job_creation",
+        "page": 5,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "SEP252025_05B5203.pdf",
+    "sha256": "11a02a6cdce236b9dc56cf23c06bcc5a085d8c0980b5d82e12fa0d55f187d97e",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [],
+    "indicators": []
+  },
+  {
+    "document": "OCT282025_02B5203.pdf",
+    "sha256": "53face544e93bb284b161b7ac3822fd6db5aed7196cac18b1d43a7b5b6f41e9f",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [],
+    "indicators": []
+  },
+  {
+    "document": "OCT302025_01B5203.pdf",
+    "sha256": "2fcd3b5f365461c338a56d2cc59a40bcbf00392d4932229e9d05f9e10411d45f",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": {
+        "status": "not_established",
+        "page": 2,
+        "attribution": "current_aao"
+      },
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "well_positioned",
+        "page": 6,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "balancing",
+        "page": 6,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "publication",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "recommendation_letter",
+        "page": 5,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "OCT292025_01B5203.pdf",
+    "sha256": "49d9e6b235e4e9ff0da9122f6fe1479f21d386ca0fc79bb51f21cd252b67a5de",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 8,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 10,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "patent",
+        "page": 6,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "publication",
+        "page": 8,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "SEP252025_07B5203.pdf",
+    "sha256": "2045f16273c4621c3b52b18b7a74fe2de0d7436658087534bc598b7e8f7e575e",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 2,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 5,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "balancing",
+        "page": 5,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "recommendation_letter",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "expert_opinion",
+        "page": 4,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "OCT302025_02B5203.pdf",
+    "sha256": "ac949ab6bb253efe036ffde0762d103571cb577fd7eac85af4139e0ff4950574",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 9,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "economic_impact",
+        "page": 4,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "job_creation",
+        "page": 5,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "recommendation_letter",
+        "page": 8,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "OCT232025_03B5203.pdf",
+    "sha256": "d731efe729e35747360e34d18fc92b9d1ba5a15f9b47f76c934d41a8ddfbcca2",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [],
+    "indicators": [
+      {
+        "name": "economic_impact",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "job_creation",
+        "page": 3,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "OCT312025_03B5203.pdf",
+    "sha256": "d24f66f3bbcfe8b89d608e18350fa86a643b86d0896ab6849218cf9920fea4f4",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [],
+    "indicators": [
+      {
+        "name": "business_plan",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "economic_impact",
+        "page": 4,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "NOV132026_01B5203.pdf",
+    "sha256": "0b8dd40352c510aa9ae54e7071211138dc084f06785761e7581881ae1f350116",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": {
+        "status": "not_established",
+        "page": 2,
+        "attribution": "current_aao"
+      },
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "balancing",
+        "page": 5,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "recommendation_letter",
+        "page": 5,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "NOV162026_01B5203.pdf",
+    "sha256": "3bd817f4ef896864500d7220cb90433cdbea35f0a81cc9e1350a98284127d366",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": {
+        "status": "not_established",
+        "page": 3,
+        "attribution": "current_aao"
+      },
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 6,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "job_creation",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "recommendation_letter",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "expert_opinion",
+        "page": 5,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "NOV202026_01B5203.pdf",
+    "sha256": "f636f5e182b49e6c11df35eb24f63310abcfa6e20104a69310f2e6304d1e455e",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "well_positioned",
+        "page": 1,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": []
+  },
+  {
+    "document": "NOV232026_01B5203.pdf",
+    "sha256": "e3ec866d850688d6e9a99610723d2504a1ba3e9500b55cc63cd7688ac211f83a",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": {
+        "status": "not_established",
+        "page": 4,
+        "attribution": "current_aao"
+      },
+      "well_positioned": {
+        "status": "reserved",
+        "page": 4,
+        "attribution": "current_aao"
+      },
+      "balancing": {
+        "status": "reserved",
+        "page": 4,
+        "attribution": "current_aao"
+      }
+    },
+    "ambiguous": [
+      {
+        "prong": "substantial_merit",
+        "page": 4,
+        "reason": "conflicting_phrases"
+      },
+      {
+        "prong": "national_importance",
+        "page": 4,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "job_creation",
+        "page": 3,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "NOV192026_01B5203.pdf",
+    "sha256": "b47f9a6acac5f63039d0a13bba1e6da013e7315cd02a5f1ed318c4113df41f99",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": {
+        "status": "not_established",
+        "page": 4,
+        "attribution": "current_aao"
+      },
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "balancing",
+        "page": 6,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "well_positioned",
+        "page": 7,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "recommendation_letter",
+        "page": 4,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "NOV062026_01B5203.pdf",
+    "sha256": "76aff4571b6476ebb5ed9ade043b5625e0f862e51afef7593db59721af201f80",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "substantial_merit",
+        "page": 2,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 3,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "balancing",
+        "page": 6,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "patent",
+        "page": 3,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "NOV092026_03B5203.pdf",
+    "sha256": "bbe5275538bfb6f36bb647dcc2e8ff9c3c6fbcd36ff749df39f22dbb3f2b6f89",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": {
+        "status": "not_established",
+        "page": 2,
+        "attribution": "current_aao"
+      },
+      "well_positioned": {
+        "status": "reserved",
+        "page": 2,
+        "attribution": "current_aao"
+      },
+      "balancing": {
+        "status": "reserved",
+        "page": 2,
+        "attribution": "current_aao"
+      }
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 4,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "publication",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "recommendation_letter",
+        "page": 2,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "NOV052026_02B5203.pdf",
+    "sha256": "7fb811fffdedb4d958a1bac35800b015ee0e27c8bdaa4f5418af8c096e55220e",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": {
+        "status": "not_established",
+        "page": 2,
+        "attribution": "current_aao"
+      },
+      "well_positioned": {
+        "status": "reserved",
+        "page": 2,
+        "attribution": "current_aao"
+      },
+      "balancing": {
+        "status": "reserved",
+        "page": 2,
+        "attribution": "current_aao"
+      }
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 2,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 2,
+        "reason": "reported_prior_finding"
+      },
+      {
+        "prong": "national_importance",
+        "page": 5,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "business_plan",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "publication",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "recommendation_letter",
+        "page": 2,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "OCT282026_02B5203.pdf",
+    "sha256": "e14d57141823bdeef83aac30336b5f3a3da8f11f61ebc21168a243f85603ef13",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 2,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "recommendation_letter",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "expert_opinion",
+        "page": 4,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "OCT292026_01B5203.pdf",
+    "sha256": "ff2bd4bbe30e2e76481a3375f58553fda83bfd8ac7dd4c7204c0f71e2dfbba79",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "well_positioned",
+        "page": 2,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "well_positioned",
+        "page": 5,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "balancing",
+        "page": 5,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 5,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "expert_opinion",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "recommendation_letter",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "job_creation",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "economic_impact",
+        "page": 4,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "OCT302026_02B5203.pdf",
+    "sha256": "0ea465ed6495e6d7ea6d08a274519cb17f90f447ec93462d3b86510a4ff4e4f0",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "well_positioned",
+        "page": 10,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "balancing",
+        "page": 10,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "recommendation_letter",
+        "page": 9,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "NOV022026_01B5203.pdf",
+    "sha256": "15e5a130920cc90f6db0af0eead3f3fd3db98b933a3cab6f7306f491d542da97",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": {
+        "status": "not_established",
+        "page": 2,
+        "attribution": "current_aao"
+      },
+      "well_positioned": {
+        "status": "reserved",
+        "page": 2,
+        "attribution": "current_aao"
+      },
+      "balancing": {
+        "status": "reserved",
+        "page": 2,
+        "attribution": "current_aao"
+      }
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 2,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 5,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "business_plan",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "publication",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "recommendation_letter",
+        "page": 2,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "OCT272026_01B5203.pdf",
+    "sha256": "c06b93430b843fae24e470efb1faf7d009eeb3ba7a3c4f1b5f5faaf85ec8f9ef",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 3,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 5,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "business_plan",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "recommendation_letter",
+        "page": 3,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "economic_impact",
+        "page": 4,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "OCT262026_02B5203.pdf",
+    "sha256": "64e1799a7de22300e109046d84e3be126d27c9511ea6c8d25b374c2483577d34",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "well_positioned",
+        "page": 2,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 4,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 7,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "job_creation",
+        "page": 4,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "recommendation_letter",
+        "page": 5,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "publication",
+        "page": 6,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "OCT262026_01B5203.pdf",
+    "sha256": "584980bb76d591920afae4407595fdb23a4b932be178c323e4748e0936826483",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": {
+        "status": "not_established",
+        "page": 2,
+        "attribution": "current_aao"
+      },
+      "well_positioned": {
+        "status": "reserved",
+        "page": 2,
+        "attribution": "current_aao"
+      },
+      "balancing": {
+        "status": "reserved",
+        "page": 2,
+        "attribution": "current_aao"
+      }
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 2,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 4,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "publication",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "recommendation_letter",
+        "page": 2,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "OCT232026_02B5203.pdf",
+    "sha256": "a551f7c343d13445cdceaa0071944903a2fbc0cd7f5f323c26549fa5addac13f",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "well_positioned",
+        "page": 2,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 3,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "well_positioned",
+        "page": 5,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "balancing",
+        "page": 5,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 5,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "expert_opinion",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "recommendation_letter",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "job_creation",
+        "page": 3,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "OCT232026_01B5203.pdf",
+    "sha256": "f9d9945c943ecfb422fc5870c0a05578c2364d094c3329eb5a364cfb0b222cc2",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "substantial_merit",
+        "page": 2,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 4,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "well_positioned",
+        "page": 8,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "balancing",
+        "page": 8,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "business_plan",
+        "page": 2,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "economic_impact",
+        "page": 4,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "job_creation",
+        "page": 4,
+        "attribution": "document_mention"
+      },
+      {
+        "name": "patent",
+        "page": 6,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "OCT202026_01B5203.pdf",
+    "sha256": "46876646352c0d5c400bc437232ad631352cb780a392cb6c2dd5c294dd2a2fcc",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "well_positioned",
+        "page": 5,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "well_positioned",
+        "page": 5,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "publication",
+        "page": 3,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "OCT162026_01B5203.pdf",
+    "sha256": "2d2e56f29a747fe3b8a8588ad86d95b59e787f4b467d8cc46f523145fc153db3",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "substantial_merit",
+        "page": 2,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "national_importance",
+        "page": 3,
+        "reason": "reported_prior_finding"
+      },
+      {
+        "prong": "well_positioned",
+        "page": 7,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "balancing",
+        "page": 7,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "economic_impact",
+        "page": 3,
+        "attribution": "document_mention"
+      }
+    ]
+  },
+  {
+    "document": "OCT142026_01B5203.pdf",
+    "sha256": "0db56d0f36bf5837ab217a2a89a8a9b1df128be04661fdbc44669d9ea72ef849",
+    "method": "dhanasar_reasoning_v1",
+    "findings": {
+      "substantial_merit": null,
+      "national_importance": null,
+      "well_positioned": null,
+      "balancing": null
+    },
+    "ambiguous": [
+      {
+        "prong": "national_importance",
+        "page": 2,
+        "reason": "unattributed"
+      },
+      {
+        "prong": "well_positioned",
+        "page": 2,
+        "reason": "unattributed"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "recommendation_letter",
+        "page": 4,
+        "attribution": "document_mention"
+      }
+    ]
+  }
+]

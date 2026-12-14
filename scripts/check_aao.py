@@ -87,15 +87,59 @@ def lean_source(groups: dict[str, list[dict[str, Any]]]) -> str:
     return "\n".join(declarations) + "\n"
 
 
-def check(rows: list[dict[str, Any]], lean: str = "lake") -> dict[str, int]:
+def reason_obligations(rows, reasoning):
+    from compare_aao import validate_reasoning
+
+    by_document = {row["document"]: row for row in rows}
+    sections = {"substantial_merit": "q.proposal.merit", "national_importance": "q.proposal.importance",
+                "well_positioned": "q.positioned", "balancing": "q.waiverBenefitsUSOnBalance"}
+    projections = {"substantial_merit": "(first_required q hf.2).1",
+                   "national_importance": "(first_required q hf.2).2",
+                   "well_positioned": "second_required q hf.2",
+                   "balancing": "third_required q hf.2"}
+    declarations = []
+    counts = dict.fromkeys(sections, 0)
+    for document, reason in validate_reasoning(reasoning).items():
+        row = by_document.get(document)
+        if row is None or row["sha256"] != reason["sha256"]:
+            raise ConsistencyError("Reasoning provenance mismatch: " + document)
+        if any(item["page"] > row["order_page"] for item in (*reason["ambiguous"], *reason["indicators"])):
+            raise ConsistencyError("Reasoning pinpoint exceeds order page: " + document)
+        for field, finding in reason["findings"].items():
+            if finding is None:
+                continue
+            if (row["proceeding"] != "appeal" or row["appeal"] == "remanded"
+                    or finding["page"] > row["order_page"]):
+                raise ConsistencyError("Reasoning outside appeal analysis: " + document)
+            if finding["status"] != "not_established":
+                continue
+            if row["appeal"] == "sustained":
+                raise ConsistencyError("Negative finding in a sustained appeal: " + document)
+            counts[field] += 1
+            hypothesis = sections[field] + " = assess .insufficient"
+            proof = "have affirmative := " + projections[field] + "\n  simp [h, assess] at affirmative"
+            declarations.append(f"-- {identifier(row)} {field} page {finding['page']}")
+            declarations.append(f"example (p : Petition) (q : Inquiry) (h : {hypothesis}) : "
+                                "¬ framework p q := by\n  intro hf\n  " + proof)
+    return declarations, counts
+
+
+def check(rows: list[dict[str, Any]], lean: str = "lake", reasoning=None) -> dict[str, int]:
     groups = outcome(rows)
     if groups["incompatible"]:
         names = ", ".join(row["document"] for row in groups["incompatible"])
         raise ConsistencyError("coded findings or orders conflict: " + names)
     with tempfile.TemporaryDirectory() as directory:
         source = Path(directory) / "AAOConsistency.lean"
-        source.write_text(lean_source(groups), encoding="utf-8")
+        combined = lean_source(groups)
+        if reasoning is not None:
+            declarations, counts = reason_obligations(rows, reasoning)
+            combined += "\n".join(declarations) + "\n"
+        source.write_text(combined, encoding="utf-8")
         subprocess.run([lean, "env", "lean", str(source)], cwd=ROOT, check=True)
+    if reasoning is not None:
+        for field, count in counts.items():
+            print("reason_checks", field, count)
     return {name: len(records) for name, records in groups.items()}
 
 
@@ -104,6 +148,7 @@ if __name__ == "__main__":
     parser.add_argument("--lean", default="lake", help="Lake executable for checking witnesses")
     parser.add_argument("--candidate", type=Path, help="Check an append-only Spark register")
     parser.add_argument("--csv", type=Path, help="Write one classification per decision after Lean succeeds")
+    parser.add_argument("--reasons", type=Path, help="Page-cited reasoning JSON to check")
     args = parser.parse_args()
     rows = load_records()
     if args.candidate:
@@ -113,7 +158,8 @@ if __name__ == "__main__":
             raise ConsistencyError("Candidate changes existing decisions")
         print("Pending additions", len(candidate) - len(rows))
         rows = candidate
-    report = check(rows, args.lean)
+    reasoning = json.loads(args.reasons.read_text()) if args.reasons else None
+    report = check(rows, args.lean, reasoning)
     if args.csv:
         with args.csv.open("x", newline="") as stream:
             writer = csv.writer(stream, lineterminator="\n")

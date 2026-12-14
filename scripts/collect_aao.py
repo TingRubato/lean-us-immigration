@@ -3,6 +3,8 @@
 [POS]: Independent Spark service, separate from daily policy monitoring.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
+from collections import Counter
+import fcntl
 import json
 from pathlib import Path
 import tempfile
@@ -40,12 +42,50 @@ def acquire(name, day):
     return download(name, day), utc_now()
 
 
-def refresh(candidates=None, retrieve=acquire):
+def checkpoint():
     seed = load_records()
     prior = json.loads(STATE.read_text()) if STATE.exists() else seed
+    validate(prior)
     if prior[:len(seed)] != seed:
         raise SourceError("Divergent collector checkpoint")
-    current = extend(prior, discover(2) if candidates is None else candidates, retrieve)
+    return prior
+
+
+def refresh(candidates=None, retrieve=acquire):
+    with STATE.with_suffix(".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        prior = checkpoint()
+        current = extend(prior, discover(2) if candidates is None else candidates, retrieve)
+        publish_checkpoint(prior, current)
+
+
+def append_backfill(rows, total=None):
+    validate(rows)
+    with STATE.with_suffix(".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        prior = checkpoint()
+        existing = {row["document"]: row["sha256"] for row in prior}
+        for row in rows:
+            if row["document"] in existing and row["sha256"] != existing[row["document"]]:
+                raise SourceError("Decision digest changed: " + row["document"])
+        added = [row for row in rows if row["document"] not in existing]
+        if total is not None:
+            counts = Counter(row["decision_date"][:4] for row in prior)
+            positions = {}
+            for row in added:
+                year = row["decision_date"][:4]
+                counts[year] += 1
+                positions[row["document"]] = counts[year]
+            added.sort(key=lambda row: positions[row["document"]])
+            if len(prior) + len(added) < total:
+                raise SourceError(f"Only {len(prior) + len(added)} eligible records for target {total}")
+            added = added[:max(0, total - len(prior))]
+        current = prior + added
+        validate(current)
+        publish_checkpoint(prior, current)
+
+
+def publish_checkpoint(prior, current):
     print("Prior", len(prior), "new", len(current) - len(prior))
     if STATE.exists() and prior == current:
         return

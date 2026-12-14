@@ -5,6 +5,7 @@
 """
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
@@ -61,3 +62,31 @@ class CollectionTests(unittest.TestCase):
         with patch("discover_aao.fetch", return_value=(link, "text/html")), patch("discover_aao.time.sleep"):
             with self.assertRaisesRegex(aao.SourceError, "repeated"):
                 list(discover_aao.discover(2))
+
+    def test_year_filter_uses_current_index_option_and_rejects_wrong_year(self):
+        form = b'<select name="y"><option value="13">2025</option></select>'
+        prefix = aao.BASE.removeprefix("https://www.uscis.gov").encode()
+        link = b'href="' + prefix + b'2026/FEB012026_01B5203.pdf"'
+        with patch("discover_aao.fetch", side_effect=[(form, "text/html"), (link, "text/html")]) as fetch:
+            with patch("discover_aao.time.sleep"):
+                with self.assertRaisesRegex(aao.SourceError, "year"):
+                    list(discover_aao.discover(1, 2025))
+        self.assertTrue(fetch.call_args.args[0]["canonical_url"].endswith("&y=13&page=0"))
+
+    def test_year_filter_stops_on_verified_final_page(self):
+        form = b'<select name="y"><option value="13">2025</option></select>'
+        prefix = aao.BASE.removeprefix("https://www.uscis.gov").encode()
+        final_page = (b'href="' + prefix + b'2025/FEB012025_01B5203.pdf"'
+                      b'<span class="view__counter-text">1 - 1</span> of 1')
+        with patch("discover_aao.fetch", side_effect=[(form, "text/html"), (final_page, "text/html")]) as fetch:
+            with patch("discover_aao.time.sleep"):
+                self.assertEqual(list(discover_aao.discover(3, 2025)), [("FEB012025_01B5203.pdf", "2025-02-01")])
+        self.assertEqual(fetch.call_count, 2)
+
+    def test_backfill_refuses_replacement(self):
+        seed = aao.load_records()[:1]
+        changed = seed[0] | {"sha256": "a" * 64}
+        with patch("collect_aao.checkpoint", return_value=seed), patch("collect_aao.publish_checkpoint"):
+            with tempfile.TemporaryDirectory() as directory, patch("collect_aao.STATE", Path(directory) / "state"):
+                with self.assertRaisesRegex(aao.SourceError, "digest changed"):
+                    collect_aao.append_backfill([changed])

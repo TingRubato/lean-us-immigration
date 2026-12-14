@@ -1,6 +1,12 @@
 # scripts / L2
 Parent [AGENTS.md](../AGENTS.md)
 
+- backfill_aao.py collects historical strata and publishes validated checkpoint records.
+- aao_reasons.py extracts page-cited Dhanasar findings and evidence topic indicators from PDFs.
+- enrich_aao.py rechecks decision hashes and writes separate reason observations.
+- compare_aao.py finds differing coded findings among decisions with shared evidence topics.
+- tests/test_aao_reasons.py exercises attribution, ambiguity and extraction.
+- tests/test_compare_aao.py exercises review candidate selection and page citations.
 - discover_aao.py reads the B5 index and extracts controlled findings with PDF page references.
 - collect_aao.py extends the Spark checkpoint and publishes pending metadata.
 - niw-aao.service runs the incremental collector in the user profile.
