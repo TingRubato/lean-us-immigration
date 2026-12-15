@@ -3,6 +3,8 @@
 [POS]: No network access or stored document bodies.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
+import hashlib
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -90,3 +92,37 @@ class CollectionTests(unittest.TestCase):
             with tempfile.TemporaryDirectory() as directory, patch("collect_aao.STATE", Path(directory) / "state"):
                 with self.assertRaisesRegex(aao.SourceError, "digest changed"):
                     collect_aao.append_backfill([changed])
+
+    def test_incremental_reasoning_starts_after_the_pinned_scope(self):
+        rows = [{"document": str(index)} for index in range(1002)]
+        with tempfile.TemporaryDirectory() as root:
+            destination = Path(root) / "incremental.json"
+            with patch("collect_aao.collect_all") as collect:
+                collect_aao.incremental_reasons(rows, destination)
+        self.assertEqual(collect.call_args.args[0], rows[1000:])
+        self.assertEqual(collect.call_args.args[1], destination)
+        self.assertEqual(collect.call_args.args[2], collect_aao.REASONING_CHECKPOINT)
+
+    def test_refresh_heartbeat_binds_the_published_register(self):
+        seed = aao.load_records()[:1]
+        published = {}
+
+        def capture(directory, branch):
+            published["branch"] = branch
+            for name in ("niw.json", "incremental.json", "heartbeat.json"):
+                published[name] = (directory / name).read_text()
+
+        def reasons(_, destination):
+            destination.write_text("[]\n")
+
+        with tempfile.TemporaryDirectory() as root, patch("collect_aao.STATE", Path(root) / "state"), \
+                patch("collect_aao.incremental_reasons", reasons), patch("collect_aao.publish", capture):
+            collect_aao.publish_checkpoint(seed, seed, checked_at="2026-12-14T12:00:00Z")
+
+        register = published["niw.json"].encode()
+        heartbeat = json.loads(published["heartbeat.json"])
+        self.assertEqual(published["branch"], "observations/aao")
+        self.assertEqual(heartbeat["checked_at"], "2026-12-14T12:00:00Z")
+        self.assertEqual(heartbeat["count"], 1)
+        self.assertEqual(heartbeat["added"], 0)
+        self.assertEqual(heartbeat["sha256"], hashlib.sha256(register).hexdigest())

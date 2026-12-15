@@ -1,6 +1,10 @@
-# Research status · 2026-12-13
+# Research status · 2026-12-14
 
 v0.3 [AAO baseline](aao.md) includes 88 appeals and 12 motion decisions. The 1,000-record Spark checkpoint for 2022–2026 has full reasoning coverage for its 801 non-remanded appeals. The scheduled workflow checks the pinned prefix, replays Lean and publishes reasoning coverage and candidate pairs. All eight pairs from the original sample have a PDF-level review. The v0.2 policy monitor runs separately. Legal mappings remain pending independent review. No formal release or legal sign-off.
+
+## Daily intake
+
+The [live explorer](https://tingrubato.github.io/lean-us-immigration/#activity) displays Chicago collection times separately from the sample date. The [1,010-record intake](https://github.com/TingRubato/lean-us-immigration/tree/5ad0ed69bcfcb94e611ca7c681b4ae97024a5441) includes ten historical additions. The rolling digest counts 811 eligible appeals. The 801-appeal case study sample remains fixed pending review. See [collection and review](aao.md) for the workflow.
 
 ## Verified scope
 

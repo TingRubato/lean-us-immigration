@@ -74,11 +74,14 @@ def publish(directory, branch=BRANCH):
         if exists:
             before = json.loads(git("show", "HEAD:niw.json"))
             after = json.loads((directory / "niw.json").read_text())
-            if before == after:
+            if before == after and not (directory / "heartbeat.json").exists():
                 return
             if before != after[:len(before)]:
                 raise monitor.SourceError("Refusing to replace AAO history")
-        git("add", "--", "niw.json")
+        files = ["niw.json"]
+        if (directory / "heartbeat.json").exists():
+            files.extend(["heartbeat.json", "incremental.json"])
+        git("add", "--", *files)
     else:
         git("add", "--", "receipt.json", "*.bin")
     git("-c", "user.name=TingRubato", "-c", "user.email=TingRubato@users.noreply.github.com",

@@ -176,12 +176,85 @@ function choose(deferred) {
 function motionLabel() {
   get('motion').textContent = moving ? 'Ⅱ  Pause' : '▷  Play'
 }
+
+function chicagoTime(value) {
+  const instant = new Date(value)
+  if (Number.isNaN(instant.getTime())) return null
+  return new Intl.DateTimeFormat('en-US', {
+    dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/Chicago'
+  }).format(instant)
+}
+
+function activityFact(label, value) {
+  const fact = element('div', '', get('activityFacts'))
+  element('span', label, fact)
+  element('strong', value, fact)
+}
+
+function setupActivity() {
+  const activity = dataset.activity
+  if (!activity || typeof activity !== 'object') return
+  const aaoTime = chicagoTime(activity.aaoAt)
+  const policyTime = chicagoTime(activity.policyAt)
+  if (!aaoTime || !policyTime || !Number.isInteger(activity.total) || !Number.isInteger(activity.added) ||
+      !Number.isInteger(activity.pending) || !Number.isInteger(activity.sources)) return
+  const oldest = Math.min(new Date(activity.aaoAt).getTime(), new Date(activity.policyAt).getTime())
+  const stale = Date.now() - oldest >= 24 * 60 * 60 * 1000
+  const status = get('activityStatus')
+  status.textContent = stale ? 'Collection needs review' : 'Collection current'
+  status.dataset.state = stale ? 'stale' : 'current'
+  activityFact('AAO register', activity.total.toLocaleString('en-US') + ' decisions · +' + activity.added + ' last run')
+  activityFact('Last AAO scan', aaoTime)
+  activityFact('Policy sources', activity.sources + ' checked')
+  activityFact('Last policy scan', policyTime)
+  get('activity').hidden = false
+  const content = get('activityContent')
+  const week = activity.week && typeof activity.week === 'object' ? activity.week : {}
+  const digest = element('p', '', content)
+  const period = typeof week.start === 'string' ? ' since ' + week.start : ''
+  digest.textContent = `${Number.isInteger(week.new) ? week.new : 0} AAO decisions collected (including historical imports)${period}. ` +
+    `${Number.isInteger(week.analyzed) ? week.analyzed : 0} merits appeals analyzed. ` +
+    `${activity.pending} decisions outside the case study sample await review.`
+  element('p', 'These machine-coded counts include pending imports. The case studies below use the published sample.', content)
+  element('a', 'Download weekly digest ↓', content).href = 'weekly.md'
+  for (const [key, counts] of Object.entries(week.findings || {})) {
+    element('p', fields[key] + ' · ' + counts.established + ' established · ' +
+      counts.not_established + ' not established · ' + counts.reserved + ' reserved · ' +
+      counts.unresolved + ' unresolved', content)
+  }
+  if (!week.changes?.length) element('p', 'No file changes detected in available USCIS and DOJ receipts.', content)
+  if (Array.isArray(week.changes) && week.changes.length) {
+    const changes = element('p', 'Source files changed, pending review · ' + week.changes.join(', '), content)
+    changes.className = 'activityText'
+  }
+  if (Array.isArray(activity.decisions) && activity.decisions.length) {
+    const recent = element('div', '', content)
+    recent.className = 'activityList'
+    element('strong', 'Recent imports · decision dates', recent)
+    for (const decision of activity.decisions) {
+      if (!decision || typeof decision.document !== 'string' || typeof decision.date !== 'string') continue
+      const item = element('a', decision.document + ' · ' + decision.date + ' · ' + decision.order + ' ↗', recent)
+      item.href = dataset.pdfBase + decision.date.slice(0, 4) + '/' + decision.document
+    }
+  }
+  if (Array.isArray(activity.reviews) && activity.reviews.length) {
+    const reviews = element('div', '', content)
+    reviews.className = 'activityList'
+    element('strong', 'Pending review', reviews)
+    for (const review of activity.reviews) {
+      if (!review || typeof review.url !== 'string' || typeof review.title !== 'string') continue
+      const item = element('a', review.title + ' ↗', reviews)
+      item.href = review.url
+    }
+  }
+}
+
 async function start() {
   const response = await fetch('data.json')
   if (!response.ok) throw Error(response.status)
   dataset = await response.json()
   const {date, commit} = dataset
-  get('date').textContent = 'Snapshot · ' + date
+  get('date').textContent = 'Case studies · ' + date
   get('revision').textContent = commit.slice(0, 7) + ' ↗'
   get('revision').href = 'https://github.com/TingRubato/lean-us-immigration/commit/' + commit
   element('strong', 'What do citations actually show?', get('summary'))
@@ -200,6 +273,7 @@ async function start() {
   get('motion').onclick = () => { moving = !moving; motionLabel(); draw(performance.now()) }
   motionLabel()
   setupFindings()
+  setupActivity()
   setupCases()
   choose(true)
   new ResizeObserver(layout).observe(canvas.parentElement)

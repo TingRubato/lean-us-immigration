@@ -5,16 +5,20 @@
 """
 from collections import Counter
 import fcntl
+import hashlib
 import json
 from pathlib import Path
 import tempfile
 
 from aao import load_records, validate
+from enrich_aao import collect_all
 from discover_aao import discover, download, extract
 from monitor import ROOT, SourceError, utc_now
 from relay import publish
 
 STATE = ROOT / "aao-state.json"
+REASONING_CHECKPOINT = ROOT / "aao-incremental-checkpoint.jsonl"
+REASONING_SCOPE_COUNT = 1000
 
 
 def extend(rows, candidates, retrieve, limit=None):
@@ -56,7 +60,7 @@ def refresh(candidates=None, retrieve=acquire):
         fcntl.flock(lock, fcntl.LOCK_EX)
         prior = checkpoint()
         current = extend(prior, discover(2) if candidates is None else candidates, retrieve)
-        publish_checkpoint(prior, current)
+        publish_checkpoint(prior, current, checked_at=utc_now())
 
 
 def append_backfill(rows, total=None):
@@ -85,14 +89,34 @@ def append_backfill(rows, total=None):
         publish_checkpoint(prior, current)
 
 
-def publish_checkpoint(prior, current):
+def incremental_reasons(rows, destination):
+    """Write complete v3 reasoning only for the unpinned portion of the register."""
+    if len(rows) <= REASONING_SCOPE_COUNT:
+        destination.write_text("[]\n", encoding="utf-8")
+        return
+    collect_all(rows[REASONING_SCOPE_COUNT:], destination, REASONING_CHECKPOINT, workers=1)
+
+
+def publish_checkpoint(prior, current, checked_at=None):
     print("Prior", len(prior), "new", len(current) - len(prior))
-    if STATE.exists() and prior == current:
+    if checked_at is None and STATE.exists() and prior == current:
         return
     content = json.dumps(current, indent=2) + "\n"
     with tempfile.TemporaryDirectory() as tmp:
-        (Path(tmp) / "niw.json").write_text(content)
-        publish(Path(tmp), "observations/aao")
+        directory = Path(tmp)
+        (directory / "niw.json").write_text(content, encoding="utf-8")
+        if checked_at is not None:
+            incremental_reasons(current, directory / "incremental.json")
+            heartbeat = {
+                "checked_at": checked_at,
+                "count": len(current),
+                "added": len(current) - len(prior),
+                "sha256": hashlib.sha256(content.encode()).hexdigest(),
+            }
+            (directory / "heartbeat.json").write_text(
+                json.dumps(heartbeat, indent=2) + "\n", encoding="utf-8"
+            )
+        publish(directory, "observations/aao")
     pending = STATE.with_suffix(".tmp")
     pending.write_text(content)
     pending.replace(STATE)

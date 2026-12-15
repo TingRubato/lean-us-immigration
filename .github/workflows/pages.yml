@@ -1,18 +1,24 @@
+# [INPUT]: Pinned research and Spark receipts
+# [OUTPUT]: GitHub Pages explorer and weekly digest
+# [POS]: pages workflow. [PROTOCOL]: Update this header on change, then check AGENTS.md
 name: Publish findings
 on:
   workflow_run:
     workflows: [Verify]
     types: [completed]
     branches: [main]
+  schedule:
+    - cron: '37 11 * * *'
   workflow_dispatch:
 permissions:
   contents: read
+  pull-requests: read
 concurrency:
   group: findings-pages
   cancel-in-progress: false
 jobs:
   build:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success'))
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success'))
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
@@ -23,9 +29,22 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: sudo apt-get update -qq && sudo apt-get install -y elan
+      - run: sudo apt-get update -qq && sudo apt-get install -y elan poppler-utils
+      - name: Validate daily receipts and prepare the rolling seven-day digest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr list --base main --json number,headRefName > "$RUNNER_TEMP/reviews.json"
+          lake build
+          python scripts/activity.py "$RUNNER_TEMP/intake" --reviews "$RUNNER_TEMP/reviews.json"
+          cat "$RUNNER_TEMP/intake/weekly.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Check Lean scenarios and stage dashboard assets
-        run: python scripts/build_pages.py _site
+        run: python scripts/build_pages.py _site --activity "$RUNNER_TEMP/intake"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: weekly-research-digest
+          path: _site/weekly.md
+          if-no-files-found: error
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

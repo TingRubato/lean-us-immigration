@@ -126,11 +126,14 @@ def dashboard_data():
     }
 
 
-def build(destination: Path):
+def build(destination: Path, activity: Path | None = None):
     payload = dashboard_data()
     destination.mkdir(parents=True, exist_ok=True)
     if destination.is_symlink() or any(destination.iterdir()):
         raise ValueError("Pages output must be an empty directory")
+    if activity:
+        payload["activity"] = load_json(activity / "activity.json")
+        shutil.copyfile(activity / "weekly.md", destination / "weekly.md")
     for name in ("index.html", "style.css", "app.js"):
         source = ROOT / "site" / name
         if source.is_symlink() or not source.is_file():
@@ -142,4 +145,6 @@ def build(destination: Path):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Stage the AAO findings dashboard")
     parser.add_argument("output", type=Path)
-    build(parser.parse_args().output)
+    parser.add_argument("--activity", type=Path)
+    args = parser.parse_args()
+    build(args.output, args.activity)

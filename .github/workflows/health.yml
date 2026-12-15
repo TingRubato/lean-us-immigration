@@ -1,0 +1,29 @@
+# [INPUT]: Main workflow conclusions
+# [OUTPUT]: GitHub issue on failure or timeout
+# [POS]: health workflow. [PROTOCOL]: Update this header on change, then check AGENTS.md
+name: Alert on failed collection or publication
+on:
+  workflow_run:
+    workflows: [Monitor official sources, Check AAO observations, Publish findings]
+    branches: [main]
+    types: [completed]
+permissions:
+  issues: write
+jobs:
+  alert:
+    if: github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'timed_out'
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ github.event.workflow_run.name }}
+          RUN: ${{ github.event.workflow_run.html_url }}
+        run: |
+          title="[Daily pipeline] $NAME failed"
+          issue=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --json title,number --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+          body="Inspect the failed run and check Spark receipt ages before retrying. $RUN"
+          if [[ -n "$issue" ]]; then
+            gh issue comment "$issue" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
+          fi

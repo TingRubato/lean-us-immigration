@@ -10,7 +10,11 @@ Parent [AGENTS.md](../AGENTS.md)
 - tests/test_enrich_aao.py exercises scope, priority, resume and incomplete retrieval.
 - tests/test_compare_aao.py exercises review candidate selection and page citations.
 - discover_aao.py reads the B5 index and extracts controlled findings with PDF page references.
-- collect_aao.py extends the Spark checkpoint and publishes pending metadata.
+- collect_aao.py publishes Spark heartbeats, register hashes and incremental analysis.
+- activity.py validates the live register, replays Lean and builds the rolling seven-day digest.
+- draft_aao.py renders page-cited intake notes for human review.
+- tests/test_activity.py checks stale receipts, tampering and digest boundaries.
+- tests/test_draft_aao.py checks metadata-only motions and grounded review notes.
 - niw-aao.service runs the incremental collector in the user profile.
 - niw-aao.timer schedules daily AAO discovery at 09:05 UTC.
 - check_aao.py checks the accepted prefix, scoped reasoning coverage and conditional Lean obligations.

@@ -1,12 +1,15 @@
+# [INPUT]: Spark register and heartbeat
+# [OUTPUT]: Lean comparisons and pending draft PR
+# [POS]: aao workflow. [PROTOCOL]: Update this header on change, then check AGENTS.md
 name: Check AAO observations
 on:
   schedule:
     - cron: '47 10 * * *'
   workflow_dispatch:
 permissions:
-  contents: read
-env:
-  REASONING_REGISTER_COMMIT: 6409cdfbcb8b90ceec2f9215f9f3177967780ade
+  contents: write
+  pull-requests: write
+concurrency: aao-intake
 jobs:
   calibrate:
     if: github.ref == 'refs/heads/main'
@@ -18,26 +21,14 @@ jobs:
         with:
           python-version: '3.12'
       - run: sudo apt-get update -qq && sudo apt-get install -y elan
-      - name: Read only the candidate JSON
-        run: |
-          git fetch --depth=1 origin refs/heads/observations/aao
-          git rev-parse FETCH_HEAD
-          git show FETCH_HEAD:niw.json > "$RUNNER_TEMP/niw.json"
-          git fetch --depth=1 origin "$REASONING_REGISTER_COMMIT"
-          git show "$REASONING_REGISTER_COMMIT:niw.json" > "$RUNNER_TEMP/niw-scope.json"
-          python - "$RUNNER_TEMP/niw.json" "$RUNNER_TEMP/niw-scope.json" <<'PY'
-          import json
-          import sys
-          from pathlib import Path
-
-          live, scope = [json.loads(Path(path).read_text()) for path in sys.argv[1:]]
-          if len(scope) != 1000 or live[:len(scope)] != scope:
-              sys.exit("Live observations diverge from the pinned 1,000-document reasoning scope")
-          PY
       - run: lake build
+      - name: Check Spark heartbeat, pinned prefix and all incremental Lean obligations
+        run: |
+          git fetch origin refs/heads/observations/aao:refs/remotes/origin/observations/aao
+          python scripts/activity.py "$RUNNER_TEMP/intake"
       - name: Check the accepted prefix and run Lean on all observations
         run: |
-          python scripts/check_aao.py --candidate "$RUNNER_TEMP/niw.json" \
+          python scripts/check_aao.py --candidate "$RUNNER_TEMP/intake/niw.json" \
             --reasons reports/aao/reasons.json --reasoning-scope-count 1000 \
             --reasoning-coverage reasoning-coverage.json --csv comparisons.csv
           cmp reasoning-coverage.json reports/aao/reasoning-coverage.json
@@ -54,3 +45,31 @@ jobs:
             review-candidates.csv
             reasoning-coverage.json
             all-candidate-pairs.csv
+            ${{ runner.temp }}/intake/pending.md
+      - name: Open a draft for unreviewed AAO notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          file=reports/aao/pending.md
+          test -s "$RUNNER_TEMP/intake/pending.md" || exit 0
+          cp "$RUNNER_TEMP/intake/pending.md" "$file"
+          git add -- "$file"
+          git diff --cached --quiet && exit 0
+          digest=$(sha256sum "$file" | cut -c1-16)
+          branch="monitor/aao-$digest"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            git fetch origin "refs/heads/$branch"
+            git diff --quiet FETCH_HEAD -- "$file" || exit 1
+            existing=$(gh pr list --head "$branch" --state all --json number --jq '.[0].number')
+            if [[ -n "$existing" ]]; then
+              echo "Already submitted for review in #$existing"
+              exit 0
+            fi
+          else
+            git switch -c "$branch"
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m '[diagnostic] Stage page-cited AAO observations for human review'
+            git push origin "$branch"
+          fi
+          gh pr create --draft --base main --head "$branch" --title '[diagnostic] Review new AAO reasoning and orders' --body "The Spark register extends the published sample. Check the cited PDFs, attribution, issues reserved and orders before promoting any findings. The digest and Lean obligations were checked in $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. This draft leaves the published model and case stories unchanged."

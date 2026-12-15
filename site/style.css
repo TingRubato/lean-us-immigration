@@ -23,6 +23,20 @@ h2{font-size:28px;letter-spacing:-1px}
 #summary{font-size:18px;max-width:850px}
 #summary strong{color:white;font-weight:600}
 section{background:radial-gradient(ellipse at 30% 54%,#152334,#101826 65%);border:1px solid var(--line);border-radius:18px;padding:22px 28px 18px;margin-top:28px}
+#activity{margin-top:24px;background:linear-gradient(110deg,#101d2d,#111827)}
+.activityHeading{display:flex;align-items:end;justify-content:space-between;gap:18px}
+.activityHeading h2{margin-top:4px}
+#activityStatus{font-size:14px;font-weight:600;border:1px solid currentColor;padding:5px 10px;border-radius:999px}
+#activityStatus[data-state=current]{color:var(--mint)}
+#activityStatus[data-state=stale]{color:#f4c17d}
+#activityFacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+#activityFacts div{border-left:2px solid #38516a;padding-left:10px;display:grid;gap:3px}
+#activityFacts span{color:var(--muted);font-size:12px}
+#activityFacts strong{font-size:14px;overflow-wrap:anywhere}
+#activityDetails{border-top:1px solid var(--line);padding-top:12px;color:var(--muted)}
+#activityDetails summary{color:#d5dfeb}
+#activityContent{display:grid;gap:12px;padding:14px 0 2px}
+.activityText{font-size:14px}.activityList{display:grid;gap:5px;font-size:14px}.activityList a{color:var(--mint);overflow-wrap:anywhere}
 button{border:none;background:transparent;cursor:pointer;color:inherit;font:inherit;padding:0}
 #tabs{display:flex;padding:4px;background:#090f1a;border-radius:10px}
 #tabs button,#motion{font-size:14px;color:#b5c3d6;padding:8px 16px;border-radius:7px}
@@ -67,6 +81,8 @@ nav strong{font-size:14px;gap:7px}
 .intro,.heading{align-items:start;flex-direction:column;gap:8px;margin-top:28px}
 #summary{font-size:16px}
 section{padding:12px}
+#activityFacts{grid-template-columns:1fr 1fr;gap:14px 10px}
+.activityHeading{align-items:start;flex-direction:column;gap:8px}
 .toolbar{gap:2px}
 #tabs button,#motion{font-size:12px;padding:8px}
 .flow{grid-template-columns:16% 1fr 58%}
