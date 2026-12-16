@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """[INPUT]: eCFR Versioner API and previous XML records in data/ecfr.
-[OUTPUT]: Dated section snapshots and pending-review text comparisons.
+[OUTPUT]: Dated snapshots, pending comparisons or an explicit history-only warning.
 [POS]: Dynamic regulation tracker for 8 CFR 204.5 and 8 CFR 204.12.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
@@ -13,6 +13,7 @@ import gzip
 import hashlib
 import json
 import sys
+import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as etree
@@ -31,10 +32,18 @@ REQUIRED_TEXT = {
     "204.12": "medically underserved area or VA facility",
 }
 USER_AGENT = "lean-us-immigration-ecfr-monitor/0.2 (+https://github.com/TingRubato/lean-us-immigration)"
+RETRY_DELAYS = (1, 2)
+RETRY_ATTEMPTS = len(RETRY_DELAYS) + 1
+TRANSIENT_HTTP_STATUS = frozenset({429, 500, 502, 503, 504})
+REQUEST_TIMEOUT_SECONDS = 15
 
 
 class EcfrError(RuntimeError):
     """The official versioner service did not supply a usable document."""
+
+
+class EcfrTransientError(EcfrError):
+    """A retryable official service failure exhausted its bounded attempts."""
 
 
 @dataclasses.dataclass(frozen=True)
@@ -54,13 +63,32 @@ def utc_now() -> str:
     return dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
-def request_json(url: str, opener: Callable[..., Any] = urllib.request.urlopen) -> dict[str, Any]:
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
-    try:
-        with opener(request, timeout=30) as response:
-            status, final_url, data = getattr(response, "status", 200), response.geturl(), response.read()
-    except (urllib.error.URLError, TimeoutError, OSError) as exc:
-        raise EcfrError(f"eCFR API fetch failed for {url}: {exc}") from exc
+def request_bytes(
+        url: str, headers: dict[str, str], kind: str,
+        opener: Callable[..., Any] = urllib.request.urlopen,
+        sleeper: Callable[[float], None] = time.sleep,
+) -> tuple[int, str, Any, bytes]:
+    request = urllib.request.Request(url, headers=headers)
+    for attempt in range(RETRY_ATTEMPTS):
+        try:
+            with opener(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+                return getattr(response, "status", 200), response.geturl(), response.headers, response.read()
+        except OSError as error:
+            if isinstance(error, urllib.error.HTTPError) and error.code not in TRANSIENT_HTTP_STATUS:
+                raise EcfrError(f"eCFR {kind} fetch failed for {url}: {error}") from error
+            if attempt == RETRY_ATTEMPTS - 1:
+                raise EcfrTransientError(f"eCFR {kind} fetch failed for {url}: {error}") from error
+            print(f"RETRY eCFR {kind} {attempt + 1}/{len(RETRY_DELAYS)} for {url}: {error}", file=sys.stderr)
+            sleeper(RETRY_DELAYS[attempt])
+    raise AssertionError("unreachable")
+
+
+def request_json(
+        url: str, opener: Callable[..., Any] = urllib.request.urlopen,
+        sleeper: Callable[[float], None] = time.sleep,
+) -> dict[str, Any]:
+    status, final_url, _headers, data = request_bytes(
+        url, {"User-Agent": USER_AGENT, "Accept": "application/json"}, "API", opener, sleeper)
     if status != 200 or final_url != url:
         raise EcfrError(f"eCFR API returned unsafe response for {url}: HTTP {status}, {final_url}")
     try:
@@ -69,16 +97,18 @@ def request_json(url: str, opener: Callable[..., Any] = urllib.request.urlopen) 
         raise EcfrError(f"eCFR API returned invalid JSON for {url}") from exc
 
 
-def request_xml(url: str, opener: Callable[..., Any] = urllib.request.urlopen) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/xml", "Accept-Encoding": "gzip"})
-    try:
-        with opener(request, timeout=30) as response:
-            status, final_url, encoding, data = getattr(response, "status", 200), response.geturl(), response.headers.get("Content-Encoding"), response.read()
-    except (urllib.error.URLError, TimeoutError, OSError) as exc:
-        raise EcfrError(f"eCFR XML fetch failed for {url}: {exc}") from exc
+def request_xml(
+        url: str, opener: Callable[..., Any] = urllib.request.urlopen,
+        sleeper: Callable[[float], None] = time.sleep,
+) -> bytes:
+    status, final_url, headers, data = request_bytes(
+        url,
+        {"User-Agent": USER_AGENT, "Accept": "application/xml", "Accept-Encoding": "gzip"},
+        "XML", opener, sleeper,
+    )
     if status != 200 or final_url != url:
         raise EcfrError(f"eCFR XML returned unsafe response for {url}: HTTP {status}, {final_url}")
-    if encoding == "gzip":
+    if headers.get("Content-Encoding") == "gzip":
         data = gzip.decompress(data)
     if not data.startswith(b"<?xml") or len(data) < 1024:
         raise EcfrError(f"eCFR XML response is incomplete for {url}")
@@ -118,6 +148,25 @@ def section_history() -> dict[str, list[dict[str, Any]]]:
     return histories
 
 
+def serialize_section(element: etree.Element) -> bytes:
+    return etree.tostring(element, encoding="utf-8", xml_declaration=True)
+
+
+def validate_section_element(element: etree.Element, section: str) -> None:
+    if (element.tag != "DIV8" or element.get("N") != section or
+            REQUIRED_TEXT[section] not in element.findtext("HEAD", "") or not element.findall("P")):
+        raise EcfrError(f"Missing, duplicate or incomplete section {section}")
+
+
+def extract_section(section_xml: bytes, section: str) -> bytes:
+    try:
+        element = etree.fromstring(section_xml)
+    except etree.ParseError as exc:
+        raise EcfrError(f"eCFR section {section} XML is not parseable") from exc
+    validate_section_element(element, section)
+    return serialize_section(element)
+
+
 def extract_sections(part_xml: bytes) -> dict[str, bytes]:
     try:
         root = etree.fromstring(part_xml)
@@ -127,14 +176,34 @@ def extract_sections(part_xml: bytes) -> dict[str, bytes]:
         raise EcfrError("Incorrect eCFR part")
     for section in SECTIONS:
         matches = [item for item in root.iter("DIV8") if item.get("N") == section]
-        if len(matches) != 1 or REQUIRED_TEXT[section] not in matches[0].findtext("HEAD", "") or not matches[0].findall("P"):
+        if len(matches) != 1:
             raise EcfrError(f"Missing, duplicate or incomplete section {section}")
-    extracted = {element.get("N"): etree.tostring(element, encoding="utf-8", xml_declaration=True)
+        validate_section_element(matches[0], section)
+    extracted = {element.get("N"): serialize_section(element)
                  for element in root.iter("DIV8") if element.get("N") in SECTIONS}
     missing = set(SECTIONS) - extracted.keys()
     if missing:
         raise EcfrError(f"eCFR part XML omitted required sections: {sorted(missing)}")
     return extracted
+
+
+def fetch_sections(currency_date: str) -> dict[str, tuple[bytes, str]]:
+    part_url = f"{API}/full/{currency_date}/title-8.xml?part=204"
+    try:
+        part_sections = extract_sections(request_xml(part_url))
+    except EcfrTransientError as part_error:
+        print(f"FALLBACK eCFR section XML after part fetch failure: {part_url}", file=sys.stderr)
+        sections: dict[str, tuple[bytes, str]] = {}
+        for section in SECTIONS:
+            section_url = f"{part_url}&section={section}"
+            try:
+                sections[section] = (extract_section(request_xml(section_url), section), section_url)
+            except EcfrError as section_error:
+                raise type(section_error)(
+                    f"eCFR part XML unavailable ({part_error}); section fallback failed for {section}: {section_error}"
+                ) from section_error
+        return sections
+    return {section: (payload, part_url) for section, payload in part_sections.items()}
 
 
 def metadata(section: str) -> list[Path]:
@@ -166,8 +235,10 @@ def store(section: str, payload: bytes, status: dict[str, Any], history: list[di
     retrieved_at = retrieved_at or utc_now()
     digest = hashlib.sha256(payload).hexdigest()
     previous = latest(section)
-    if previous and previous.sha256 == digest and previous.version_history == history:
-        return previous, previous, None
+    if previous and previous.version_history == history:
+        prior = (ROOT / previous.content_path).read_bytes()
+        if previous.sha256 == digest or prior.rstrip() == payload.rstrip():
+            return previous, previous, None
     if previous and (previous.retrieved_at >= retrieved_at or
                      previous.up_to_date_as_of > status["up_to_date_as_of"]):
         raise EcfrError("Stale eCFR data or colliding retrieval time")
@@ -222,8 +293,19 @@ def run(check_only: bool = False) -> int:
         status = title_status()
         print("Title 8 current through", status["up_to_date_as_of"], "issued", status["latest_issue_date"])
         histories = section_history()
-        api_url = f"{API}/full/{status['up_to_date_as_of']}/title-8.xml?part=204"
-        for section, payload in extract_sections(request_xml(api_url)).items():
+        try:
+            sections = fetch_sections(status["up_to_date_as_of"])
+        except EcfrTransientError as exc:
+            for section in SECTIONS:
+                prior = latest(section)
+                if (not prior or prior.section != section or prior.version_history != histories[section]
+                        or prior.up_to_date_as_of > status["up_to_date_as_of"]):
+                    raise EcfrError(f"Cannot confirm unchanged history for 8 CFR {section}: {exc}") from exc
+                validate_record(prior)
+                print(f"HISTORY ONLY 8 CFR {section}: verified archive through {prior.up_to_date_as_of}")
+            print(f"::warning::No fresh eCFR XML. Both live histories match the archive. {exc}", file=sys.stderr)
+            return 0
+        for section, (payload, api_url) in sections.items():
             record, _previous, change = store(section, payload, status, histories[section], api_url)
             state = "CHANGED" if change else "UNCHANGED" if _previous else "SNAPSHOT"
             print(f"{state} 8 CFR {section} {record.sha256}")
