@@ -1,5 +1,5 @@
-"""[INPUT]: Synthetic receipts and deterministic clock.
-[OUTPUT]: Freshness and provenance regression checks.
+"""[INPUT]: Local Git remote, synthetic receipts and deterministic clock.
+[OUTPUT]: Publication, freshness and provenance regression checks.
 [POS]: Tests of the monitored data boundary.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
@@ -7,15 +7,36 @@ import datetime as dt
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from unittest.mock import patch
 import monitor
+import relay
 
 
 class ReceiptTests(unittest.TestCase):
+    def test_push_signal_and_payload_allowlist(self):
+        remote = self.root / "remote.git"
+        subprocess.run(["git", "init", "--bare", "-q", remote], check=True)
+        signal = ".github/workflows/spark.yml"
+        with patch.object(relay, "REMOTE", str(remote)), patch.dict("os.environ", NIW_DEPLOY_KEY="unused"):
+            for branch, files in [(relay.BRANCH, ["receipt.json", "one.bin"]),
+                                  ("observations/aao", ["niw.json", "heartbeat.json", "incremental.json"])]:
+                folder = self.root / branch
+                folder.mkdir(parents=True)
+                for name in files + ["unrelated.txt"]:
+                    (folder / name).write_text("[]")
+                relay.publish(folder, branch)
+                names = subprocess.check_output(["git", "ls-tree", "-r", "--name-only", branch],
+                                                cwd=remote, text=True).splitlines()
+                self.assertCountEqual(names, [*files, signal])
+                self.assertEqual(subprocess.check_output(["git", "show", f"{branch}:{signal}"], cwd=remote),
+                                 (monitor.ROOT / signal).read_bytes())
+
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)

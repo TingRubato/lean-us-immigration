@@ -5,6 +5,7 @@ Parent [AGENTS.md](../../AGENTS.md)
 - health.yml files or updates an issue on main workflow failures.
 - monitor.yml compares official snapshots and submits policy changes.
 - pages.yml publishes the seven-day digest and the checked explorer.
+- spark.yml signals receipt pushes without checkout or token access.
 - verify.yml runs the offline verification suite.
 
 [PROTOCOL]: Update this header on change, then check AGENTS.md

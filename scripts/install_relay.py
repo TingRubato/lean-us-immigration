@@ -1,4 +1,4 @@
-"""[INPUT]: Reviewed collector files and macOS user launchd domain.
+"""[INPUT]: Reviewed collector files, push signal and macOS user launchd domain.
 [OUTPUT]: Isolated local agency schedule without saved credentials.
 [POS]: Installs the producer of the observations/uscis data branch.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
@@ -19,7 +19,8 @@ def install():
     for command in ("gh", "git", "pdftotext"):
         if not shutil.which(command):
             raise SystemExit(f"Missing {command}")
-    for name in ("scripts/relay.py", "scripts/monitor.py", "scripts/diff.py", "corpus/manifest.json"):
+    for name in ("scripts/relay.py", "scripts/monitor.py", "scripts/diff.py",
+                 "corpus/manifest.json", ".github/workflows/spark.yml"):
         target = DEST / name
         target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, target)

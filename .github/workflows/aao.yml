@@ -3,6 +3,10 @@
 # [POS]: aao workflow. [PROTOCOL]: Update this header on change, then check AGENTS.md
 name: Check AAO observations
 on:
+  workflow_run:
+    workflows: [Spark collection]
+    branches: [observations/aao]
+    types: [completed]
   schedule:
     - cron: '47 10 * * *'
   workflow_dispatch:
@@ -12,7 +16,7 @@ permissions:
 concurrency: aao-intake
 jobs:
   calibrate:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:

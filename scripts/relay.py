@@ -1,5 +1,5 @@
 """[INPUT]: Installed collector, official USCIS and DOJ responses and GitHub CLI or repository deploy key.
-[OUTPUT]: Complete dated receipt and publication-safe files on a data-only branch.
+[OUTPUT]: Complete dated receipt and publication-safe files with a permissionless push signal.
 [POS]: Trusted local acquisition boundary, never executes remote repository code.
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 """
@@ -84,6 +84,10 @@ def publish(directory, branch=BRANCH):
         git("add", "--", *files)
     else:
         git("add", "--", "receipt.json", "*.bin")
+    signal = Path(".github/workflows/spark.yml")
+    (directory / signal).parent.mkdir(parents=True, exist_ok=True)
+    (directory / signal).write_bytes((monitor.ROOT / signal).read_bytes())
+    git("add", "--", str(signal))
     git("-c", "user.name=TingRubato", "-c", "user.email=TingRubato@users.noreply.github.com",
         "commit", "-qm", "Record official source observations")
     git("push", "origin", f"HEAD:refs/heads/{branch}")

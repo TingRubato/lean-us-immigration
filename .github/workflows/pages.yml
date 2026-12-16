@@ -4,7 +4,7 @@
 name: Publish findings
 on:
   workflow_run:
-    workflows: [Verify]
+    workflows: [Verify, Check AAO observations, Monitor official sources]
     types: [completed]
     branches: [main]
   schedule:
@@ -18,13 +18,18 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success'))
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+        (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_sha == github.sha &&
+          ((github.event.workflow_run.name == 'Verify' && github.event.workflow_run.event == 'push') ||
+           (github.event.workflow_run.name != 'Verify' && github.event.workflow_run.event == 'workflow_run'))))
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: actions/setup-python@v6
         with:

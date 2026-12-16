@@ -1,5 +1,12 @@
+# [INPUT]: Spark receipt and official sources
+# [OUTPUT]: Verified source review drafts
+# [POS]: Policy monitor. [PROTOCOL]: Update this header on change, then check AGENTS.md
 name: Monitor official sources
 on:
+  workflow_run:
+    workflows: [Spark collection]
+    branches: [observations/uscis]
+    types: [completed]
   schedule:
     - cron: '27 10 * * *'
   workflow_dispatch:
@@ -14,7 +21,7 @@ permissions:
   pull-requests: write
 jobs:
   compare:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -25,7 +32,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils elan
       - name: Verify the accepted archive
         run: python scripts/monitor.py --check
-      - name: Read data-only branch without running its code
+      - name: Read observation branch without running its code
         run: |
           git fetch --depth=1 origin refs/heads/observations/uscis
           git rev-parse FETCH_HEAD

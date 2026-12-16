@@ -1,0 +1,14 @@
+# [INPUT]: Spark receipt pushes
+# [OUTPUT]: Completion event for checks on main
+# [POS]: Branch signal. [PROTOCOL]: Update this header on change, then check AGENTS.md
+name: Spark collection
+on:
+  push:
+    branches: [observations/uscis, observations/aao]
+    paths: [receipt.json, heartbeat.json]
+permissions: {}
+jobs:
+  signal:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo "Received $GITHUB_REF at $GITHUB_SHA"
