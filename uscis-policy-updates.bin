@@ -1136,6 +1136,8 @@ A <strong>lock</strong> ( <svg aria-label="A locked padlock">
               <li>
           <a href="/">Home</a><span></span>        </li>
               <li>
+          <a href="/policy-manual">Policy Manual</a><span></span>        </li>
+              <li>
           <span>Updates</span>        </li>
           </ol>
   </nav>
@@ -1190,12 +1192,48 @@ A <strong>lock</strong> ( <svg aria-label="A locked padlock">
   
             <div>
                   <div>
-            <div>Updates(<span id="updates_count">360</span>)</div>
+            <div>Updates(<span id="updates_count">361</span>)</div>
           </div>
               </div>
       
   <div></div>
         <div>
+<div>
+  <div>
+    <div class="pm-resource__update_header">POLICY ALERT - Unlawful Presence Grounds of Inadmissibility</div>
+    <div><br><time datetime="2026-12-18T12:00:00Z">December 18, 2026</time>
+</div>
+  </div>
+  <div>
+                <div><p>U.S. Citizenship and Immigration Services (USCIS) is issuing policy guidance in the USCIS Policy Manual to address how USCIS determines inadmissibility based on unlawful presence under section 212(a)(9)(B)(i) of the Immigration and Nationality Act (INA).</p></div>
+      
+    <a href="https://www.uscis.gov/sites/default/files/document/policy-manual-updates/20261218-UnlawfulPresence.pdf" title="Select to read more about Unlawful Presence Grounds of Inadmissibility">Read More</a>
+  </div>
+      <div>
+      <div>
+
+<div>
+  
+  
+  
+
+  
+      
+  
+        
+  <div></div>
+    <div>Affected Sections</div><p><a href="/policy-manual/volume-3-part-b-chapter-12"><span>3 USCIS-PM B.12</span> - <span>Chapter 12 - Travel Outside the United States</span></a></p><p><a href="/policy-manual/volume-7-part-b-chapter-2"><span>7 USCIS-PM B.2</span> - <span>Chapter 2 - Eligibility Requirements</span></a></p><p><a href="/policy-manual/volume-7-part-m-chapter-3"><span>7 USCIS-PM M.3</span> - <span>Chapter 3 - Admissibility and Waiver Requirements</span></a></p><p><a href="/policy-manual/volume-8-part-o-chapter-5"><span>8 USCIS-PM O.5</span> - <span>Chapter 5 - Determining Inadmissibility</span></a></p>
+  
+  
+  
+  
+</div>
+</div>
+
+    </div>
+  </div>
+</div>
+    <div>
 <div>
   <div>
     <div class="pm-resource__update_header">POLICY ALERT - Secure Travel and Identity Document Replacement</div>
@@ -4762,14 +4800,14 @@ A <strong>lock</strong> ( <svg aria-label="A locked padlock">
     <div>
 <div>
   <div>
-    <div class="pm-resource__update_header">Technical Update - Safe Address and Special Procedures for Persons Protected by 8 U.S.C. 1367</div>
+    <div class="pm-resource__update_header">POLICY ALERT - Customer Service Procedures for Persons Protected by 8 U.S.C. 1367</div>
     <div><br><time datetime="2024-03-29T12:00:00Z">March 29, 2024</time>
 </div>
   </div>
   <div>
-                <div><p>This technical update incorporates the policy guidance that U.S. Citizenship and Immigration Services (USCIS) announced April 11, 2023, on mailing address and case handling procedures for persons protected under 8 U.S.C. 1367. This guidance became effective March 29, 2024.</p></div>
+                <div><p>U.S. Citizenship and Immigration Services (USCIS) is updating the USCIS Policy Manual to provide guidance on customer service procedures for persons protected by the confidentiality provisions found at 8 U.S.C. 1367(a)(2).</p></div>
       
-    
+    <a href="https://www.uscis.gov/sites/default/files/document/policy-manual-updates/20240329-CustomerService.pdf" title="Select to read more about Customer Service Procedures for Persons Protected by 8 U.S.C. 1367">Read More</a>
   </div>
       <div>
       <div>
@@ -4798,14 +4836,14 @@ A <strong>lock</strong> ( <svg aria-label="A locked padlock">
     <div>
 <div>
   <div>
-    <div class="pm-resource__update_header">POLICY ALERT - Customer Service Procedures for Persons Protected by 8 U.S.C. 1367</div>
+    <div class="pm-resource__update_header">Technical Update - Safe Address and Special Procedures for Persons Protected by 8 U.S.C. 1367</div>
     <div><br><time datetime="2024-03-29T12:00:00Z">March 29, 2024</time>
 </div>
   </div>
   <div>
-                <div><p>U.S. Citizenship and Immigration Services (USCIS) is updating the USCIS Policy Manual to provide guidance on customer service procedures for persons protected by the confidentiality provisions found at 8 U.S.C. 1367(a)(2).</p></div>
+                <div><p>This technical update incorporates the policy guidance that U.S. Citizenship and Immigration Services (USCIS) announced April 11, 2023, on mailing address and case handling procedures for persons protected under 8 U.S.C. 1367. This guidance became effective March 29, 2024.</p></div>
       
-    <a href="https://www.uscis.gov/sites/default/files/document/policy-manual-updates/20240329-CustomerService.pdf" title="Select to read more about Customer Service Procedures for Persons Protected by 8 U.S.C. 1367">Read More</a>
+    
   </div>
       <div>
       <div>
@@ -5968,43 +6006,6 @@ A <strong>lock</strong> ( <svg aria-label="A locked padlock">
     <div>
 <div>
   <div>
-    <div class="pm-resource__update_header">POLICY ALERT - Selecting Gender on USCIS Forms</div>
-    <div><br><time datetime="2023-03-31T12:00:00Z">March 31, 2023</time>
-</div>
-  </div>
-  <div>
-                <div><p>U.S. Citizenship and Immigration Services (USCIS) is revising policy guidance in the USCIS Policy Manual to clarify that benefit requestors may select their gender on USCIS forms (or change a prior gender selection) without the need to provide supporting documentation. Documents issued by USCIS as a result of the benefit adjudication will reflect the gender selected by the benefit requestor.</p>
-</div>
-      
-    <a href="https://www.uscis.gov/sites/default/files/document/policy-manual-updates/20230331-SelectingGender.pdf" title="Select to read more about Selecting Gender on USCIS Forms">Read More</a>
-  </div>
-      <div>
-      <div>
-
-<div>
-  
-  
-  
-
-  
-      
-  
-        
-  <div></div>
-    <div>Affected Sections</div><p><a href="/policy-manual/volume-1-part-e-chapter-5"><span>1 USCIS-PM E.5</span> - <span>Chapter 5 - Verification of Identifying Information</span></a></p><p><a href="/policy-manual/volume-11-part-a-chapter-2"><span>11 USCIS-PM A.2</span> - <span>Chapter 2 - USCIS-Issued Secure Documents</span></a></p><p><a href="/policy-manual/volume-12-part-k-chapter-2"><span>12 USCIS-PM K.2</span> - <span>Chapter 2 - Certificate of Citizenship</span></a></p><p><a href="/policy-manual/volume-12-part-k-chapter-3"><span>12 USCIS-PM K.3</span> - <span>Chapter 3 - Certificate of Naturalization</span></a></p><p><a href="/policy-manual/volume-12-part-k-chapter-4"><span>12 USCIS-PM K.4</span> - <span>Chapter 4 - Application for Replacement of Naturalization/Citizenship Document</span></a></p>
-  
-  
-  
-  
-</div>
-</div>
-
-    </div>
-  </div>
-</div>
-    <div>
-<div>
-  <div>
     <div class="pm-resource__update_header">POLICY ALERT - Removal of “60-Day Rule” for Report of Immigration Medical Examination and Vaccination Record (Form I-693)</div>
     <div><br><time datetime="2023-03-31T12:00:00Z">March 31, 2023</time>
 </div>
@@ -6029,6 +6030,43 @@ A <strong>lock</strong> ( <svg aria-label="A locked padlock">
         
   <div></div>
     <div>Affected Sections</div><p><a href="/policy-manual/volume-8-part-b-chapter-4"><span>8 USCIS-PM B.4</span> - <span>Chapter 4 - Review of Medical Examination Documentation</span></a></p>
+  
+  
+  
+  
+</div>
+</div>
+
+    </div>
+  </div>
+</div>
+    <div>
+<div>
+  <div>
+    <div class="pm-resource__update_header">POLICY ALERT - Selecting Gender on USCIS Forms</div>
+    <div><br><time datetime="2023-03-31T12:00:00Z">March 31, 2023</time>
+</div>
+  </div>
+  <div>
+                <div><p>U.S. Citizenship and Immigration Services (USCIS) is revising policy guidance in the USCIS Policy Manual to clarify that benefit requestors may select their gender on USCIS forms (or change a prior gender selection) without the need to provide supporting documentation. Documents issued by USCIS as a result of the benefit adjudication will reflect the gender selected by the benefit requestor.</p>
+</div>
+      
+    <a href="https://www.uscis.gov/sites/default/files/document/policy-manual-updates/20230331-SelectingGender.pdf" title="Select to read more about Selecting Gender on USCIS Forms">Read More</a>
+  </div>
+      <div>
+      <div>
+
+<div>
+  
+  
+  
+
+  
+      
+  
+        
+  <div></div>
+    <div>Affected Sections</div><p><a href="/policy-manual/volume-1-part-e-chapter-5"><span>1 USCIS-PM E.5</span> - <span>Chapter 5 - Verification of Identifying Information</span></a></p><p><a href="/policy-manual/volume-11-part-a-chapter-2"><span>11 USCIS-PM A.2</span> - <span>Chapter 2 - USCIS-Issued Secure Documents</span></a></p><p><a href="/policy-manual/volume-12-part-k-chapter-2"><span>12 USCIS-PM K.2</span> - <span>Chapter 2 - Certificate of Citizenship</span></a></p><p><a href="/policy-manual/volume-12-part-k-chapter-3"><span>12 USCIS-PM K.3</span> - <span>Chapter 3 - Certificate of Naturalization</span></a></p><p><a href="/policy-manual/volume-12-part-k-chapter-4"><span>12 USCIS-PM K.4</span> - <span>Chapter 4 - Application for Replacement of Naturalization/Citizenship Document</span></a></p>
   
   
   
@@ -6412,43 +6450,6 @@ A <strong>lock</strong> ( <svg aria-label="A locked padlock">
     <div>
 <div>
   <div>
-    <div class="pm-resource__update_header">Technical Update - Permanent Resident Card Replacement</div>
-    <div><br><time datetime="2023-01-25T12:00:00Z">January 25, 2023</time>
-</div>
-  </div>
-  <div>
-                <div><p>This technical update to Volume 11 eliminates reference to the extension sticker for expired permanent resident cards (PRCs), which is no longer in use, and clarifies how lawful permanent residents (LPRs) can request documentation of their LPR status when their PRC is expired. This update also clarifies when a conditional permanent resident may file Application to Replace Permanent Resident Card (Form I-90).</p>
-</div>
-      
-    
-  </div>
-      <div>
-      <div>
-
-<div>
-  
-  
-  
-
-  
-      
-  
-        
-  <div></div>
-    <div>Affected Sections</div><p><a href="/policy-manual/volume-11-part-b-chapter-2"><span>11 USCIS-PM B.2</span> - <span>Chapter 2 - Replacement of Permanent Resident Card</span></a></p>
-  
-  
-  
-  
-</div>
-</div>
-
-    </div>
-  </div>
-</div>
-    <div>
-<div>
-  <div>
     <div class="pm-resource__update_header">Technical Update - Public Charge Ground of Inadmissibility Final Rule</div>
     <div><br><time datetime="2023-01-25T12:00:00Z">January 25, 2023</time>
 </div>
@@ -6475,6 +6476,43 @@ A <strong>lock</strong> ( <svg aria-label="A locked padlock">
         
   <div></div>
     <div>Affected Sections</div><p><a href="/policy-manual/volume-8-part-g"><span>8 USCIS-PM G</span> - <span>Part G - Public Charge Ground of Inadmissibility</span></a></p>
+  
+  
+  
+  
+</div>
+</div>
+
+    </div>
+  </div>
+</div>
+    <div>
+<div>
+  <div>
+    <div class="pm-resource__update_header">Technical Update - Permanent Resident Card Replacement</div>
+    <div><br><time datetime="2023-01-25T12:00:00Z">January 25, 2023</time>
+</div>
+  </div>
+  <div>
+                <div><p>This technical update to Volume 11 eliminates reference to the extension sticker for expired permanent resident cards (PRCs), which is no longer in use, and clarifies how lawful permanent residents (LPRs) can request documentation of their LPR status when their PRC is expired. This update also clarifies when a conditional permanent resident may file Application to Replace Permanent Resident Card (Form I-90).</p>
+</div>
+      
+    
+  </div>
+      <div>
+      <div>
+
+<div>
+  
+  
+  
+
+  
+      
+  
+        
+  <div></div>
+    <div>Affected Sections</div><p><a href="/policy-manual/volume-11-part-b-chapter-2"><span>11 USCIS-PM B.2</span> - <span>Chapter 2 - Replacement of Permanent Resident Card</span></a></p>
   
   
   
@@ -14344,7 +14382,7 @@ A <strong>lock</strong> ( <svg aria-label="A locked padlock">
       </div>
         </div>
   
-        <div><span>Current as of</span><span> December 09, 2026</span></div>
+        <div><span>Current as of</span><span> December 18, 2026</span></div>
           </div>
       
                 </div>
