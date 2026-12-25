@@ -6,7 +6,7 @@ Parent [AGENTS.md](../../AGENTS.md)
 - monitor.yml compares official snapshots and submits policy changes.
 - pages.yml publishes the seven-day digest and the checked explorer.
 - spark.yml signals receipt pushes without checkout or token access.
-- review-gate.yml binds the Codex review receipt to the current PR commit.
+- review-gate.yml binds the DeepSeek review to the current PR commit.
 - triage.yml labels issues on intake and PRs after Verify, with a six-hour sweep for drafts.
 - verify.yml runs the offline verification suite.
 

@@ -1,21 +1,26 @@
-import json
 import unittest
 
-from review_gate import verdict
+from review_gate import checked_diff, parse
 
 
 class ReviewGate(unittest.TestCase):
-    def test_current_clean_app_receipt_only(self):
-        def receipt(user=199175422, **changes):
-            review = dict(commit_sha="head", status="completed", has_any_findings=False,
-                          has_unresolved_findings=False)
-            data = json.dumps({"code_review": {**review, **changes}})
-            return {"user": {"id": user}, "body": f"<!-- codex-review-state:v1 {data} -->"}
+    def test_complete_text_only(self):
+        diff = "diff --git a/x b/x\n+ok"
+        self.assertEqual(checked_diff(diff, 1), diff)
+        for bad in ("", diff + "\nBinary files differ", diff + "x"*120000,
+                    "diff --git a/.env b/.env\n+secret", diff + " sk-" + "x"*30):
+            with self.assertRaises(ValueError):
+                checked_diff(bad, 1)
+        with self.assertRaises(ValueError):
+            checked_diff(diff, 2)
 
-        self.assertEqual(verdict([receipt()], "head")[0], "success")
-        for comments in ([], [receipt(1)], [dict(receipt(), body="<!-- codex-review-state:v1 { -->")], [receipt(commit_sha="old")],
-                         [receipt(), receipt(status="running")]):
-            self.assertEqual(verdict(comments, "head")[0], "pending")
-        for changes in (dict(has_any_findings=True), dict(has_unresolved_findings=True),
-                        dict(has_any_findings=None)):
-            self.assertEqual(verdict([receipt(**changes)], "head")[0], "failure")
+    def test_only_explicit_clean_response_passes(self):
+        def call(text, reason="stop"):
+            return parse(dict(finish_reason=reason, message=dict(content=text)))
+        self.assertEqual(call('{"blockers":[]}'), [])
+        self.assertEqual(call('{"blockers":["bad path"]}'), ["bad path"])
+        for text in ('{"blockers":false}', '{"blockers":[""]}', '{}', 'invalid'):
+            with self.assertRaises((ValueError, KeyError)):
+                call(text)
+        with self.assertRaises(ValueError):
+            call('{"blockers":[]}', "length")
