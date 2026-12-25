@@ -8,7 +8,7 @@ class Triage(unittest.TestCase):
     @patch("subprocess.run")
     def test_event_writes(self, write, read):
         for event, dry, expected in [
-            ("issues", "", True), ("pull_request_target", "", True), ("schedule", "", True),
+            ("issues", "", True), ("workflow_run", "", True), ("schedule", "", True),
             ("workflow_dispatch", "true", False), ("workflow_dispatch", "false", True),
             ("workflow_dispatch", "", False), ("", "", False),
         ]:

@@ -48,7 +48,7 @@ def main():
     repo = "repos/" + os.environ["GITHUB_REPOSITORY"]
     number = os.getenv("NUMBER")
     event = os.getenv("GITHUB_EVENT_NAME")
-    preview = event not in {"issues", "pull_request_target", "schedule"}
+    preview = event not in {"issues", "workflow_run", "schedule"}
     if event == "workflow_dispatch":
         preview = os.getenv("DRY_RUN") != "false"
 
