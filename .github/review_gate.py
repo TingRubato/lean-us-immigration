@@ -35,7 +35,7 @@ def main():
 
     number = int(os.environ["PR"] or 0)
     for pr in get("/pulls?state=open&base=main&per_page=100"):
-        if pr["draft"] or (number and pr["number"] != number):
+        if number and pr["number"] != number:
             continue
         sha = pr["head"]["sha"]
         if os.environ.get("HEAD_SHA") and sha != os.environ["HEAD_SHA"]:
