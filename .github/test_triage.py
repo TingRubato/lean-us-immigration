@@ -1,8 +1,23 @@
 import unittest
-from triage import missing
+from unittest.mock import patch
+from triage import main, missing
 
 
 class Triage(unittest.TestCase):
+    @patch("subprocess.check_output", return_value=b'[[{"number":7,"state":"open","labels":[],"title":"fix: test"}]]')
+    @patch("subprocess.run")
+    def test_event_writes(self, write, read):
+        for event, dry, expected in [
+            ("issues", "", True), ("workflow_run", "", True), ("schedule", "", True),
+            ("workflow_dispatch", "true", False), ("workflow_dispatch", "false", True),
+            ("workflow_dispatch", "", False), ("", "", False),
+        ]:
+            env = {"GITHUB_REPOSITORY": "example/test", "GITHUB_EVENT_NAME": event, "DRY_RUN": dry}
+            with self.subTest(event=event, dry=dry), patch.dict("os.environ", env, clear=True):
+                write.reset_mock()
+                main()
+                self.assertEqual(write.called, expected)
+
     def test_manual_choices(self):
         files = [".github/workflows/verify.yml"]
         self.assertEqual(missing("fix: workflow", files, ["area:custom", "kind:custom"]), ["high-impact"])
