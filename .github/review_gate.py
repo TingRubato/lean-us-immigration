@@ -12,10 +12,15 @@ def verdict(comments, sha):
         match = re.search(r'^<!-- codex-review-state:v1 (.*) -->$', comment["body"], re.M)
         if not match:
             continue
-        review = json.loads(match[1])["code_review"]
-        if review["commit_sha"] != sha or review["status"] != "completed":
+        try:
+            review = json.loads(match[1])["code_review"]
+            if not isinstance(review, dict):
+                break
+        except (ValueError, KeyError, TypeError):
             break
-        if review["has_any_findings"] is False and review["has_unresolved_findings"] is False:
+        if review.get("commit_sha") != sha or review.get("status") != "completed":
+            break
+        if review.get("has_any_findings") is False and review.get("has_unresolved_findings") is False:
             return "success", "Codex found no issues on this commit"
         return "failure", "Address findings and request a fresh Codex review"
     return "pending", "Waiting for Codex on this commit"

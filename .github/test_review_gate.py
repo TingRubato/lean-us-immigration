@@ -13,7 +13,7 @@ class ReviewGate(unittest.TestCase):
             return {"user": {"id": user}, "body": f"<!-- codex-review-state:v1 {data} -->"}
 
         self.assertEqual(verdict([receipt()], "head")[0], "success")
-        for comments in ([], [receipt(1)], [receipt(commit_sha="old")],
+        for comments in ([], [receipt(1)], [dict(receipt(), body="<!-- codex-review-state:v1 { -->")], [receipt(commit_sha="old")],
                          [receipt(), receipt(status="running")]):
             self.assertEqual(verdict(comments, "head")[0], "pending")
         for changes in (dict(has_any_findings=True), dict(has_unresolved_findings=True),
