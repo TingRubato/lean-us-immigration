@@ -40,7 +40,7 @@ def parse(reply):
 
 
 def review(diff):
-    payload = dict(model="deepseek-flash", temperature=0, max_tokens=2500,
+    payload = dict(model="deepseek-v4-pro", temperature=0, max_tokens=2500,
                    thinking={"type": "disabled"}, response_format={"type": "json_object"},
                    messages=[dict(role="system", content=PROMPT), dict(role="user", content=diff)])
     req = Request("https://api.deepseek.com/chat/completions", json.dumps(payload).encode(),
