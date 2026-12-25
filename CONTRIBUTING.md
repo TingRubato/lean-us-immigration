@@ -11,3 +11,5 @@ For a monitoring PR, inspect source authenticity, scope, effective dates, rescis
 After Verify finishes on a pull request, Review gate sends the commit diff to DeepSeek V4 Pro. Only submit public material. The `ai-review` status links to the run. Fix any blocking findings and push to the same PR for another review. If the service fails, a maintainer can run Review gate from main with the PR number.
 
 A clean review does not approve a machine observation. Leave monitoring PRs in draft until a human checks the source and records the conclusion.
+
+For a reviewed change, a maintainer can enable GitHub auto-merge. Both `verify` and `ai-review` must pass on an up-to-date branch with all conversations resolved. After merge, a successful Verify run on main triggers Publish findings for the Pages explorer and digest.
