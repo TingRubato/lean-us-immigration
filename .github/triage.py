@@ -47,7 +47,10 @@ def missing(title, paths, labels):
 def main():
     repo = "repos/" + os.environ["GITHUB_REPOSITORY"]
     number = os.getenv("NUMBER")
-    preview = os.getenv("DRY_RUN", "true") != "false"
+    event = os.getenv("GITHUB_EVENT_NAME")
+    preview = event not in {"issues", "pull_request_target", "schedule"}
+    if event == "workflow_dispatch":
+        preview = os.getenv("DRY_RUN") != "false"
 
     def read(path):
         return json.loads(subprocess.check_output(["gh", "api", repo + path]))
