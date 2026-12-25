@@ -8,7 +8,7 @@ class ReviewGate(unittest.TestCase):
         diff = "diff --git a/x b/x\n+ok"
         self.assertEqual(checked_diff(diff, 1), diff)
         for bad in ("", diff + "\nBinary files differ", diff + "x"*120000,
-                    "diff --git a/.env b/.env\n+secret", diff + " sk-" + "x"*30):
+                    "diff --git a/.env b/.env\n+secret", "diff --git a/a b/secrets/file.key.bak", diff + " sk-" + "x"*30):
             with self.assertRaises(ValueError):
                 checked_diff(bad, 1)
         with self.assertRaises(ValueError):
