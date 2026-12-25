@@ -1,0 +1,48 @@
+# [INPUT]: Issue metadata and PR filenames. [OUTPUT]: Missing labels only.
+# [POS]: Triage. [PROTOCOL]: Update this header on change, then check AGENTS.md
+name: Triage
+on:
+  issues:
+    types: [opened, edited, reopened]
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+  schedule:
+    # Include drafts and items created with GITHUB_TOKEN.
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Preview missing labels without writing
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: triage-${{ github.event.issue.number || github.event.pull_request.number || 'sweep' }}
+  cancel-in-progress: false
+
+jobs:
+  classify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      # The target event has write access. Never load files from the PR head.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/triage.py
+            /.github/test_triage.py
+      - run: python3 .github/test_triage.py
+      - run: python3 .github/triage.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
+          DRY_RUN: ${{ inputs.dry_run }}
