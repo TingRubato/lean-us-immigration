@@ -1,0 +1,15 @@
+{
+  "added_blocks": 0,
+  "current_sha256": "27b60839bdd263ab08b6bb13cd88ff9eac9c12a748b3ad5afbb4cec331b5e071",
+  "deleted_blocks": 0,
+  "hints": [
+    "citation",
+    "effective_date",
+    "evidence"
+  ],
+  "kind": "text",
+  "modified_blocks": 1,
+  "previous_sha256": "af6fa28ed821ebec0596866eb8e654b2b598c13234f7f59fb1ed62751c982a50",
+  "source_id": "usc-8-1361",
+  "status": "pending_human_review"
+}
