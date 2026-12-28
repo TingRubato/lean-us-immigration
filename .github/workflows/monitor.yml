@@ -1,5 +1,5 @@
 # [INPUT]: Spark receipt and official sources
-# [OUTPUT]: Verified source review drafts
+# [OUTPUT]: Verified source review drafts or a visible pending-review notice
 # [POS]: Policy monitor. [PROTOCOL]: Update this header on change, then check AGENTS.md
 name: Monitor official sources
 on:
@@ -65,10 +65,13 @@ jobs:
             echo "No candidate changes"
             exit 0
           fi
-          existing=$(gh pr list --state open --base main --json title,url --jq ".[] | select(.title == \"$title\") | .url")
+          existing=$(gh pr list --state open --base main --author 'app/github-actions' --limit 100 \
+            --json title,url,isCrossRepository,headRefName \
+            --jq ".[] | select(.title == \"$title\" and .isCrossRepository == false and (.headRefName | startswith(\"monitor/sources-\"))) | .url")
           if [[ -n "$existing" ]]; then
-            echo "::error::Pending review at $existing. Compare again after disposition."
-            exit 1
+            echo "::warning::Pending review at $existing. Compare again after disposition."
+            echo "Verified changes held for review. No new draft opened. $existing" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
           fi
           branch="monitor/sources-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git switch -c "$branch"
