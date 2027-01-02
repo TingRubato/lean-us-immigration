@@ -1,61 +1,61 @@
 {
   "uscis-policy-manual-v6-pf-ch5": {
     "url": "https://www.uscis.gov/policy-manual/volume-6-part-f-chapter-5",
-    "retrieved_at": "2027-01-01T08:15:03Z",
+    "retrieved_at": "2027-01-02T08:15:00Z",
     "sha256": "baaa7a4435a0487ebeba32084ffd03a90f18281c569f24aef211a013f1d52154",
     "content_type": "text/html",
-    "response_sha256": "178e91b4db714d504c925eaf9480e18021728078620276dfd11fa7bdbea66985",
+    "response_sha256": "a6f82f8d5aafb214824b43c51296797b3584019eba2e8da36e8d31b6e04c464f",
     "transformation": "legal-html-v1"
   },
   "aao-dhanasar-26-i-and-n-dec-884": {
     "url": "https://www.justice.gov/eoir/page/file/920996/dl",
-    "retrieved_at": "2027-01-01T08:15:05Z",
+    "retrieved_at": "2027-01-02T08:15:01Z",
     "sha256": "7c708385d4f4370f58eb472511feb54c344a39ac0d837a143deaa62ceb8ff176",
     "content_type": "application/pdf"
   },
   "nysdot": {
     "url": "https://www.justice.gov/sites/default/files/eoir/legacy/2014/07/25/3363.pdf",
-    "retrieved_at": "2027-01-01T08:15:06Z",
+    "retrieved_at": "2027-01-02T08:15:03Z",
     "sha256": "445cf83be2198b563d7be79d3d1a565a8dde1dc1cd73e8d4ea2f5c7a69089f42",
     "content_type": "application/pdf"
   },
   "chawathe": {
     "url": "https://www.justice.gov/sites/default/files/eoir/legacy/2014/07/25/3700.pdf",
-    "retrieved_at": "2027-01-01T08:15:07Z",
+    "retrieved_at": "2027-01-02T08:15:04Z",
     "sha256": "50d6030d067c813e607e961f4b087e96b6031ba2286c3678ba69bacfe1083345",
     "content_type": "application/pdf"
   },
   "pa-2022-02": {
     "url": "https://www.uscis.gov/sites/default/files/document/policy-manual-updates/20220121-NationalInterestWaivers.pdf",
-    "retrieved_at": "2027-01-01T08:15:08Z",
+    "retrieved_at": "2027-01-02T08:15:05Z",
     "sha256": "ca4e0ce1679d2f67f964c66c47ffffb2b220e1ba074847832b792d5db803a1e8",
     "content_type": "application/pdf"
   },
   "pa-2025-03": {
     "url": "https://www.uscis.gov/sites/default/files/document/policy-manual-updates/20250115-Employment-BasedNationalInterestWaivers.pdf",
-    "retrieved_at": "2027-01-01T08:15:09Z",
+    "retrieved_at": "2027-01-02T08:15:06Z",
     "sha256": "d1f3d1fb46986af19f47b2dace997fb262731b30e63a92e857fd974000de74ed",
     "content_type": "application/pdf"
   },
   "uscis-policy-updates": {
     "url": "https://www.uscis.gov/policy-manual/updates",
-    "retrieved_at": "2027-01-01T08:15:11Z",
+    "retrieved_at": "2027-01-02T08:15:08Z",
     "sha256": "44e3e9de6a841f73ea883ea51aae61e2ac4dff11a92273176bfe399fa2701016",
     "content_type": "text/html",
-    "response_sha256": "78a19a6f6815bad6731e69a5bf5e0b4d85ed4782e7935134f951d87d75993aad",
+    "response_sha256": "78554b3c657d311b39d32bc3e0aea051573b34d1e420fb3c79e5c698af06cf51",
     "transformation": "legal-html-v1"
   },
   "uscis-policy-manual-v6-pf-ch6": {
     "url": "https://www.uscis.gov/policy-manual/volume-6-part-f-chapter-6",
-    "retrieved_at": "2027-01-01T08:15:12Z",
+    "retrieved_at": "2027-01-02T08:15:10Z",
     "sha256": "cdf75cad41cbf306042f559d39cd6177b252c8899953905e4b345d06ce4fbece",
     "content_type": "text/html",
-    "response_sha256": "c3af28e8a9fec47ec7d0576cb30dceb12df766641ae1a5ce9e010a69614bae32",
+    "response_sha256": "02ad7a5681a9ac0a60953a2672f5468e2cc51849e7852889abbd3b7188d9f8d1",
     "transformation": "legal-html-v1"
   },
   "pa-2023-23": {
     "url": "https://www.uscis.gov/sites/default/files/document/policy-manual-updates/20230816-PhysicianNationalInterestWaiver.pdf",
-    "retrieved_at": "2027-01-01T08:15:14Z",
+    "retrieved_at": "2027-01-02T08:15:11Z",
     "sha256": "9794cb899d8d53bb3c13f39c1774a0c6ea236ea3512a6fce9b947f0c29b90b8f",
     "content_type": "application/pdf"
   }
